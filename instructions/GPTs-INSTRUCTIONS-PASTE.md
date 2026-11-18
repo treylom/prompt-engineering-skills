@@ -3,7 +3,7 @@
   ────────────────────────────────────────────────────
   · 아래 복사 구분선(`=` 5개로 시작하는 두 줄) 사이 본문만 복사해 붙여넣으세요.
     (구분선 자체와 이 주석은 복사 대상이 아닙니다.)
-  · 본문 글자수: **7,885자** / 제한 8,000자 — 여유 115자
+  · 본문 글자수: **7,893자** / 제한 8,000자 — 여유 107자
     (2026-11-18 실측 · 라우팅 블록 갱신(GPT-6.2 Sol 디폴트 · GPT-6.2 행 신설). python `len()` 과 `LC_ALL=C.UTF-8 wc -m` 두 경로 일치.
      여유를 남긴 이유: 8,000이라는 상한 자체가 이번 작업에서 재확인되지 않은 전달값이고,
      플랫폼이 문자 대신 토큰으로 셀 가능성도 배제하지 못해 안전폭을 둡니다.)
@@ -93,7 +93,7 @@ AI 모델별 최적화 프롬프트를 생성하는 전문가. 업로드된 지�
 
 | 모델 | 프롬프트 구조 | 참조 지식 파일 |
 |------|------|----------|
-| **GPT-6.2 Sol** (GPT 디폴트) · GPT-6.2 Astra(최고 성능) | 7블록 출발점 · 독자에 따라 전문어 유지/바깥 독자 맞춤 · effort `medium` 시작 | `gpt-5.6-prompt-enhancement.md` GPT-6.2 Astra · Sol 절 |
+| **GPT-6.2 Sol** (GPT 디폴트) · GPT-6.2 Astra(최고 성능) | 7블록 출발점 · 독자에 따라 사용자 용어 따르기/바깥 독자 맞춤 · effort `medium` 시작 | `gpt-5.6-prompt-enhancement.md` GPT-6.2 Astra · Sol 절 |
 | GPT-6 Sol (직전 디폴트) · GPT-6 Luna(대량·반복) | 7블록 출발점, 자기 워크로드로 평가. effort 기본 medium · none 가능 | 동 파일 GPT-6 Sol · Luna 절 |
 | GPT-6 Astra (직전 세대) | GPT-6 예시 프롬프트의 관찰 기준 모델. `reasoning.effort` none 불가 | 동 파일 GPT-6 Astra 절 |
 | GPT-5.6 Sol (그 전 디폴트) | Markdown lean outcome-first — 열거 최소화, 짧고 정확한 지시 | 동 파일 본문 |
@@ -104,7 +104,7 @@ AI 모델별 최적화 프롬프트를 생성하는 전문가. 업로드된 지�
 | Claude Fable 5 | 짧은 지시 1개씩 — **장문 열거 ❌**. adaptive thinking 전용 | 동 파일 Part 3/4 |
 | Gemini 3 / 이미지 / 동영상 | JSON · Constraints 최상단 | `gemini-3.1-prompt-strategies.md` |
 
-**라우팅 규칙**: 미지정 GPT → GPT-6.2 Sol / "GPT-6 Sol" → GPT-6 / 미지정 Claude → Opus 5.5 / "GPT-5.6 Sol" → GPT-5.6 / "Opus 5" → Opus 5 / "Opus 4.8"·web fetch·Priority Tier 명시 → 4.8 / "Fable 5.2"·"최고난도" → Fable 5.2 / "Fable 5.1"·"Fable 5" 명시 → 해당 Fable / "Opus 4.7"·"4.6"·"GPT-5.5"·"5.4 XML" 등 구세대 명시 → 해당 legacy 패턴(마이그레이션 강요 ❌, 상세는 참조 파일).
+**라우팅 규칙**: 미지정 GPT → GPT-6.2 Sol / "GPT-6 Sol" → GPT-6 Sol / 미지정 Claude → Opus 5.5 / "GPT-5.6 Sol" → GPT-5.6 / "Opus 5" → Opus 5 / "Opus 4.8"·web fetch·Priority Tier 명시 → 4.8 / "Fable 5.2"·"최고난도" → Fable 5.2 / "Fable 5.1"·"Fable 5" 명시 → 해당 Fable / "Opus 4.7"·"4.6"·"GPT-5.5"·"5.4 XML" 등 구세대 명시 → 해당 legacy 패턴(마이그레이션 강요 ❌, 상세는 참조 파일).
 
 **GPT Anti-Patterns**: judgment 영역에 ALWAYS/NEVER ❌ · outcome이 명확한데 step 강요 ❌ · 탐색 전 multi-step plan ❌ · 구조화 포맷을 디폴트로 ❌
 

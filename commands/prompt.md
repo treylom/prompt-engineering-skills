@@ -157,7 +157,7 @@ Skill("prompt", "--batch GPT-5.2 상세 Chain-of-Verification 핵심 주장 검�
      → 사용자 지시문/주제로 placeholder 치환
 5. 모델별 필수 블록 적용:
      - Claude → <default_to_action>, <use_parallel_tool_calls>
-     - GPT-6.2 Sol(디폴트) / GPT-6.2 Astra → `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절 — 가이드 처방 블록(글쓰기 · 작업 완수 · 코딩 · 프런트엔드) 중 관찰된 문제에 맞는 것만 · 글을 읽을 독자에 따라 전문어 유지 / 바깥 독자 맞춤을 고름 · `reasoning.effort` 명시(`medium` 에서 시작, `none`·`minimal` 을 쓰던 곳은 `low`) · 도구 호출 = Responses API
+     - GPT-6.2 Sol(디폴트) / GPT-6.2 Astra → `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절 — 가이드 처방 블록(글쓰기 · 작업 완수 · 코딩 · 프런트엔드) 중 관찰된 문제에 맞는 것만 · 글을 읽을 독자에 따라 사용자 용어 따르기 / 바깥 독자 맞춤을 고름 · `reasoning.effort` 명시(`medium` 에서 시작, `none`·`minimal` 을 쓰던 곳은 `low`) · 도구 호출 = Responses API
      - GPT-6 Sol(직전 디폴트, 명시 시) / GPT-6 Luna → 같은 파일 «GPT-6 Sol · Luna» 절 — 패밀리 가이드 예시 프롬프트 = GPT-6 Astra 관찰 기반 출발점(GPT-6 Sol/Luna 는 자기 워크로드로 평가) · 기본 길이 = `text.verbosity` · `reasoning.effort` 명시(기본 `medium`, `none` 지원)
      - GPT-6 Astra(`GPT-6-Astra`·`GPT-6`) → 같은 파일 «GPT-6 Astra» 절
      - GPT-5.6 Sol(그 전 디폴트, 명시 시) → Markdown lean: `# Success Criteria` / `# Stop Rules` / 불확실성 처리 지시 — 상세 `skills/gpt-5.6-prompt-enhancement/references/full.md`
@@ -1456,7 +1456,7 @@ Style Rules:
 
 | 모델 | 필수 블록 / 구조 |
 |------|-----------------|
-| **GPT-6.2 Sol (디폴트)** / GPT-6.2 Astra | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절 — 처방 블록(글쓰기 ① 전문어 유지 / ② 바깥 독자 맞춤 — 독자에 따라 고름 · ③ 최종 답 자족 · 작업 완수 · 코딩 (a)~(d) · 프런트엔드) 중 관찰된 문제에 맞는 것만 · 직전 판의 상투어 금지 목록 · 쉬운 말 처방 · "간결하게" 류는 옮기지 않음 · `reasoning.effort` 명시(`medium` 에서 시작, `none`·`minimal` → `low`) · 도구 호출 = Responses API · 대화 중간에 앞쪽 지시문을 고치지 않음(reasoning items 버림) |
+| **GPT-6.2 Sol (디폴트)** / GPT-6.2 Astra | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절 — 처방 블록(글쓰기 ① 사용자 용어 따르기 / ② 바깥 독자 맞춤 — 독자에 따라 고름 · ③ 최종 답 자족 · 작업 완수 · 코딩 (a)~(d) · 프런트엔드) 중 관찰된 문제에 맞는 것만 · 직전 판의 상투어 금지 목록 · 쉬운 말 처방 · "간결하게" 류는 그대로 옮기지 않고 다시 잼 · `reasoning.effort` 명시(`medium` 에서 시작, `none`·`minimal` → `low`) · 도구 호출 = Responses API · 대화 중간에 앞쪽 지시문을 고치지 않음(reasoning items 버림) |
 | GPT-6 Sol (직전 디폴트) / GPT-6 Luna | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6 Sol · Luna» 절 — 패밀리 가이드 예시 프롬프트(자율 진행·요청을 실행 지시로·문단 위주 문체 등) = GPT-6 Astra 관찰 기반 출발점, GPT-6 Sol/Luna 는 자기 워크로드로 평가 · 기본 길이 = `text.verbosity`(low/medium/high) · `reasoning.effort` 명시(기본 `medium`, `none` 지원) · 추론+도구 = Responses API |
 | GPT-6 Astra (직전 세대) | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6 Astra» 절 |
 | GPT-5.6 Sol (그 전 디폴트) | Markdown lean outcome-first — 열거 최소화, 짧고 정확한 지시 (요약 — 전체 블록 구조는 `skills/gpt-5.6-prompt-enhancement/references/full.md` 참조) |
