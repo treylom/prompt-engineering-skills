@@ -290,7 +290,7 @@ Run the most relevant validation (test/type/lint/build/smoke). Stop when success
 - 성향 목록의 소제목은 «GPT-6.2 Astra behavior» 지만 바로 앞 문장 기준으로 이 절의 처방은 두 모델 공통이다.
 - GPT-6 Luna 의 6.2 판은 공식 페이지에 없다 → 대량·반복·효율 작업은 아래 «GPT-6 Sol · Luna» 절의 GPT-6 Luna 를 그대로 쓴다.
 - 이 페이지에는 직전 판의 `configuration_update`(대화 중 추론 강도 변경)·턴 중간 조종(mid-turn steering)·오정렬 모니터링 안내와 «Limitations»·«Subagent delegation» 소제목이 없다(확인 범위 내 미발견). 기능이 없어졌다는 뜻인지는 이 페이지만으로 알 수 없다 — 쓰기 전에 그 기능 문서를 따로 확인한다.
-- 같은 주소의 2026-10-28 웹 보관본(제목 «Using GPT-6»)에는 GPT-6.1 Sol · GPT-6.1 Terra 도 실려 있었고, 그때 가이드가 안내하던 Sol 은 GPT-6.1 Sol 이다. 이 파일의 GPT-6 절들(아래 «GPT-6 Astra» · «GPT-6 Sol · Luna»)은 2026-09-27 접근 판 기준이고 GPT-6.1 은 다루지 않는다. 그래서 이 저장소의 «직전 디폴트 = GPT-6 Sol» 은 이 스킬이 직전에 기본으로 쓰던 모델이라는 뜻이다. 이 절의 «직전 판» 비교 문구는 2026-10-28 보관본 기준이다.
+- 같은 주소의 2026-10-28 웹 보관본(제목 «Using GPT-6»)에는 GPT-6.1 Sol · GPT-6.1 Terra 도 실려 있었고 그때 가이드가 안내하던 Sol 은 GPT-6.1 Sol 이다. 이 파일의 GPT-6 절들(아래 «GPT-6 Astra» · «GPT-6 Sol · Luna»)은 2026-09-27 접근 판 기준이고 GPT-6.1 은 다루지 않는다. 그래서 이 저장소의 «직전 디폴트 = GPT-6 Sol» 은 이 스킬이 직전에 기본으로 쓰던 모델이라는 뜻이다. 이 절의 «직전 판» 비교 문구는 2026-10-28 보관본 기준이다.
 
 ### 트리거 조건
 
@@ -322,7 +322,7 @@ Run the most relevant validation (test/type/lint/build/smoke). Stop when success
 
 > "Starting with GPT-6.2, the API will drop reasoning items when it detects mid-conversation changes to the conversation history (prefix edits), model downgrade, end user, or organization. When the model loses access to reasoning items, answer quality can decline and the model may use more tokens to repeat earlier work."
 
-- 「대화 중간에 앞쪽 기록(지시문·도구 호출)을 고치거나, 모델을 낮추거나, 최종 사용자·조직이 바뀌면 API 가 이전 추론 기록을 버린다」 — 답 품질이 떨어질 수 있고, 앞서 한 일을 되풀이하느라 토큰을 더 쓸 수 있다.
+- 「대화 중간에 앞쪽 기록(지시문·도구 호출)을 고치거나, 모델을 낮추거나, 최종 사용자·조직이 바뀌면 API 가 이전 추론 기록을 버린다」 — 답 품질이 떨어질 수 있고 앞서 한 일을 되풀이하느라 토큰을 더 쓸 수 있다.
 - 처방 원문: "keep the prefix unchanged" — 응답 사이에 설정을 바꿀 때 앞부분을 고치지 않는다 — 추론 기록과 프롬프트 캐시를 함께 지킨다. 가이드는 점검 대상으로 "changes to instructions or tool calls" 를 든다.
 - 프롬프트를 만들 때: 매 턴 시스템 지시를 다시 쓰거나 앞쪽 도구 호출을 고치는 구조는 피하고 바뀌는 값은 뒤쪽 새 입력으로 넣는다(편집 판단).
 
@@ -365,9 +365,9 @@ Treat your final answer as the user's first look at your work, and not as a cont
 Write the final answer and all other human-facing material anew for the intended reader. Do not copy or closely paraphrase your reasoning or adopt its writing style. Do not carry over working shorthand, jargon, or abbreviations from your reasoning, tool calls, or instructions to subagents and automations.
 ```
 
-> 🔴 **누가 읽는지에 따라 ① · ② 를 고른다.** 가이드는 둘을 읽는 사람으로 가른다 — ① 은 모델과 함께 일하는 사용자 본인에게 하는 답, ② 는 사용자를 대신해 바깥 독자(문서·메일·메시지·외부 게시물)에게 보낼 글이다. ① 의 "Keep technical details and use domain-specific language when they make the explanation more precise." 는 설명이 더 정확해질 때만 전문어를 쓰라는 조건부 처방이고, 따를 용어도 "terminology the user and sources use" — 사용자와 자료가 쓰는 말이다. 산출 프롬프트가 만들 글을 비개발자·일반 독자·바깥 사람이 읽는다면 ② 의 "consider who will read it and tailor the content to that intended audience" 를 넣고 ① 은 빼거나 「독자가 사용자 본인일 때」 라는 조건을 붙인다. 둘을 조건 없이 같이 넣으면 서로 어긋날 수 있다(편집 판단).
+> 🔴 **누가 읽는지에 따라 ① · ② 를 고른다.** 가이드는 둘을 읽는 사람으로 가른다 — ① 은 모델과 함께 일하는 사용자 본인에게 하는 답, ② 는 사용자를 대신해 바깥 독자(문서·메일·메시지·외부 게시물)에게 보낼 글이다. ① 의 "Keep technical details and use domain-specific language when they make the explanation more precise." 는 설명이 더 정확해질 때만 전문어를 쓰라는 조건부 처방이고 따를 용어도 "terminology the user and sources use" — 사용자와 자료가 쓰는 말이다. 산출 프롬프트가 만들 글을 비개발자·일반 독자·바깥 사람이 읽는다면 ② 의 "consider who will read it and tailor the content to that intended audience" 를 넣고 ① 은 빼거나 「독자가 사용자 본인일 때」 라는 조건을 붙인다. 둘을 조건 없이 같이 넣으면 서로 어긋날 수 있다(편집 판단).
 
-- 직전 판(«Using GPT-6»)의 "Use plain language over jargon" 문구와 상투어 금지 목록은 이 판에 없다 — 가이드가 빼라고 적은 것은 아니다. 옮겨 올 때는 대표 작업으로 다시 재서 남길지 정하고, 쉬운 말이 필요한 독자라면 ② 로 푼다(편집 판단).
+- 직전 판(«Using GPT-6»)의 "Use plain language over jargon" 문구와 상투어 금지 목록은 이 판에 없다 — 가이드가 빼라고 적은 것은 아니다. 옮겨 올 때는 대표 작업으로 다시 재서 남길지 정하고 쉬운 말이 필요한 독자라면 ② 로 푼다(편집 판단).
 
 #### Task completion
 
@@ -1133,7 +1133,7 @@ Ask only for the smallest missing input if blocked.
 - **Source**: OpenAI Using GPT-6.2 · GPT-6.2 출시 공지 (접근 2026-11-18) + OpenAI GPT-5.6 Sol Prompt Guidance (2026-07) + OpenAI Using GPT-6 Astra (2026-09) + OpenAI Using GPT-6 · gpt-6-sol / gpt-6-luna 모델 카드 · GPT-6 Sol·Luna 출시 공지 (접근 2026-09-27) + preserved GPT-5.5/5.4/5.2 legacy patterns
 - **Author**: tofukyung (prompt-engineering-skills maintainers)
 - **Changes v1.5.0** (2026-11-18):
-  - [NEW] GPT-6.2 Astra · Sol 절 신설 — 공식 출처와 한계(두 모델을 한 페이지에서 다룸 · GPT-6.2 Sol 전용 가이드 확인 범위 내 미발견 · GPT-6 Luna 의 6.2 판 없음), 트리거(맨 "Sol"·"Astra" 단독 ❌), 모델 선택 표(가이드·출시 공지 원문), 행동 성향 4, reasoning items 를 버리는 조건, 처방 블록 원문(Writing style 3 · Task completion 3 · Coding style (a)~(d) · Frontend design 1)과 7블록 위치, 독자에 따라 ① 사용자 용어 따르기 / ② 바깥 독자 맞춤 고르기, 옮길 때 바꿀 값 표, 직전 판에서 바뀐 것, 마이그레이션 체크.
+  - [NEW] GPT-6.2 Astra · Sol 절 신설 — 공식 출처와 한계(두 모델을 한 페이지에서 다룸 · GPT-6.2 Sol 전용 가이드 확인 범위 내 미발견 · GPT-6 Luna 의 6.2 판 없음), 트리거(맨 "Sol"·"Astra" 단독 ❌), 모델 선택 표(가이드·출시 공지 원문), 행동 성향 4가지, reasoning items 를 버리는 조건, 처방 블록 원문(Writing style 3 · Task completion 3 · Coding style (a)~(d) · Frontend design 1)과 7블록 위치, 독자에 따라 ① 사용자 용어 따르기 / ② 바깥 독자 맞춤 고르기, 옮길 때 바꿀 값 표, 직전 판에서 바뀐 것, 마이그레이션 체크.
   - [MAJOR] GPT 디폴트 = GPT-6.2 Sol (2026-11-17~). GPT-6 Sol = 직전 디폴트 · GPT-5.6 Sol = 그 전 디폴트 — 머리·트리거·모델 미지정·LEGACY 안내 문장 갱신. GPT-6 Astra · Sol · Luna · GPT-5.6 Sol 절은 그대로(사용자가 지정하면 그 절).
   - [NOTE] GPT-6 처방 중 6.2 에서 바뀐 것에 «GPT-6 판 한정» 표지 — 상투어 금지 목록 · 성격·문체(산문 쪽으로 누르기) · 문단 위주 문체 · 테스트 조절 · 현 effort 보존 · "간결하게" 재측 안내. 같은 주소의 10-28 웹 보관본에 실린 GPT-6.1 Sol · Terra 는 이 파일이 다루지 않는다고 적음.
 - **Changes v1.4.0** (2026-09-27):
