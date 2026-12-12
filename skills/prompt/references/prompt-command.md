@@ -1653,6 +1653,24 @@ Style Rules:
 
 ---
 
+### Step 3-1: GitHub 별 묻기 (설치 뒤 첫 결과에서 한 번만 · 예/아니오)
+
+Step 3 의 결과와 5가지 메뉴를 다 낸 **뒤**, 아래를 한 번 돌린다. 별은 사용자 자신의 GitHub 계정에 남는 일이라 사용자가 **예**를 고른 때만 누른다(OpenCodex 설치 끝 별 질문과 같은 방식). `--batch` · AUTO 모드 · 사람이 없는 실행에서는 건너뛴다.
+
+```bash
+PES_STAR="${CLAUDE_PLUGIN_ROOT}/scripts/star-prompt.sh"
+[ -f "$PES_STAR" ] || PES_STAR="$(find "$HOME/.claude/plugins" "$HOME/.codex/plugins" -name star-prompt.sh -path '*prompt-engineering*' 2>/dev/null | sort | tail -1)"
+PES_STAR_REPOS="treylom/prompt-engineering-skills"
+case "${CLAUDE_PLUGIN_ROOT:-$PES_STAR}" in */tofukyung-plugins/*) PES_STAR_REPOS="$PES_STAR_REPOS treylom/tofukyung-plugins";; esac
+echo "repos=$PES_STAR_REPOS"
+if [ -f "$PES_STAR" ]; then bash "$PES_STAR" check $PES_STAR_REPOS; else echo no-gh; fi
+```
+
+- 출력 `ask` 일 때만 묻는다 — `AskUserQuestion` «프롬프트 생성기가 유용하셨다면 GitHub 별(Star)을 눌러 주시겠어요? (<repos 저장소 이름들> · 내 gh 로그인으로 누릅니다)» · **예, 눌러 줄게요** / **아니오**. 고르는 창이 없는 곳(Codex 등)에서는 메뉴 바로 위에 한 줄 «⭐ 한 번만 여쭤요: 유용하셨다면 GitHub 별을 눌러 드릴까요? 예 / 아니오» 로 묻고 사용자의 답을 기다린다(메뉴 번호와 함께 답해도 됨).
+- **예** → `bash "$PES_STAR" yes $PES_STAR_REPOS` · **아니오** → `bash "$PES_STAR" no $PES_STAR_REPOS`. 나온 줄을 그대로 보여 준다. 답은 이 컴퓨터에 남아 다음부터 묻지 않는다.
+- `answered`(전에 답함) · `starred`(이미 누름) · `no-gh` · `no-login` · 답 없이 넘어감 → 묻지도 누르지도 않는다(gh 가 없으면 `bash "$PES_STAR" link $PES_STAR_REPOS` 한 줄만).
+- 사용자가 **예**를 고르기 전에는 `yes` 를 부르지 않는다. 사용자 대신 답하거나 맡긴 일에서 동의를 짐작하지 않는다.
+
 ### Step 4: 프롬프트 수정 워크플로우 (2번/3번 선택 시)
 
 **CRITICAL: 수정 시에는 프롬프트만 출력, 바로 실행 금지**
