@@ -1,14 +1,41 @@
 ---
 name: gemini-3-1-prompt-strategies
-description: Use when composing or optimizing prompts targeting Google Gemini models (Gemini 3 Pro/Flash, 3.1) — Google 공식 문서 + 실전 팁 기반 Gemini 프롬프트 전략 레퍼런스. /prompt 커맨드가 Gemini 타겟 감지 시 로드하는 참조 자료.
+description: Use when composing or optimizing prompts targeting Google Gemini models (Gemini 4 Hydrogen·Neon·Carbon, 3.x, Nano Banana 3/2.1/2, Omni·Veo) — Google 공식 문서 + 실전 팁 기반 Gemini 프롬프트 전략 레퍼런스. /prompt 커맨드가 Gemini 타겟 감지 시 로드하는 참조 자료.
 disable-model-invocation: true
 ---
 
 # Gemini 프롬프트 전략 통합 가이드
 
-> **Version**: 2.0.0 | **Created**: 2025-12-28 | **Updated**: 2026-03-08
-> **Source**: Google AI 공식 문서 + @specal1849 Threads 꿀팁
-> **Covers**: Gemini 3, Gemini Flash, Veo 3.1, Nano Banana (Pro), NanoBanana2 (Gemini 3.1 Flash Image), 동적뷰, 노트북LM, 믹스보드
+> **Version**: 2.1.0 | **Created**: 2025-12-28 | **Updated**: 2026-12-15
+> **Source**: Google AI 공식 문서 (AI Studio · Google Cloud · Flow 도움말, 접근 2026-12-15) + @specal1849 Threads 꿀팁
+> **Covers**: **Gemini 4 (Hydrogen · Neon · Carbon)**, Gemini 3.x, **Omni 1.2 Flash · Veo 3.1 (Cloud/Flow)**, **Nano Banana 3 · 2.1 · 2 (`gemini-3.1-flash-image`) · Pro (`gemini-3-pro-image`)**, 동적뷰, 노트북LM, 믹스보드
+
+---
+
+## Part 0: Gemini 4 (Hydrogen · Neon · Carbon) — 2026-11 GA
+
+> **공식 출처** (접근일 2026-12-15): AI Studio 모델 문서([Latest Gemini models](https://aistudio.google.com/docs/latest-model) · [Choosing a model](https://aistudio.google.com/docs/choosing-a-model) · 각 What's new · [Gemini thinking](https://aistudio.google.com/docs/thinking)) · Google Cloud([Get started with Gemini 4](https://docs.cloud.google.com/gemini/platform/models/start/get-started-with-gemini-4)).
+> Gemini 3 프롬프트 일반 원칙(Part 1)은 그대로 출발점으로 쓰며, 여기서는 **Gemini 4 · 3.6+ 고유 차이만** 정리한다. 공식 문서에 Gemini 4와 기존 Pro/Flash/Flash-Lite의 1:1 대응표는 없으므로 대응 관계를 임의로 단정하지 않는다.
+
+### 0.1 모델 등급 · 공식 출발점
+
+| 모델 | ID | GA 출시 | 공식 역할 · 출발점 | `thinking_level` | Developer API 가격 (입력/출력, 100만 토큰당) |
+|---|---|---|---|---|---|
+| **Gemini 4 Hydrogen** (기본) | `gemini-4-hydrogen` | 2026-11-12 | *"Start with `gemini-4-hydrogen` for fast, dependable coding, agentic workflows, and multimodal knowledge work."* | `low` · `medium` · `high`(기본) · `xhigh` (`minimal` = 400) | 1.50달러 / 7.50달러 |
+| **Gemini 4 Neon** | `gemini-4-neon` | 2026-11-18 | IDE 등 응답을 기다리는 복잡한 대화형 소프트웨어·과학·문서 작업 | `low` · `medium` · `high`(기본) · `xhigh` (`minimal` = 400) | 3달러 / 15달러 |
+| **Gemini 4 Carbon** | `gemini-4-carbon` | 2026-11-10 | *"long-horizon asynchronous work and deep verification"* (Google Cloud 는 인증 기업 고객·일부 리전 한정) | `low` · `medium`(기본) · `high` (`minimal`·`xhigh` 미지원) | 4달러 / 20달러 |
+
+- **공유 한도**: 입력·생각·출력 공유 1,048,576 토큰 (`1M unified tokens`).
+- **Gemini 4 Argon (`gemini-4-argon`) 상태**: 2026-12-15 AI Studio 선택 종료 · Developer API 호출은 Carbon으로 자동 라우팅(Carbon 요율 적용) · Google Cloud는 2027-10-13 이후까지 별도 유지.
+
+### 0.2 🔴 Gemini 4 · 3.6+ 필수 변경 (제거 항목 & 추론 설정)
+
+- **샘플링 매개변수 제거 (Gemini 4 및 3.6+ 공통)**: *"Remove `temperature`, `top_p`, and `top_k` from requests."* (Gemini 3의 `temperature: 1.0` 유지 규칙은 Part 1.5 — Gemini 3·3.1 한정).
+- **명시적 캐시 필드 제거 (Gemini 4)**: *"Remove `cached_content` fields from requests."* — 공통 컨텍스트 접두 **4,096토큰 이상**에서 암시적 캐시가 동작한다.
+- **추론 깊이 = `thinking_level`만 사용**: Interactions API `generation_config.thinking_level` / GenerateContent REST `thinkingConfig.thinkingLevel` / Python SDK `thinking_level`. `thinkingBudget`과 동시 사용 시 **400**(Cloud는 `thinking_budget` 단독도 400 → 이식용 예시는 항상 `thinking_level`만 사용).
+- **프롬프트 재검토 항목**:
+  - 기본 템플릿에서 응답 본문에 추론 단계를 펼치라는 문구(*"outline, plan, or detail reasoning steps"*)는 재검토.
+  - 낮은 고정 `max_output_tokens`는 마이그레이션 시 제거하거나 상향하고, 토큰 절감이 필요하면 `thinking_level`을 낮춰 평가.
 
 ---
 
@@ -187,7 +214,7 @@ Remember to think step-by-step before answering.
 
 ### 1.5 온도 설정 주의사항
 
-> **중요**: Gemini 3 모델 사용 시 `temperature`를 기본값 **1.0으로 유지**하는 것이 좋습니다.
+> **중요 (Gemini 3 · 3.1 한정 — Gemini 4 · 3.6+ 는 Part 0: 샘플링 값 제거)**: Gemini 3 모델 사용 시 `temperature`를 기본값 **1.0으로 유지**하는 것이 좋습니다.
 
 온도를 1.0 미만으로 설정하면 복잡한 수학적 또는 추론 작업에서:
 - 루핑 발생 가능
@@ -321,9 +348,13 @@ You are a strictly grounded assistant. Only use information from the provided co
 
 ---
 
-## Part 3: Veo 3.1 프롬프트 전략
+## Part 3: Veo 3.1 (Cloud·Flow Lite) 및 Omni 1.2 Flash 동영상 프롬프트 전략
 
-> Veo 3.1은 Google의 최첨단 동영상 생성 모델로, 8초 길이의 720p 또는 1080p 동영상을 오디오와 함께 생성합니다.
+> **동영상 3표면 분리 (공식 상태 2026-12-15)**:
+> - **Gemini API**: *"The Veo 3.1 Preview in the Gemini API has been shut down."* (2026-10-22 종료) → 현행 = **`gemini-omni-1.2-flash`** (GA 2026-11-05 · 3~15초, 기본 10초 · 16:9/9:16 · 360p/720p 기본/1080p·4K 업스케일 · 네이티브 오디오 · 참조 이미지 ≤6 · 첫/끝 프레임 보간 3~10초 · 확장 합계 30초).
+> - **Google Cloud**: **`veo-3.1-generate-001`** GA (4·6·8초, 참조→영상은 8초만 · 720p/1080p/4K · 24fps · 프롬프트당 ≤4 · 피사체 참조 ≤3 · 소리 생성 · 은퇴 2027-05-04 이후).
+> - **Flow (웹 UI)**: **Omni Flash 1.2**(비구독 3~10초 · Plus/Pro/Ultra 3~15초 · 구독·웹 한정 1회 3~10초 확장[이미지 ≤3] · 360p·720p 생성 및 360p 영상 업스케일 최대 1080p[구독]·4K[Ultra]) + **Veo 3.1 Lite**(720p · 4·6·8초, 참조→영상은 8초만 · 편집·확장 미지원).
+> 아래 Part 3 본문은 **Veo 3.1 (Cloud·Flow Lite)** 및 일반 동영상 프롬프트 구조 기준이며, 코드 예시의 `veo-3.1-generate-preview` ID는 역사 기록 보존분이다.
 
 ### 3.1 Veo 모델 개요
 
@@ -519,6 +550,7 @@ operation = client.models.generate_videos(
 
 ## Part 4: Nano Banana 프롬프트 전략
 
+> **공식 상태 (2026-12-15)**: Nano Banana Pro(`gemini-3-pro-image`) = API 안정판 유지 · **Flow 의 Nano Banana Pro 는 2026-12-22 은퇴**. 아래 본문의 `gemini-2.5-flash-image` 는 2027-03-15 이후 종료 예정(권장 대체 `gemini-3.1-flash-lite-image`). 새 프로젝트 기본 = **Nano Banana 3 (Part 7)**.
 > Nano Banana (Gemini 2.5 Flash Image)는 Gemini의 네이티브 이미지 생성 모델입니다. 텍스트에서 이미지를 생성하며, Veo 동영상의 시작 프레임이나 참조 이미지로 활용할 수 있습니다.
 
 ### 4.1 Nano Banana 개요
@@ -821,6 +853,7 @@ manga style, clean linework, expressive characters
 
 ## Part 6: NanoBanana2 (Gemini 3.1 Flash Image) 프롬프트 전략
 
+> **공식 상태 (2026-12-15)**: NB2 정식 ID = 안정판 **`gemini-3.1-flash-image`** (GA 2026-05-28) · 아래 예시의 `gemini-3.1-flash-image-preview` 는 **2026-06-25 종료**(역사 기록 보존) · 새 프로젝트 대체 = **Nano Banana 3 (Part 7)**.
 > NanoBanana2(NB2)는 Gemini 3.1 Flash 기반의 차세대 이미지 생성 모델로, NB Pro 대비 3-5배 빠르고 37% 저렴합니다. **서술형(narrative) 프롬프트**에 최적화되어 있습니다.
 
 ### 6.1 NB2 모델 개요
@@ -972,6 +1005,24 @@ image = client.models.generate_content(
 
 ---
 
+## Part 7: Nano Banana 3 · 2.1 (2026-10~12 GA)
+
+> **공식 출처** (접근일 2026-12-15): [Gemini Nano Banana 3](https://aistudio.google.com/docs/models/gemini-nano-banana-3) · [Gemini Nano Banana 2.1](https://aistudio.google.com/docs/models/gemini-nano-banana-2.1) · [Nano Banana image generation](https://aistudio.google.com/docs/image-generation).
+> NB2의 서술형 5요소 원칙(Part 6)을 그대로 따르며, 여기서는 **NB3 · NB2.1의 새 사양과 차이만** 정리한다.
+
+| 항목 | Nano Banana 3 (`gemini-nano-banana-3`) | Nano Banana 2.1 (`gemini-nano-banana-2.1`) |
+|---|---|---|
+| GA 출시 | 2026-12-08 (새 프로젝트 권장 기본) | 2026-10-06 (종료 미공지) |
+| 해상도 | **1K(기본) · 2K · 4K · 8K** | 1K(기본) · 2K · 4K (1:4/4:1/1:8/8:1 2K·4K 타일링 보정) |
+| 고유 기능 | **RGBA PNG 투명/알파 유지 · 래스터 레이어 3~6 분리 · 객체 분리 · 이진 PNG 하드 마스크(*"Hard mask-based editing that preserves unmasked pixels"*) · 2K/4K/8K 업스케일 · 라이브 텍스트를 가진 편집 가능 SVG** | *"Enhanced text rendering and infographic layout accuracy"* · 다중 턴 캐릭터 일관성 개선 · Google Web/Image Search 접지 |
+| 시각 thinking | `minimal` · `medium`(기본) · `high` | `minimal` · `medium`(기본) · `high` |
+| 공통 14종 비율 | `1:1` · `1:4` · `1:8` · `2:3` · `3:2` · `3:4` · `4:1` · `4:3` · `4:5` · `5:4` · `8:1` · `9:16` · `16:9` · `21:9` | 동일 |
+| 참조 이미지 | **최대 14장** (물체 ≤10 · 인물 ≤4) | 동일 |
+
+- **구세대 종료 일정**: `gemini-2.5-flash-image` = **2027-03-15 이후 종료 예정** → 권장 대체 `gemini-3.1-flash-lite-image`.
+
+---
+
 ## 부록: 키워드 치트시트
 
 ### 분위기 (Mood)
@@ -1015,9 +1066,14 @@ image = client.models.generate_content(
 
 ## Metadata
 
-- **Version**: 2.0.0
+- **Version**: 2.1.0
 - **Created**: 2025-12-28
-- **Last Updated**: 2026-03-08
+- **Last Updated**: 2026-12-15
+- **Changes v2.1.0** (2026-12-15):
+  - **[MAJOR] Part 0 신설**: Gemini 4 (Hydrogen · Neon · Carbon) 공식 출발점·`thinking_level`·샘플링/캐시 제거·Argon 자동 라우팅·가격(N달러).
+  - **[MAJOR] Part 1.5 범위 한정**: `temperature 1.0` 유지 규칙을 Gemini 3·3.1 한정으로 명시.
+  - **[MAJOR] Part 3 3표면 분리**: Gemini API(`gemini-omni-1.2-flash`, Veo 3.1 Preview 2026-10-22 종료) / Google Cloud(`veo-3.1-generate-001`) / Flow(Omni Flash 1.2 · Veo 3.1 Lite).
+  - **[MAJOR] Part 7 신설**: Nano Banana 3 (`gemini-nano-banana-3`, 8K·RGBA·레이어·하드 마스크·편집 가능 SVG) 및 Nano Banana 2.1 (`gemini-nano-banana-2.1`). Part 4/6 머리에 공식 안정판 ID·은퇴 일정 표기.
 - **Source Documents**:
   - Google-AI-Gemini-3-프롬프트-전략.md
   - Google-AI-Gemini-Flash-전략.md

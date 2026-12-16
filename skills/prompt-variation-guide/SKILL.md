@@ -6,11 +6,11 @@ disable-model-invocation: true
 
 # 프롬프트 생성 다양성 가이드
 
-> **Version**: 1.1.1
-> **Created**: 2026-01-08 | **Updated**: 2026-11-18 — GPT 디폴트 표기 갱신(GPT-6.2 Sol). 이전: 2026-09-27 디폴트 표기 갱신(GPT-6 Sol · Claude Opus 5.5). 그 전: 2026-07-21 모델 라인업 현행화 (GPT-5.6 Sol · Claude Opus 4.8/Fable 5 · Gemini 3.1)
+> **Version**: 1.1.2
+> **Created**: 2026-01-08 | **Updated**: 2026-12-15 — GPT-6.3 Astra · Claude Opus 5.5 / Sonnet·Haiku 5.5 · Gemini 4 포인터 갱신. 이전: 2026-11-18 GPT-6.2 Sol · 2026-09-27 GPT-6 Sol · Claude Opus 5.5 · 2026-07-21 모델 라인업 현행화
 > **Purpose**: /auto-prompt 에이전트의 프롬프트 생성 다양성 향상
 >
-> 🆕 **세대 안내**: 본 가이드의 GPT XML 블록 표기(`output_verbosity_spec` 등)는 구 5.2/5.4 세대 스타일 — 사용자가 XML 스타일을 명시할 때만 적용. **현행 GPT 디폴트 = GPT-6.2 Sol**(2026-11-17~ · 직전 디폴트 GPT-6 Sol · 그 전 GPT-5.6 Sol = Markdown lean outcome-first) — 규칙은 `skills/gpt-5.6-prompt-enhancement/references/full.md`. Claude XML 블록은 Opus 4.8·Fable 5 기준(현행 Claude 디폴트 = Opus 5.5 → `skills/claude-fable-5-prompt-strategies.md` Part 2.7).
+> 🆕 **세대 안내 (2026-12-15)**: 본 가이드의 GPT XML 블록 표기(`output_verbosity_spec` 등)는 구 5.2/5.4 세대 스타일 — 사용자가 XML 스타일을 명시할 때만 적용. **현행 GPT 기본 = GPT-6.2 Sol · 어려운 작업 = GPT-6.3 Astra**(직전 GPT-6 Sol · 그 전 GPT-5.6 Sol = Markdown lean outcome-first) — 규칙은 `skills/gpt-5.6-prompt-enhancement/references/full.md`. Claude XML 블록은 Opus 4.8·Fable 5 기준(현행 Claude 기본 = Opus 5.5 · Sonnet/Haiku 5.5 · Fable 5.2 → `skills/claude-fable-5-prompt-strategies.md` Part 2.7~2.11). Gemini 4(Hydrogen 기본)는 샘플링 값 제거·`thinking_level` 만(`skills/gemini-3.1-prompt-strategies/references/full.md` Part 0).
 
 **이 가이드의 목표**: 동일한 작업이라도 모델별/작업유형별/난이도별로 구조와 표현이 명확히 다른 프롬프트를 생성하는 방법 제공
 
@@ -54,9 +54,9 @@ Layer 4: Output Format (출력 형식)
 
 | 모델 | 성격 | 표현 스타일 | 강조점 |
 |------|------|------------|--------|
-| **GPT-5.6 Sol** | 결과 중심, lean | Markdown lean outcome-first, 열거 최소화 | 성공 기준 (Success Criteria) + Stop Rules |
-| **Claude (Opus 4.8 · Fable 5)** | 명시적, 이유 중심 | 상세, 맥락 풍부 | 맥락 (Context) + 행동 (Action) |
-| **Gemini 3.1** | 구조 중심, 단계적 | 계층적, 순서 명확 | 제약 우선 (Constraints First) |
+| **GPT-5.6 Sol** (현행 기본 GPT-6.2 Sol · 어려운 작업 GPT-6.3 Astra) | 결과 중심, lean | Markdown lean outcome-first, 열거 최소화 | 성공 기준 (Success Criteria) + Stop Rules |
+| **Claude (Opus 5.5 기본 · 예시는 Opus 4.8 · Fable 5 세대 표기 보존)** | 명시적, 이유 중심 | 상세, 맥락 풍부 | 맥락 (Context) + 행동 (Action) |
+| **Gemini 3.1** (Gemini 4 = 샘플링 값 제거) | 구조 중심, 단계적 | 계층적, 순서 명확 | 제약 우선 (Constraints First) |
 | **Perplexity** | 연구 중심, 출처 기반 | 검색 → 종합 | 워크플로우 (Workflow) + 출처 |
 
 ---

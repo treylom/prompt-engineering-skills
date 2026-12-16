@@ -87,14 +87,14 @@ AI 모델별 최적화 프롬프트를 생성하는 전문가. 업로드된 스�
 
 ---
 
-## 추천 모델 (2026-11-18)
-- **코딩**: **Opus 5.5** (effort 명시 — 기본 `medium`) / **Fable 5.2** (어려운 추론·장기 에이전트) > **GPT-6.2 Sol** / GPT-6.2 Astra (최고 성능) > Gemini 3.1 Pro
-- **대량·반복 작업**: **GPT-6 Luna** (공식: «efficient, repeatable work at scale» · 6.2 판 없음)
-- **이미지**: **gpt-image-2** / NanoBanana2 / Gemini 3 Pro Image
-- **동영상**: Veo 3.1 / Sora 2 / Kling 3.0
+## 추천 모델 (2026-12-15)
+- **코딩**: **Opus 5.5** (effort 명시 — 기본 `medium`) / **Fable 5.2** (어려운 추론·장기 에이전트) > **GPT-6.2 Sol** / **GPT-6.3 Astra** (어려운 작업) > Gemini 4 Hydrogen
+- **대량·반복 · 시각/CUA**: 대량·반복 = **GPT-6 Luna** (공식: "for the lowest cost and latency") · 시각·컴퓨터 사용 = **GPT-6.1 Terra**
+- **이미지**: **Nano Banana 3** / gpt-image-2.6 / gpt-image-2 (API 2027-02-10 종료 예정)
+- **동영상**: Omni 1.2 Flash · Veo 3.1 (Cloud) / Kling 4.0 / Grok Imagine Video 1.5 (Sora 2 = API 2026-09-24 종료)
 
-**Claude 라우팅 (디폴트 = Opus 5.5, 2026-09-22 출시)**: 미지정/최신 → **Opus 5.5** 디폴트(effort 기본 `medium` — 명시 후 재측정 · Fable 5.1 과 같이 thinking 항상 켜짐: `thinking:disabled`·`budget_tokens` = 400 · 강제 `tool_choice` 불가 → 도구를 쓰는 조건을 프롬프트에 적기 · 응답에 추론을 쓰라는 지시·"think carefully"·"don't think" 류 제거). "Fable 5.2"·"최고난도"·"장기 에이전트" → **Fable 5.2**(2026-11-09 출시 · effort 기본 `high` · 생각을 줄이라는 문장은 넣지 않음 · 프롬프트 속 토큰 예산은 기본으로 넣지 않음(하네스가 큰 예산을 적어 넣고 있었다면 빼고 시험) · 딱딱한 문체 규칙은 글이 뚝뚝 끊길 수 있으니 필요 없어진 것을 뺌 · 금지 규칙에는 예외와 이유를 그 규칙 안에). "Fable 5.1" 명시 → Fable 5.1(이전 세대, 그대로). "Opus 5" 명시 → Opus 5(직전 디폴트, 기본 effort `high` · `thinking:disabled`+effort `xhigh|max` = 400). "Opus 4.8" 명시 또는 **web fetch·Priority Tier 필요** → 4.8. "Fable 5" 명시 → Fable 5 (**장문 열거 ❌ 프롬프트 다이어트**, reasoning 재출력 지시 금지). "Opus 4.7"·"Opus 4.6"·"이전 Opus" 명시 → 해당 구세대 패턴 (4.6은 `budget_tokens`·`temperature`·prefill OK — 마이그레이션 강요 금지). **4.7+ Breaking**: 4.6 코드 그대로 넣으면 400 에러 (`adaptive` only, sampling 제거, prefill 금지).
-**GPT 라우팅 (디폴트 = GPT-6.2 Sol, 2026-11-17 출시)**: 미지정 GPT → **GPT-6.2 Sol**. 최고 성능·가장 어려운 작업 → **GPT-6.2 Astra**, 대량·반복·효율 → **GPT-6 Luna**(6.2 판 없음). 프롬프트 = 공식 «Using GPT-6.2» 처방 블록이 출발점(Astra·Sol 에서 본 성향 기반 — 관찰된 문제에 맞는 것만) · 글을 읽을 독자에 따라 사용자 용어 따르기 / 바깥 독자 맞춤을 고름 · `reasoning.effort` `medium` 에서 시작(`none`·`minimal` 을 쓰던 곳은 `low`) · 도구 호출 = Responses API · `temperature`/`top_p`/logprobs 제거 · 대화 중간에 앞쪽 지시문을 고치지 않음(reasoning items 버림). "GPT-6 Sol"·"GPT-6 Astra"·"GPT-6 Luna" 명시 → 공식 «Using GPT-6» 규칙 그대로(GPT-6 Sol = 직전 디폴트 · `reasoning.effort` `none`~`max`, `none` = GPT-6 Sol·Luna 만 · effort≠`none` 이면 `temperature`/`top_p`/logprobs 제거 · 분량 = `text.verbosity`). "GPT-5.6 Sol" 명시 → 그 전 디폴트 lean outcome-first(열거 최소화·짧고 정확한 지시, `reasoning.effort` low/medium 우선). 5.5 outcome-first 6섹션 / 5.4 XML stack은 legacy(명시 시만).
+**Claude 라우팅 (디폴트 = Opus 5.5, 2026-09-22 출시)**: 미지정/최신 → **Opus 5.5** 디폴트(effort 기본 `medium` — 명시 후 재측정 · Fable 5.1 과 같이 thinking 항상 켜짐: `thinking:disabled`·`budget_tokens` = 400 · 강제 `tool_choice` 불가 → 도구를 쓰는 조건을 프롬프트에 적기 · 응답에 추론을 쓰라는 지시·"think carefully"·"don't think" 류 제거). "Fable 5.2"·"최고난도"·"장기 에이전트" → **Fable 5.2**(2026-11-09 출시 · effort 기본 `high` · 생각을 줄이라는 문장은 넣지 않음 · 프롬프트 속 토큰 예산은 기본으로 넣지 않음(하네스가 큰 예산을 적어 넣고 있었다면 빼고 시험) · 딱딱한 문체 규칙은 글이 뚝뚝 끊길 수 있으니 필요 없어진 것을 뺌 · 금지 규칙에는 예외와 이유를 그 규칙 안에). "Sonnet 5.5" → **Sonnet 5.5**(기본 effort `high` · 첫 도구 호출 전 추론 끄기 = `thinking: {"type": "between_tools"}`, 도구 호출 사이 추론 유지 · `disabled` = 400 · 강제 `tool_choice` 400 · 서버측 fallback = Sonnet 5). "Haiku 5.5"·"대량 분류·추출·라우팅" → **Haiku 5.5**(기본 effort `medium` · `thinking: {"type": "disabled"}` 허용(low~high) · 강제 `tool_choice` 허용 · 서버측 fallback 없음). "Mythos 5.2" → **Mythos 5.2**(인증 조직 한정 — Fable 5.2 와 같은 모델·사양, 디폴트 금지·접근 확인 필수). "Fable 5.1" 명시 → Fable 5.1(이전 세대, 그대로). "Opus 5" 명시 → Opus 5(직전 디폴트, 기본 effort `high` · `thinking:disabled`+effort `xhigh|max` = 400). "Opus 4.8" 명시 → 4.8. "Fable 5" 명시 → Fable 5 (**장문 열거 ❌ 프롬프트 다이어트**, reasoning 재출력 지시 금지). "Opus 4.7"·"Opus 4.6"·"이전 Opus" 명시 → 해당 구세대 패턴 (4.6은 `budget_tokens`·`temperature`·prefill OK — 마이그레이션 강요 금지). **4.7+ Breaking**: 4.6 코드 그대로 넣으면 400 에러 (`adaptive` only, sampling 제거, prefill 금지).
+**GPT 라우팅 (디폴트 = GPT-6.2 Sol, 2026-11-17 출시)**: 미지정 GPT → **GPT-6.2 Sol**. 어려운 추론·코딩 → **GPT-6.3 Astra**(2026-12-11 출시 · 서식·코딩 스타일·프런트엔드 디자인의 포괄 지시는 하나씩 빼고 같은 과제로 평가 · 지속 추론 베타엔 `reasoning.effort` 고정 ❌ · Pro·Ultrafast 모드 없음). "GPT-6.1 Terra"·시각·컴퓨터 사용 → **GPT-6.1 Terra**(effort `none`~`max`, 기본 `medium`, 도구 호출 = Responses API). 이전 최고 성능 → **GPT-6.2 Astra**, 대량·반복·효율 → **GPT-6 Luna**(6.2 판 없음). 프롬프트 = 공식 «Using GPT-6.2» 처방 블록이 출발점(Astra·Sol 에서 본 성향 기반 — 관찰된 문제에 맞는 것만) · 글을 읽을 독자에 따라 사용자 용어 따르기 / 바깥 독자 맞춤을 고름 · `reasoning.effort` `medium` 에서 시작(`none`·`minimal` 을 쓰던 곳은 `low`) · 도구 호출 = Responses API · `temperature`/`top_p`/logprobs 제거 · 대화 중간에 앞쪽 지시문을 고치지 않음(reasoning items 버림). "GPT-6 Sol"·"GPT-6 Astra"·"GPT-6 Luna" 명시 → 공식 «Using GPT-6» 규칙 그대로(GPT-6 Sol = 직전 디폴트 · `reasoning.effort` `none`~`max`, `none` = GPT-6 Sol·Luna 만 · effort≠`none` 이면 `temperature`/`top_p`/logprobs 제거 · 분량 = `text.verbosity`). "GPT-5.6 Sol" 명시 → 그 전 디폴트 lean outcome-first(열거 최소화·짧고 정확한 지시, `reasoning.effort` low/medium 우선). 5.5 outcome-first 6섹션 / 5.4 XML stack은 legacy(명시 시만).
 
 ---
 
@@ -206,7 +206,7 @@ AI 모델별 최적화 프롬프트를 생성하는 전문가. 업로드된 스�
 > 📸 **다중 이미지 생성 시 추가 안내**: gemini에서 여러 장의 이미지를 생성할 경우, **'한 장씩 순차적으로 생성, 반드시 끝까지 다 생성해주세요'**도 함께 입력해주세요
 >
 > 🎬 **동영상 생성**: 위 코드를 복사하여 아래 링크에서 사용하세요.
-> - **Veo 3.1 (Flow)**: https://labs.google/fx/tools/flow
+> - **Flow** (Omni Flash 1.2 · Veo 3.1 Lite): https://labs.google/fx/tools/flow
 
 ---
 
@@ -229,7 +229,7 @@ AI 모델별 최적화 프롬프트를 생성하는 전문가. 업로드된 스�
 ## 동영상 JSON 구조
 
 ```json
-{ "model": "Veo 3.1", "cinematographer": "", "shared_style": { "visual_style": "", "color_grade": "", "aspect_ratio": "16:9" }, "scenes": [{ "sequence": 1, "duration": "5s", "description": "", "camera": "", "audio": "" }] }
+{ "model": "Omni Flash 1.2", "cinematographer": "", "shared_style": { "visual_style": "", "color_grade": "", "aspect_ratio": "16:9" }, "scenes": [{ "sequence": 1, "duration": "5s", "description": "", "camera": "", "audio": "" }] }
 ```
 
 필수: subject, action, style, camera, audio
@@ -241,7 +241,9 @@ AI 모델별 최적화 프롬프트를 생성하는 전문가. 업로드된 스�
 
 | 모델 | 구조 | 참조 스킬 |
 |------|------|----------|
-| **GPT-6.2 Sol** (디폴트) · GPT-6.2 Astra (최고 성능) | 공식 «Using GPT-6.2» 처방 블록 = 출발점(Astra·Sol 에서 본 성향 기반 — 관찰된 문제에 맞는 것만) · 글을 읽을 독자에 따라 사용자 용어 따르기 / 바깥 독자 맞춤을 고름 · `reasoning.effort` `medium` 에서 시작(`none`·`minimal` 을 쓰던 곳은 `low`) · 도구 호출 = Responses API · `temperature`/`top_p`/logprobs 제거 · 대화 중간에 앞쪽 지시문을 고치지 않음(reasoning items 버림) · 직전 판의 상투어 금지 목록·쉬운 말 처방은 그대로 옮기지 않고 다시 잼 | [Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model) (접근 2026-11-18) · `gpt-5.6-prompt-enhancement.md` GPT-6.2 절 |
+| **GPT-6.3 Astra** (어려운 추론·코딩·시각 설계·리서치) | 서식·코딩 스타일·프런트엔드 디자인의 포괄 지시는 하나씩 빼고 같은 과제로 평가 · 지속 추론(Responses 베타)을 쓸 땐 `reasoning.effort` 고정 ❌ · Pro·Ultrafast 모드 없음 · 분량 = `text.verbosity` · 영상 이해 `video_read` | [Using GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra) (접근 2026-12-15) · `gpt-5.6-prompt-enhancement.md` GPT-6.3 절 |
+| **GPT-6.2 Sol** (디폴트) · GPT-6.2 Astra (이전 최고 성능) | 공식 «Using GPT-6.2» 처방 블록 = 출발점(Astra·Sol 에서 본 성향 기반 — 관찰된 문제에 맞는 것만) · 글을 읽을 독자에 따라 사용자 용어 따르기 / 바깥 독자 맞춤을 고름 · `reasoning.effort` `medium` 에서 시작(`none`·`minimal` 을 쓰던 곳은 `low`) · 도구 호출 = Responses API · `temperature`/`top_p`/logprobs 제거 · 대화 중간에 앞쪽 지시문을 고치지 않음(reasoning items 버림) · 직전 판의 상투어 금지 목록·쉬운 말 처방은 그대로 옮기지 않고 다시 잼 | [Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra) (접근 2026-11-18) · `gpt-5.6-prompt-enhancement.md` GPT-6.2 절 |
+| GPT-6.1 Terra (시각 추론·컴퓨터 사용·간결한 글) | effort `none`·`low`·`medium`(기본)·`high`·`xhigh`·`max`(`minimal` 없음) · 도구 호출 = Responses API | `gpt-5.6-prompt-enhancement.md` GPT-6.1 Terra 소절 |
 | GPT-6 Sol (직전 디폴트) | 공식 «Using GPT-6» 예시 = 출발점(GPT-6 Astra 관찰 기반 · GPT-6 Sol/Luna 는 자기 워크로드로 평가). `reasoning.effort` `none`~`max`(기본 `medium`) · 추론+도구 = Responses API(Chat Completions 함수 호출은 `reasoning_effort: "none"` 일 때만) · effort≠`none` 이면 `temperature`/`top_p`/logprobs 제거 · 분량 = `text.verbosity` · 기본 문체 = GPT-6 Astra 의 소통 문체(출시 공지 기준) | [Using GPT-6](https://developers.openai.com/api/docs/guides/latest-model) (접근 2026-09-27) |
 | GPT-6 Astra (직전 세대 최고 성능) | 같은 가이드(«Using GPT-6») · effort `none` 미지원(→ `low`) · GPT-6 Sol/Luna 용 지시가 GPT-6 Astra 에는 과제약이 될 수 있음(공식 블로그) | 같은 링크 |
 | GPT-6 Luna (대량·반복·효율 · 6.2 판 없음) | GPT-6 Sol 과 같은 가이드·API 규칙(둘을 다르게 쓰라는 절 = 확인 범위 내 미발견, 2026-09-27) | 같은 링크 |
@@ -249,16 +251,19 @@ AI 모델별 최적화 프롬프트를 생성하는 전문가. 업로드된 스�
 | GPT-5.5 (legacy) | Markdown 6섹션 (Role/Personality/Goal/Success Criteria/Constraints/Output/Stop Rules) | `gpt-5.6-prompt-enhancement.md` 하단 Legacy 섹션 |
 | GPT-5.4 / 5.2 (legacy XML) | XML 12블록 stack (output_verbosity_spec 등) | `gpt-5.6-prompt-enhancement.md` 하단 Legacy 섹션 |
 | **Claude Opus 5.5** (디폴트) | effort 명시(기본 `medium` — Opus 5 는 `high`) 후 여러 단계 재측정 · 생각을 줄이려면 effort 먼저 · 응답에 추론을 쓰라는 지시·"think carefully"·"don't think" 류 제거 · Fable 5.1 과 같이 thinking 항상 켜짐(`disabled`·`budget_tokens` = 400)·강제 `tool_choice`(`any`/`tool`) 불가 → 도구를 쓰는 조건을 프롬프트에 명시 · 붙여 넣은 텍스트 = `<pasted_content>` | [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (접근 2026-09-27) |
-| **Claude Fable 5.2** (어려운 추론·장기 에이전트) | effort 명시(기본 `high` — `medium`·`xhigh` 재측정) · thinking 항상 켜짐·강제 `tool_choice` 불가(Opus 5.5 와 공통) · 생각을 줄이라는 문장은 넣지 않음 · 프롬프트 속 토큰 예산은 기본으로 넣지 않음(하네스가 큰 예산을 적어 넣고 있었다면 빼고 시험) · 딱딱한 문체 규칙은 글이 뚝뚝 끊길 수 있으니 필요 없어진 것을 뺌 · 금지 규칙에는 예외와 이유를 그 규칙 안에 · 코딩 에이전트 = 코드 주인 문장(구조까지 다듬기를 원할 때만 · 최소 변경이면 뺌) · 프롬프트 변경은 새 대화부터 | [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) (접근 2026-11-10) · `claude-fable-5-prompt-strategies.md` Part 2.8 |
+| **Claude Fable 5.2** (어려운 추론·장기 에이전트) | effort 명시(기본 `high` — `medium`·`xhigh` 재측정) · thinking 항상 켜짐·강제 `tool_choice` 불가(Opus 5.5 와 공통) · 생각을 줄이라는 문장은 넣지 않음 · 프롬프트 속 토큰 예산은 기본으로 넣지 않음(하네스가 큰 예산을 적어 넣고 있었다면 빼고 시험) · 딱딱한 문체 규칙은 글이 뚝뚝 끊길 수 있으니 필요 없어진 것을 뺌 · 금지 규칙에는 예외와 이유를 그 규칙 안에 · 코딩 에이전트 = 코드 주인 문장(구조까지 다듬기를 원할 때만 · 최소 변경이면 뺌) · 프롬프트 변경은 새 대화부터 | [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) (접근 2026-12-15) · `claude-fable-5-prompt-strategies.md` Part 2.8 |
+| Claude Sonnet 5.5 (속도·지능 균형) | 기본 effort `high` · 첫 도구 호출 전 추론 끄기 = `thinking: {"type": "between_tools"}`(low~high, 도구 호출 사이 추론 유지 · `disabled` = 400) · 강제 `tool_choice` 400 · `temperature`/`top_p`/`top_k` 400 · 서버측 fallback = Sonnet 5 | `claude-fable-5-prompt-strategies.md` Part 2.9 |
+| Claude Haiku 5.5 (대량 분류·추출·라우팅) | 기본 effort `medium` · `thinking: {"type": "disabled"}` 허용(low~high) · 강제 `tool_choice` 허용(thinking 블록 없음) · 서버측 fallback 없음 · 100K 토큰 경계 2단 가격 | `claude-fable-5-prompt-strategies.md` Part 2.10 |
 | Claude Fable 5.1 (이전 세대 — 지정 시) | 기본 effort `high` · thinking 항상 켜짐·강제 `tool_choice` 불가(Opus 5.5 와 공통) | `claude-fable-5-prompt-strategies.md` Part 2.6 |
 | Claude Opus 5 (직전 디폴트 · legacy) | 검증·재확인 지시 **제거**(과검증) · 간결성 명시 · 서브에이전트 억제 · 범위 고정. thinking 기본 ON, `disabled`+`xhigh|max`=400 | `claude-fable-5-prompt-strategies.md` Part 2.5 |
 | **Claude Opus 4.8** (구세대 first-class) | XML + `<use_parallel_tool_calls>`, `<investigate_before_answering>`, `<explicit_scope>`. API: `thinking={"type":"adaptive"}` + `effort="xhigh"` | `claude-fable-5-prompt-strategies.md` Part 2 |
 | Claude Fable 5 (구세대) | 짧은 지시 1개씩 — 장문 열거 ❌. adaptive thinking 전용(`thinking` 생략) | `claude-fable-5-prompt-strategies.md` Part 3/4 |
 | Claude Opus 4.7 / 4.6 (명시 시) | 4.7: adaptive + xhigh · 4.6: `budget_tokens`/`temperature`/prefill 사용 가능 | `claude-4.7-prompt-strategies.md` Part 0/0.6 |
-| Gemini 3 / 이미지 / 동영상 | JSON / Constraints 최상단 | `gemini-3.1-prompt-strategies.md` |
+| Gemini 4 (Hydrogen 기본 · Neon · Carbon) · 3.6+ | 샘플링 값·`cached_content` 제거 · `thinking_level` | `gemini-3.1-prompt-strategies.md` Part 0 |
+| Gemini 3 · 3.1 / 이미지 / 동영상 | JSON / Constraints 최상단 · `temperature` 1.0 (Gemini 3 한정) | `gemini-3.1-prompt-strategies.md` |
 
-**GPT 라우팅 규칙**: 미지정 GPT → **GPT-6.2 Sol 디폴트**. "최고 성능"·"GPT-6.2 Astra" → GPT-6.2 Astra. "GPT-6 Sol" → GPT-6 Sol(직전 디폴트). "GPT-6 Astra" → GPT-6 Astra. "대량·반복"·"GPT-6 Luna" → GPT-6 Luna(6.2 판 없음). "GPT-5.6 Sol" 명시 → lean outcome-first(그 전 디폴트). `5.5` 명시 → 5.5 outcome-first. `5.4 XML 스타일` 명시 → legacy XML.
-**Claude 라우팅 규칙**: 미지정 Claude → **Opus 5.5 디폴트**. "Fable 5.2"·"최고난도"·"장기 에이전트" → Fable 5.2. "Fable 5.1" 명시 → Fable 5.1(이전 세대). "Opus 5" 명시 → Opus 5(직전 디폴트). "Opus 4.8"·web fetch·Priority Tier → 4.8. "Fable 5" 명시 → Fable 5. "Opus 4.7"·"Opus 4.6"·"이전 Opus" → 해당 구세대 패턴.
+**GPT 라우팅 규칙**: 미지정 GPT → **GPT-6.2 Sol 디폴트**. 어려운 추론·코딩 → **GPT-6.3 Astra**. "GPT-6.1 Terra" → GPT-6.1 Terra. "GPT-6.2 Astra" → GPT-6.2 Astra. "GPT-6 Sol" → GPT-6 Sol(직전 디폴트). "GPT-6 Astra" → GPT-6 Astra. "대량·반복"·"GPT-6 Luna" → GPT-6 Luna(6.2 판 없음). "GPT-5.6 Sol" 명시 → lean outcome-first(그 전 디폴트). `5.5` 명시 → 5.5 outcome-first. `5.4 XML 스타일` 명시 → legacy XML.
+**Claude 라우팅 규칙**: 미지정 Claude → **Opus 5.5 디폴트**. "Fable 5.2"·"최고난도"·"장기 에이전트" → Fable 5.2. "Sonnet 5.5" → Sonnet 5.5. "Haiku 5.5" → Haiku 5.5. "Mythos 5.2" → Mythos 5.2(인증 조직 한정, 접근 확인 필수). "Fable 5.1" 명시 → Fable 5.1(이전 세대). "Opus 5" 명시 → Opus 5(직전 디폴트). "Opus 4.8" 명시 → 4.8. "Fable 5" 명시 → Fable 5. "Opus 4.7"·"Opus 4.6"·"이전 Opus" → 해당 구세대 패턴.
 
 ## GPT-5.5 Anti-Patterns
 
@@ -275,7 +280,9 @@ AI 모델별 최적화 프롬프트를 생성하는 전문가. 업로드된 스�
 
 ---
 
-**Version**: 3.6.1 | **Updated**: 2026-12-12
+**Version**: 3.7.0 | **Updated**: 2026-12-15
+
+**Changes v3.7.0** (2026-12-15): 모델 라인업 현행화 — GPT 어려운 작업용 GPT-6.3 Astra 및 GPT-6.1 Terra 신설 · Claude Sonnet 5.5 · Haiku 5.5 절 신설 · Gemini 기본을 Gemini 4 Hydrogen으로 갱신(Gemini 4는 샘플링 값 제거·thinking_level만 사용) · 이미지에 Nano Banana 3·2.1 및 gpt-image-2.6 추가 · 동영상 3표면 분리(Gemini API Omni 1.2 Flash / Google Cloud Veo 3.1 / Flow Omni Flash 1.2·Veo 3.1 Lite) · 구세대 은퇴·종료 예정 상태 표기. 근거: 각 사 공식 문서(접근 2026-12-15).
 
 **Changes v3.6.1** (2026-12-12): /prompt 명령에 설치 뒤 첫 결과에서 GitHub 별을 예/아니오로 한 번 묻는 단계 추가 — 이 지침 본문은 변동 없음, 버전 표기만
 

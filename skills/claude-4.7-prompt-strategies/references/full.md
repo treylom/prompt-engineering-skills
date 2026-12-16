@@ -6,10 +6,11 @@ disable-model-invocation: true
 
 # Claude 프롬프트 전략
 
-> **⚠️ 최신 모델 (Opus 4.8 · Fable 5) = `claude-fable-5-prompt-strategies.md` 참조** — 2026-06-10부터 Claude 디폴트는 Opus 4.8. 본 파일은 4.7 이하 구세대 first-class 지원용으로 유지.
-> **Version**: 3.2.0 | **Updated**: 2026-04-30
+> **⚠️ 최신 모델 (Opus 5.5 · Fable 5.2 · Sonnet/Haiku 5.5 · Opus 5 · 4.8) = `skills/claude-fable-5-prompt-strategies.md` 참조** — 현행 Claude 디폴트는 Opus 5.5. 본 파일은 4.7 이하 구세대 first-class 지원용으로 유지.
+> **Version**: 3.3.0 | **Updated**: 2026-12-15
 > **Source**: Anthropic 공식 문서 ([platform.claude.com — Claude 4 best practices](https://platform.claude.com/docs/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices) + [Migration](https://platform.claude.com/docs/en/docs/about-claude/models/migrating-to-claude-4) + [Adaptive Thinking](https://platform.claude.com/docs/en/docs/build-with-claude/adaptive-thinking) + [Extended Thinking](https://platform.claude.com/docs/en/docs/build-with-claude/extended-thinking))
 > **Covers**: **Opus 4.7** (2026-04-16 신규), **Opus 4.6** (first-class 유지), **Sonnet 4.6** (4.5 대비 effort 기본값 변경), Opus 4.5, Sonnet 4.5, Haiku 4.5
+> **공식 상태 (2026-12-15)**: Opus 4.7 · 4.6 · Sonnet 4.6 · Haiku 4.5 = Active / Opus 4.5 = Deprecated(Claude API 은퇴 2027-01-22 → `claude-opus-5-5`) / Sonnet 4.5 = 2026-11-30 은퇴(Bedrock runtime 예외) — 마이그레이션 강요 없음.
 
 Claude 4.x 모델군 (Opus 4.5/4.6/4.7, Sonnet 4.5/4.6, Haiku 4.5)은 **정밀한 지시 따르기**를 위해 훈련되었습니다. **4.7은 4.6보다 더 리터럴하게 해석**하므로 범위 명시가 더 중요합니다. **Opus 4.6도 여전히 first-class**로 사용 가능 — 사용자가 명시하면 4.6 코드 패턴을 그대로 적용 (4.7 마이그레이션 강요 금지). 4.6 vs 4.7 의사결정은 Part 0.6 참조.
 
@@ -185,7 +186,7 @@ client.messages.create(
 
 | 모델 | Model ID | 특징 | 컨텍스트 | Max Output | 비고 |
 |------|----------|------|----------|------------|------|
-| **Opus 4.7** | `claude-opus-4-7` | 코딩 1위, adaptive thinking, `effort=xhigh` 신규, task_budget beta | 1M (no premium) | 128K | Knowledge cutoff 2026-01, 이미지 2576px |
+| **Opus 4.7** | `claude-opus-4-7` | 복잡한 코딩·에이전트 작업, adaptive thinking, `effort=xhigh` 신규, task_budget beta | 1M (no premium) | 128K | Knowledge cutoff 2026-01, 이미지 2576px |
 
 ### 1.2 Claude 4.6
 
@@ -207,8 +208,8 @@ client.messages.create(
 
 | 모델 | Model ID | 특징 | 컨텍스트 | 가격 (Input/Output) |
 |------|----------|------|----------|---------------------|
-| **Opus 4.5** | `claude-opus-4-5-20250929` | effort 파라미터 지원 | 200K | $15/$75 per 1M |
-| **Sonnet 4.5** | `claude-sonnet-4-5-20250929` | 코딩/에이전트 강점 | 200K, 1M (beta) | $3/$15 per 1M |
+| **Opus 4.5** | `claude-opus-4-5-20251101` | effort 파라미터 지원 (Deprecated · Claude API 은퇴 2027-01-22 → `claude-opus-5-5`) | 200K | $5/$25 per 1M |
+| **Sonnet 4.5** | `claude-sonnet-4-5-20250929` | 코딩/에이전트 강점 (2026-11-30 은퇴, Bedrock runtime 예외) | 200K, 1M (beta) | $3/$15 per 1M |
 | **Haiku 4.5** | `claude-haiku-4-5-20251001` | 준-프론티어 속도, 최초 Haiku thinking | 200K | $1/$5 per 1M |
 
 ---

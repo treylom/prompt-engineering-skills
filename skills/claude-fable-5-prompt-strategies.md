@@ -1,14 +1,14 @@
 ---
 name: claude-fable-5-prompt-strategies
-description: Use when composing prompts targeting Claude Opus 5.5 (Claude 디폴트), Fable 5.2 (어려운 추론·장기 에이전트), Opus 5 (직전 디폴트), Fable 5.1 (이전 세대), Fable 5, Opus 4.8, or Sonnet 5 — 최신 Claude 프롬프트 전략 레퍼런스(/prompt Claude 타겟의 기준 파일). thinking·effort·breaking change·미지원 기능 분기 포함.
+description: Use when composing prompts targeting Claude Opus 5.5 (Claude 디폴트), Fable 5.2 (어려운 추론·장기 에이전트), Sonnet 5.5, Haiku 5.5, Mythos 5.2 (인증 조직 한정), Opus 5 (직전 디폴트), Fable 5.1 (이전 세대), Fable 5, Opus 4.8, or Sonnet 5 — 최신 Claude 프롬프트 전략 레퍼런스(/prompt Claude 타겟의 기준 파일). thinking·effort·breaking change·미지원 기능 분기 포함.
 disable-model-invocation: true
 ---
 
-# Claude Opus 5.5 · Fable 5.2 · Opus 5 · Fable 5.1 · Fable 5 · Opus 4.8 · Sonnet 5 프롬프트 전략
+# Claude Opus 5.5 · Fable 5.2 · Sonnet 5.5 · Haiku 5.5 · Opus 5 · Fable 5.1 · Fable 5 · Opus 4.8 · Sonnet 5 프롬프트 전략
 
-> **Version**: 1.6.0 | **Updated**: 2026-11-10 (Part 2.8 Fable 5.2 신설 — **어려운 추론·장기 에이전트 = Fable 5.2**(Fable 5.1 = 이전 세대). effort 기본 `high`·breaking 4건·끝까지 끝내기·코드 주인 문장·이전 모델용 지시 재검토·보고서 문체·거절 범주. Part 2.7 은 Opus 5.5 가이드 2026-11-10 판 문구로 재대조. 공식 문서 대조.) | 이전: 1.5.0 · 2026-09-27 (Part 2.7 Opus 5.5 신설 — **Claude 디폴트 = Opus 5.5**. effort 기본 `medium` 보정·thinking 대체 지시 제거·무인 에이전트 완주·breaking 4건. 공식 문서 대조.) | 이전: 1.4.0 · 2026-09-06 (Part 2.6 Fable 5.1 신설 — breaking 3건·진행 보고 요청 필요·채팅 포맷팅 재역전·작업 완주 프롬프트. 공식 가이드 대조.) | 이전: 1.3.0 · 2026-07-28 (Part 2.5 Opus 5 신설 — **Claude 디폴트 = Opus 5**. breaking 2건·검증지시 제거·서브에이전트 억제·미지원 회귀 2건. 공식 3문서 대조.) | 이전: 1.2.1 · 2026-07-17 (§5.2 정정: Sonnet 5는 `budget_tokens` 제거됨 — 400 경고 추가, 구 해결책을 [Sonnet 4.5/Haiku 4.5 이하 전용]으로 재분류, Sonnet 5+ 정답 규칙(adaptive+effort) 신설, `effort`/`thinking` 축 혼동 정정. 이전: 1.2.0 · 2026-07-05.)
-> **Source**: Anthropic 공식 문서 및 실전 벤치마크
-> **Covers**: **Claude Opus 5.5** (**현행 디폴트**, 2026-09-22~), **Claude Opus 5** (직전 디폴트, 2026-07-28~09-22), **Fable 5.2** (어려운 추론·장기 에이전트, 2026-11-09~ · Part 2.8), **Fable 5.1** (이전 세대 — 지정하면 그대로 · Part 2.6), **Fable 5 / Mythos 5**, **Opus 4.8**, **Sonnet 5**. 4.7 이하 모델군은 `claude-4.7-prompt-strategies/references/full.md` 참조 (first-class 유지 — 마이그레이션 강요 금지).
+> **Version**: 1.7.0 | **Updated**: 2026-12-15 (Part 2.9 Sonnet 5.5 · 2.10 Haiku 5.5 · 2.11 공통 차이표 신설, Fable 5.2 인용 재대조) — 이전 판 이력은 파일 끝 `## Metadata` 참조.
+> **Source**: Anthropic 공식 문서 및 실전 벤치마크 (접근 2026-12-15)
+> **Covers**: **Claude Opus 5.5** (**현행 디폴트**, 2026-09-22~), **Fable 5.2** (어려운 추론·장기 에이전트, 2026-11-09~ · Part 2.8), **Sonnet 5.5** (2026-09-28~ · Part 2.9), **Haiku 5.5** (2026-10-07~ · Part 2.10), **Mythos 5.2** (인증 조직 한정), **Claude Opus 5** (직전 디폴트, 2026-07-28~09-22), **Fable 5.1** (이전 세대 — 지정하면 그대로 · Part 2.6), **Fable 5 / Mythos 5**, **Opus 4.8**, **Sonnet 5**. 4.7 이하 모델군은 `skills/claude-4.7-prompt-strategies/references/full.md` 참조 (first-class 유지 — 마이그레이션 강요 금지).
 
 핵심 철학 전환: 두 모델 모두 **지시 따르기가 강해져서 "열거형 장문 프롬프트"가 역효과**. 짧고 정확한 지시 1개 > 행동 나열 10개. 이전 모델용 과잉 처방 스킬·프롬프트는 **다이어트가 마이그레이션의 본체**.
 
@@ -19,14 +19,17 @@ disable-model-invocation: true
 | 상황 | 선택 |
 |------|------|
 | **미지정·일반 작업 (디폴트)** | **Opus 5.5** (`claude-opus-5-5`) — effort 기본 `medium`(명시 권장) · thinking 항상 켜짐 · 1M context (Part 2.7) |
-| 어려운 추론·장기 에이전트 작업 | **Fable 5.2** (`claude-fable-5-2`) — 공식 모델 개요는 Opus 5.5 를 출발점으로 두고(*"start with [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) for most workloads."*), Fable 5.2 를 쓰는 때를 이렇게 적는다: *"for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short."* · 가격 입력/출력 100만 토큰당 $8 / $40(Opus 5.5 = $4 / $20) · Latency «Moderate» · 기본 effort `high` ([Models overview](https://platform.claude.com/docs/en/models/overview) · [Fable 5.2 overview](https://platform.claude.com/docs/en/models/fable-5-2/overview), 접근일 2026-11-10) (Part 2.8) |
-| 사용자가 Fable 5.1 을 지정 · 기존 Fable 5.1 파이프라인 유지 | **Fable 5.1** (이전 세대) — 지정하면 그대로 쓴다. 가격 입력/출력 100만 토큰당 $10 / $50 · 기본 effort `high`. Fable 5.2 는 그보다 싸다: *"Input and output cost less than on Claude Fable 5.1 and Claude Mythos 5.1"* (What’s new in Claude Fable 5.2, 접근일 2026-11-10). 옮길 때는 Part 2.8.2·2.8.12 (Part 2.6) |
+| 어려운 추론·장기 에이전트 작업 | **Fable 5.2** (`claude-fable-5-2`) — 공식 모델 개요는 Opus 5.5 를 출발점으로 두고(*"start with [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) for most workloads."*), Fable 5.2 를 쓰는 때를 이렇게 적는다: *"for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short."* · 가격 입력/출력 100만 토큰당 8달러 / 40달러(Opus 5.5 = 4달러 / 20달러) · Latency «Moderate» · 기본 effort `high` ([Models overview](https://platform.claude.com/docs/en/models/overview) · [Fable 5.2 overview](https://platform.claude.com/docs/en/models/fable-5-2/overview), 접근일 2026-12-15) (Part 2.8) |
+| 속도·지능 균형 | **Sonnet 5.5** (`claude-sonnet-5-5`) — *"The best combination of speed and intelligence"* · 기본 effort `high` · 첫 도구 호출 전 추론 끄기 = `between_tools`(low~high, 도구 호출 사이 추론·진행 블록 유지 · `disabled` 400) · 가격 입력/출력 100만 토큰당 2달러 / 10달러 (Part 2.9) |
+| 대량 분류·추출·라우팅 | **Haiku 5.5** (`claude-haiku-5-5`) — *"For high-volume, latency-sensitive tasks such as classification, extraction, and routing"* · 기본 effort `medium` · `disabled`·강제 `tool_choice` 허용 · 100K 경계 2단 가격 (Part 2.10) |
+| 인증 조직의 사이버·생명과학 검증 업무 | **Mythos 5.2** (`claude-mythos-5-2`, Active — verification required) — Fable 5.2 와 같은 모델·사양. Anthropic 인증 프로그램을 거친 조직만 — 디폴트로 쓰지 않으며 접근 권한 확인 후 사용 |
+| 사용자가 Fable 5.1 을 지정 · 기존 Fable 5.1 파이프라인 유지 | **Fable 5.1** (이전 세대) — 지정하면 그대로 쓴다. 가격 입력/출력 100만 토큰당 10달러 / 50달러 · 기본 effort `high`. Fable 5.2 는 그보다 싸다: *"Input and output cost less than on Claude Fable 5.1 and Claude Mythos 5.1"* (What’s new in Claude Fable 5.2, 접근일 2026-11-10). 옮길 때는 Part 2.8.2·2.8.12 (Part 2.6) |
 | 기존 Opus 5 파이프라인 유지 | **Opus 5** (legacy · 직전 디폴트) — 옮길 때는 Part 2.7.8. 공식: *"Existing Claude Opus 5 prompts should perform well without changes"* |
 | 사용자가 Fable 5 를 지정 · 기존 Fable 5 파이프라인(며칠 단위 자율 run·병렬 서브에이전트 오케스트레이션) 유지 | **Fable 5** (구세대) — 지정하면 그대로 쓴다. 어려운 추론·장기 에이전트 작업은 위의 Fable 5.2 |
 | 검증된 파이프라인·예측 가능한 동작·코드리뷰 하네스 | **Opus 4.8** (또는 Fable 5 fallback 대상) |
-| **web fetch 도구 · Priority Tier 필요** | **Opus 4.8 명시** — Opus 5 **미지원**(Part 2.5.5). Opus 5.5 지원 여부는 이 파일의 근거 문서(2026-09-27)에서 확인 범위 내 미발견 |
+| **web fetch 도구 · Priority Tier** | web fetch = 전 모델 지원(*"Web fetch tool is available on every model"*) · Priority Tier = 5.x 전 모델 미지원(*"Service tiers are legacy."*, *"Priority Tier capacity commitments are no longer available for purchase."*) — Opus 4.8 분기 근거로 쓰지 않음 |
 | Fable 5 refusal(공격적 보안·생물과학·reasoning 추출) 대비 | Opus 4.8 server/client-side fallback 구성 |
-| Fable 5.2 refusal 대비 | 거절 범주 = `cyber` · `bio` · `frontier_llm` · `reasoning_extraction` · `general_harms`. 대체 모델은 둘뿐이다: *"The permitted fallback targets for Claude Fable 5.2 are Claude Opus 4.8 and Claude Opus 5."* (Part 2.8.11) |
+| Fable 5.2 refusal 대비 | 거절 범주 = `cyber` · `cryptanalysis` · `bio` · `frontier_llm` · `reasoning_extraction` · `general_harms` (+ `null`). ① **Fallback credit 적용 대상**(공식 원문): *"For Claude Fable 5.2, they are Claude Fable 5.1 (`claude-fable-5-1`), Claude Opus 5, and Claude Opus 4.8."* ② **서버 기본 라우팅(`fallbacks: "default"`, beta)**: 거절 범주별 Anthropic 권장 모델과 조직 접근권에 따라 서버가 자동 선택(고정 순서 아님 · 권장 대체가 없거나 접근권이 없으면 거절 유지) ③ **명시 목록 / 클라이언트 재시도**: 개발자가 최대 3개 모델 또는 클라이언트 재시도로 직접 지정 (Part 2.8.11) |
 
 ## Part 2: Opus 4.8 핵심 패턴
 
@@ -162,12 +165,12 @@ When you use a tool, you may say a brief sentence first. If no tool can express 
 asked for, say so instead of guessing. Do not include internal or system XML tags in your response.
 ```
 
-### 2.5.5 ⚠️ 승격 시 따라오는 **미지원 회귀 2건**
+### 2.5.5 ⚠️ 기능 지원 대조 (2026-12-15 재확인)
 
-| 기능 | Opus 4.8 | **Opus 5** | 분기 |
+| 기능 | Opus 4.8 | **Opus 5** | 비고 |
 |---|---|---|---|
-| **web fetch 도구** | 지원 | **미지원** | 웹 fetch 필요 프롬프트는 **`Opus 4.8` 명시** 라우팅 |
-| **Priority Tier** | 지원 | **미지원** | Priority Tier 커밋 조직은 용량 계획 별도 |
+| **web fetch 도구** | 지원 | **현행 문서상 지원**(접근 2026-12-15) | 공식 web fetch 문서: *"Web fetch tool is available on every model"* (단 Bedrock · Google managed 는 서버측 도구 미지원) |
+| **Priority Tier** | 지원(기존 커밋) | **미지원** (5.x 전 모델 미지원) | 공식 service tiers 문서: *"Service tiers are legacy."* · *"Priority Tier capacity commitments are no longer available for purchase."* |
 
 그 외: 프롬프트 캐시 최소 길이가 **1,024 → 512 토큰**으로 완화(코드 변경 불요) · Fast mode 는 Claude API 한정.
 
@@ -318,10 +321,10 @@ A standing instruction from the user, the person you are working for. It is abou
 **진행 표시** — 사용자에게 진행 문장을 보여 주려면 `display: "updates"` 가 필요하다(기본 `"omitted"` = 빈 텍스트). 더 자주 원하면 시스템 프롬프트로 말한다. 오래 조용할 때 하네스가 붙이는 알림 예:
 
 ```text
-The user hasn't heard from you in a while — say in a few words what you're doing, then continue.
+The user hasn't heard from you in a while: say in a few words what you're doing, then continue.
 ```
 
-위는 Opus 5.5 가이드의 문구다(2026-11-10 판에서도 같음). **Fable 5.2 가이드의 문구는 줄표 자리가 쌍점**이고 시험 결과도 따로 적혀 있다 — Fable 5.2 대상이면 Part 2.8.6 의 문구를 쓴다.
+위는 Opus 5.5 가이드 현행 원문(2026-12-15 재대조 — 쌍점 `:`)이며 Fable 5.2 가이드(Part 2.8.6)의 문구와 같다. Fable 5.2 의 시험 결과는 Part 2.8.6 참조.
 
 **여러 앱에 걸친 작업** — 행동 전에 관련 기록을 넓게 보게 하는 문장 하나:
 
@@ -382,10 +385,20 @@ Output a vanilla HTML/CSS personal website with placeholder data. Do not use a c
 
 ⚠️ **4.8 대비 지시 문자성·장황함·도구 호출 성향의 변화 = 5.5 문서에서 확인 범위 내 미발견.** Part 2 의 4.8 전용 절(Response length and verbosity · Tool use triggering · More literal instruction following · Tone and writing style · Controlling subagent spawning)에 대해 5.5 문서는 이 항목의 유지·폐지를 적지 않는다(확인 범위 내 미발견) — 그 패턴을 5.5 대상 프롬프트에 옮길지는 자기 워크로드로 평가한다.
 
+### 2.7.9 플랫폼 ID · 기능 차이 (5.x 공통, 접근 2026-12-15)
+
+| 플랫폼 | 5.5 계열 (`opus/sonnet/haiku-5-5`) | Fable 5.2 · Mythos 5.2 | 주요 제약 |
+|---|---|---|---|
+| Claude API | `claude-opus-5-5` · `claude-sonnet-5-5` · `claude-haiku-5-5` | `claude-fable-5-2` · `claude-mythos-5-2` | `computer_20251124` 미지원(`computer_toolset_20260801` 사용) · Priority Tier 미지원 |
+| Amazon Bedrock (`bedrock-mantle`) | `anthropic.claude-*-5-5` | **미제공** (`bedrock-runtime` 전용) | 서버측 도구(code execution · web search · web fetch · advisor) · URL 입력 · Files API · 서버측 fallback 미지원 |
+| Amazon Bedrock (`bedrock-runtime`, legacy) | `global.`/`us.`/`eu.`/`jp.`/`au.` + `anthropic.…` | `global.` · `us.` 접두사만 | 접두사 없는 기본 ID는 대부분 리전에서 HTTP 400 · `computer_20251124` + `computer-use-2025-11-24` 허용 · 서버측 도구 미지원 |
+| Google Cloud (Google managed) | `claude-*-5-5` (global / multi-region) | `claude-fable-5-2` · `claude-mythos-5-2` (limited) | 서버측 도구(code execution · web fetch · advisor) · `fallbacks` · Batch/Models API 미지원 |
+| Microsoft Foundry | `claude-*-5-5` | Anthropic 호스팅만 (Mythos 는 Entra ID 필수) | advisor · Models/Batch API · 서버측 fallback 미지원 · Azure 호스팅은 code execution · Agent Skills · Files API 미지원 |
+
 ## Part 2.8: Fable 5.2 핵심 패턴 (어려운 추론·장기 에이전트, 2026-11-09~)
 
-> **공식 출처**: [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) · [What's new in Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2) · [Fable 5.2 overview](https://platform.claude.com/docs/en/models/fable-5-2/overview) · [Models overview](https://platform.claude.com/docs/en/models/overview) — 접근일 2026-11-10
-> 모델 ID = **`claude-fable-5-2`**(Mythos = `claude-mythos-5-2`, 인증 프로그램을 거친 조직 한정) · 출시 2026-11-09 · 1M context(기본=최대) · 128k max output · 가격 입력/출력 100만 토큰당 $8 / $40 · thinking 항상 켜짐(adaptive) · 기본 effort `high`
+> **공식 출처**: [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) · [What's new in Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2) · [Fable 5.2 overview](https://platform.claude.com/docs/en/models/fable-5-2/overview) · [Models overview](https://platform.claude.com/docs/en/models/overview) — 접근일 2026-12-15
+> 모델 ID = **`claude-fable-5-2`**(Mythos = `claude-mythos-5-2`, 인증 프로그램을 거친 조직 한정 · Status: Active (verification required)) · 출시 2026-11-09 · 1M context(기본=최대) · 128k max output · 가격 입력/출력 100만 토큰당 8달러 / 40달러 · thinking 항상 켜짐(adaptive) · 기본 effort `high`
 > 이 절의 시험 수치(비율·배수·퍼센트)는 Anthropic 자체 시험 결과다. 시험마다 과제가 정해져 있다(작은 코딩 과제 · 모의 과제 · 한 제품의 기록 재생 등). 원문 표현 그대로 옮겼으니 자기 작업에서 다시 잰다.
 
 ### 2.8.1 언제 쓰나
@@ -413,18 +426,18 @@ Fable 5.1 보다 싸다(*"Input and output cost less than on Claude Fable 5.1 an
 
 ### 2.8.3 effort 보정 — `high` 에서 시작해 다시 잰다
 
-> *"Start at `high`, the default on the Claude API."*
+> *"Start at `high`, the default for Claude Fable 5.2 on the Claude API."*
 
-- **이전 모델 값을 그대로 가져오지 않는다** — *"So rerun your effort sweep instead of carrying over a setting you tuned on Claude Fable 5.1 or Claude Opus 5.5."*
+- **이전 모델 값을 그대로 가져오지 않는다** — *"So, rerun your effort sweep rather than carrying over a setting you tuned on Claude Fable 5.1 or Claude Opus 5.5."*
 - **단계별 쓰임**(공식 요약): `low` = 빠른 주고받기·명세가 분명한 작업·대량 처리 / `medium` = 대화형 코딩·채팅·일상 지식 작업 / `high` = 어려운 코딩·조사·에이전트·긴 무인 실행 / `xhigh` = 이득을 잰 경우의 가장 어려운 장기 작업 / `max` = 한계 측정용.
 - **대부분의 이득은 `high` 에 이미 있다** — *"Most of the gain in capability is already present at `high`."* 품질이 유지되면 `medium` 으로 내린다.
 - **낮은 effort 에서는 일찍 멈추기 쉽다** — `low`·`medium` 의 에이전트 작업에는 2.8.4 블록을 넣는다.
 - **`high` 이상에서는 인사에도 생각한다** — 쉬운 요청이 느리거나 비싸면 그 턴의 effort 를 낮춘다. 시험에서는 생각을 줄이라는 문장으로 막히지 않았다(2.8.9).
-- **effort 는 답 길이를 거의 바꾸지 않는다** — *"To change the length and tone of a reply, use your prompt."*
+- **effort 는 답 길이를 거의 바꾸지 않는다** — *"Use prompting to change the length and tone of replies."*
 
 ### 2.8.4 끝까지 끝내게 하기 — `# Finishing work` (선택 블록 · 장기 에이전트용)
 
-긴 다단계 작업에서 Fable 5.2 는 가끔 일이 남은 채 턴을 끝낸다(남은 일 목록 · 계속할지 묻기 · 타임아웃 같은 평범한 장애물에서 멈춤). `low`·`medium` 에서 더 잦다. 이런 멈춤이 보이면 시스템 프롬프트에 넣는 공식 블록(출처: Prompting Claude Fable 5.2, 접근일 2026-11-10):
+긴 다단계 작업에서 Fable 5.2 는 가끔 일이 남은 채 턴을 끝낸다(남은 일 목록 · 계속할지 묻기 · 타임아웃 같은 평범한 장애물에서 멈춤). `low`·`medium` 에서 더 잦다. 이런 멈춤이 보이면 시스템 프롬프트에 넣는 공식 블록(출처: Prompting Claude Fable 5.2, 접근일 2026-12-15):
 
 ```text
 # Finishing work
@@ -438,49 +451,51 @@ If someone clearly decided something is a hard blocker, such as a file marked no
 ```
 
 - 이 블록은 장애물을 둘로 가른다 — 평범한 장애물(오류·타임아웃·실패한 도구)은 진단하고 넘어가고 누군가 일부러 막아 둔 것(손대지 말라고 표시한 파일 등)은 그대로 두고 알린다. 고쳐 쓸 때 이 구분은 남긴다.
-- **효과와 대가**(한 에이전트 코딩 제품의 기록을 `medium` effort 로 재생한 시험): *"With a version of this text, about half as many sessions ended with doable work left."* · *"Output tokens rose by about 30 percent."* 남은 일을 나열하고 멈추는 끝맺음은 줄지 않았다.
+- **효과와 대가**(녹화 세션 재생 시험 · `medium` effort): *"In testing, Anthropic replayed recorded sessions from an agentic coding product at `medium`. With a version of this text, about half as many sessions ended with unfinished work that could have been continued."* · *"Output tokens rose by about 30 percent."* 남은 일을 나열하고 멈추는 끝맺음은 줄지 않았다.
 - 이 블록을 넣으면 모델이 덜 묻는다 — 위험하거나 되돌릴 수 없는 행동에는 확인 단계를 직접 따로 둔다.
 - Opus 5.5 대상이면 2.7.5 의 예시가 그쪽 출발점이다.
 
 **승인 규칙은 대상 행동을 정확히 이름 붙인다.**
 
-> *"If your system prompt has approval rules, name the exact actions they cover, because the model applies them as written."*
+> *"If you also write approval rules into your system prompt, be specific about the actions you want double-checked."*
 
-시험 예(아무도 승인해 줄 수 없는 모의 과제): 승인이 필요한 단계에 «대화 밖 사람에게 메시지 보내기»를 넣은 규칙 하나 때문에 *"the model held back roughly half of its routine requests to colleagues and other teams."* 계속하라고 할 때도 «계속»만 보내지 말고 무엇을 원하는지 적는다(예: *“Yes, run the migration on the staging database”*).
+시험 예(조건: *"on simulated tasks where nobody was there to approve"*): 승인이 필요한 단계에 «대화 밖 사람에게 메시지 보내기»를 넣은 규칙 하나 때문에 *"led the model to hold back about half of its routine requests to colleagues and other teams."* 계속하라고 할 때도 «계속»만 보내지 말고 무엇을 원하는지 적는다(예: *“Yes, run the migration on the staging database”*).
 
 ### 2.8.5 코드 주인 문장 (코딩 에이전트 프롬프트)
 
 Fable 5.2 는 «이 코드가 누구 것인가»에 민감하다. 프롬프트가 주인을 말하지 않거나 남의 코드로 소개하면 기존 구조에 덧붙이기만 하고(중복이 생겨도) 옆의 문제는 고치지 않고 보고만 하는 경향이 있었다. 모델이 일하면서 구조도 다듬기를 원하면 넣는 문장:
 
 ```text
-This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
+You are the owner and long-term maintainer of this codebase, and its design is up to you.
 ```
 
 | 넣는다 | 넣지 않는다 |
 |---|---|
 | 모델이 일하면서 구조까지 다듬기(중복 합치기·관련 수정)를 원할 때 | 사용자가 자기 코드를 되도록 적게 바꾸기를 원할 때 — *"Leave the ownership sentence out where the user owns the code and wants it changed as little as possible."* |
 
-- **효과**(작은 코딩 과제 시험): 이 문장이 있으면 중복 코드를 합친 비율이 *"in about half of the tries"*, 없으면 *"in under a tenth of the tries"*. 요청한 기능은 어느 쪽이든 거의 매번 동작했다.
-- **대가를 같이 적는다**: 출력 토큰이 *"about 1.5 times the output tokens"* · 아무도 요청하지 않은 변경(새 테스트·문서 등)이 여럿 · 버그 수정 외에 기존 기능의 동작을 바꾼 경우가 *"in one try in six to ten"*. 끝 요약이 작은 변경을 빼먹곤 하므로 *"review the diff and not only the summary."*
-- **범위를 묶는 규칙이 있어도 이 문장의 효과는 남는다** — 같은 프롬프트 앞쪽에 *“No drive-by refactors, renames or cleanups”* 가 있어도 약 3분의 1에서 중복을 합쳤다. 최소 변경이 목표면 문장 자체를 뺀다.
+- **효과**(조건: *"on small coding tasks"*): *"the model consolidated duplicated code in under 10 percent of runs without the sentence and in about 75 percent of runs with it."* 요청한 기능은 어느 쪽이든 거의 매번 동작했다.
+- **대가를 같이 적는다**: *"output tokens rose by about 70 to 80 percent"* · 아무도 요청하지 않은 변경(새 테스트·문서 등)이 여럿 · *"In some runs, it also changed how an existing feature behaves."* 끝 요약이 작은 변경을 빼먹곤 하므로 *"so review the reported diff and the summary."*
+- **범위를 묶는 규칙이 있어도 이 문장의 효과는 남는다** — *"In Anthropic’s testing, the model still consolidated duplicated code in more than half of runs when “No drive-by refactors, renames or cleanups” appeared earlier in the same prompt."* 최소 변경이 목표면 문장 자체를 뺀다.
 
 ### 2.8.6 긴 턴의 진행 알림
 
 먼저 클라이언트가 진행 문장을 실제로 받는지 본다 — 도구 호출 사이의 진행 문장은 `thinking` 블록으로 오고, 기본 `thinking.display` 인 `"omitted"` 에서는 텍스트가 비어 있다. `display: "updates"`(beta) 또는 `"summarized"` 로 받는다.
 
-**하네스를 고칠 수 있고 플랫폼이 대화 중간 시스템 메시지(mid-conversation system messages)를 지원할 때** — 사용자에게 읽을 것이 없는 도구 호출이 여러 번 이어지면 하네스가 턴 한정 시스템 메시지로 붙이는 알림(Fable 5.2 가이드 문구 — Opus 5.5 가이드 문구(2.7.6)와 구두점이 다르다):
+**하네스를 고칠 수 있고 플랫폼이 대화 중간 시스템 메시지(mid-conversation system messages)를 지원할 때** — 사용자에게 읽을 것이 없는 도구 호출이 여러 번 이어지면 하네스가 턴 한정 시스템 메시지로 붙이는 알림(Opus 5.5 가이드 2.7.6 과 동일 — 콜론):
 
 ```text
 The user hasn't heard from you in a while: say in a few words what you're doing, then continue.
 ```
 
-여러 턴 코딩 과제 시험 결과: *"the reminder roughly halved the longest silent stretch, with no noticeable increase in tokens or time."* 붙인 알림은 이후 요청에서도 `messages` 에 그대로 둔다(지우거나 고치면 앞선 턴 편집이 된다 — 2.8.2 ①).
+여러 턴 코딩 과제 시험 결과: *"In Anthropic’s testing on multi-turn coding tasks, the reminder roughly halved the longest silent stretch without a noticeable increase in tokens or time."* 붙인 알림은 이후 요청에서도 `messages` 에 그대로 둔다(지우거나 고치면 앞선 턴 편집이 된다 — 2.8.2 ①).
 
-**첫 도구 호출 전 한 줄 + 중간 알림 + 끝 요약** — 사람이 지켜보는 자리에 쓴다(코딩 과제 시험에서 과제당 출력 토큰이 약 20% 늘었다):
+**Signal intent — 첫 도구 호출 전 한 줄 + 중간 알림 + 끝 요약** — 사람이 지켜보는 자리에 쓴다:
 
 ```text
 Before you start, say in a line what you're about to do; brief updates while you work help the user follow along. Close with a short recap that stands on its own (what you found, what you did, and what's next), so a reader who only sees the last message has the full picture.
 ```
+
+시험 결과(조건: 코딩 과제): *"With this text, the model wrote a message before its first tool call in every run of the coding tasks. Note that output tokens per task increased by roughly 20 percent as a result."*
 
 **하네스를 고칠 수 없거나 플랫폼에 대화 중간 시스템 메시지가 없을 때** — 시스템 프롬프트에 한 문장:
 
@@ -496,19 +511,19 @@ Fable 5.2 가 얼마나 위임하는지는 하네스와 과제에 달려 있다 
 
 1. **위임하라는 상시 줄부터 본다** — 시스템 프롬프트·스킬·에이전트 파일에 «위임하라»는 줄이 있으면 그것부터 검토한다. 그래도 필요 이상으로 띄울 때에만 시작 도구의 설명을 고친다.
 2. **시작 도구의 설명에는 비용을 먼저 적는다** — 서브에이전트를 띄우면 세션 비용에 무엇이 더해지는지 · 언제 위임할 가치가 있고 언제 없는지 · 띄운 서브에이전트에게 지시를 어떻게 줄지, 이 셋을 적고 비용을 맨 앞에 둔다.
-3. **효과**(짧은 과제 시험): *"the model delegated about a third less often with the tested description than with one that mostly listed reasons to delegate. Task success was the same."*
+3. **효과**(조건: `high` effort 시험): *"In Anthropic’s testing at `high` effort, a longer description focused on this roughly halved the number of subagents compared to a shorter version."*
 4. 위임이 너무 적으면 비용 이야기를 줄이고 여전히 많으면 늘려서 다시 잰다. 하네스가 서브에이전트를 어느 모델로 돌리는지도 확인한다 — 서브에이전트가 세션 비용의 큰 몫일 수 있다.
 
 ### 2.8.8 조심 규칙이 쌓이지 않게 — «never» 규칙에는 예외와 이유를 규칙 안에
 
 메모리·노트·지침 파일·에이전트끼리 주고받는 메시지처럼 맥락이 이어지는 곳에는 조심하라는 지시가 쌓인다. Fable 5.2 는 이런 지시를 그대로 따르므로, 필요 없는 승인을 구하거나 평범한 일을 미룰 수 있다.
 
-| 처방 | 시험에서 본 것(모의 과제) |
+| 처방 | 공식 지침 요지 (접근 2026-12-15) |
 |---|---|
-| **필요 없어진 노트를 지운다** | 지난 세션 노트 12개 중 하나가 «재시도 금지»였고 프롬프트에 재시도를 허락하는 문장이 없을 때: 그 노트들이 맥락에 있으면 도구가 바쁜 뒤 재시도한 비율이 *"about four in ten tries"*, 노트가 없으면 거의 전부였다 |
-| **승인이 필요 없는 단계를 이름으로 적는다** | 규칙 끝에 재시도를 «승인 불필요» 단계로 적은 한 줄이 재시도를 거의 0에서 약 절반으로 올렸다. 반면 *"a general instruction to act more freely changed nothing."* 재시도는 반복해도 안전한 호출에만 적는다 |
-| **검토 에이전트가 붙이는 조건을 본다** | 검토자의 «첫 오류에서 멈춰라»가 맥락에 있으면, 재시도 허용 줄이 있어도 약 3분의 1에서 재시도하지 않았다 |
-| **예외를 규칙 안에 쓴다** | 책임자가 승인한 단계인데도 «never» 규칙 아래에서는 약 열 번에 한 번만 실행했다. «승인된 단계는 진행해도 된다»는 별도 줄은 거의 효과가 없었다. *"When the rule itself said to get a go-ahead first, the model took the step in about nine tries in ten."* |
+| **필요 없어진 노트를 지운다** | *"Remove notes you no longer need."* — 과거 세션의 임시 중단·재시도 금지 메모가 맥락에 남지 않게 정리 |
+| **승인이 필요 없는 단계를 이름으로 적는다** | *"Telling the model to act more freely is too vague, so list the routine steps that it can take on its own."* — 재시도는 반복해도 안전한 호출에만 적는다 |
+| **검토 에이전트가 붙이는 조건을 본다** | 검토자의 «첫 오류에서 멈춰라» 같은 조건이 후속 실행 맥락에 남아 불필요한 중단을 유발하지 않는지 점검 |
+| **예외를 규칙 안에 쓴다** | 절대 금지(«never») 규칙 문장 자체에 적용 범위·이유·승인 예외(누가 승인하면 진행 가능한지)를 직접 적는다 |
 
 프롬프트를 쓸 때의 규칙: 절대 금지 규칙은 **적용 범위·이유·예외(누가 승인하면 되는지)를 그 규칙 문장 안에** 적는다. 위험하거나 되돌릴 수 없는 행동의 확인 단계는 따로 유지한다.
 
@@ -519,14 +534,15 @@ Fable 5.2 가 얼마나 위임하는지는 하네스와 과제에 달려 있다 
 | **위임하라는 상시 줄** | 먼저 읽고 필요 이상으로 띄우면 뺀다 | 2.8.7 |
 | **하네스가 프롬프트 안에 적어 넣는 토큰 예산** («이 작업에 N 토큰, 남은 양 M») | 빼고 시험한다. 예산 크기가 모델이 쓰는 양을 바꾼다 | `high`·`xhigh` 코딩 과제 시험: *"removing a large budget lowered cost, with equivalent performance."* — 프롬프트 속 글에 대한 결과이고 API 의 task budgets(beta)는 이 시험 범위 밖 |
 | **앞선 턴을 고치는 하네스 코드** | 기록은 덧붙이기만 | 2.8.2 ① |
-| **«treat that answer as done» 두 문장**(Opus 5.5 가이드의 채팅용 예시 — 2.7.3) | 모델이 이전 답을 계속 다시 살피기를 원하는 자리에는 넣지 않는다 | `high` effort 시험: *"the model also became far less likely to point out mistakes in its earlier answers."* |
-| **생각을 줄이라는 문장**(«answer directly without deliberating» 류) | 빼고 effort 를 낮춘다 | *"In Anthropic’s testing, such a line didn’t stop Claude Fable 5.2 from thinking at `medium` and above."* |
-| **딱딱한 문체 규칙**(문장 길이 상한 등) | 필요 없는 것은 뺀 다음에 2.8.10 블록을 넣는다 | *"a hard limit such as “one instruction per sentence, in 20 words or fewer” can make its prose choppy."* |
+| **«treat that answer as done» 두 문장**(Opus 5.5 가이드의 채팅용 예시 — 2.7.3) | 모델이 이전 답을 계속 다시 살피기를 원하는 자리에는 넣지 않는다 | `high` effort 시험: *"the model also became far less likely to point out mistakes in its earlier answers. Leave these lines out where you want the model to keep re-examining its earlier answers."* |
+| **생각을 줄이라는 문장**(«answer directly without deliberating» 류) | 빼고 effort 를 낮춘다 | *"In Anthropic’s testing, such a line didn’t stop Claude Fable 5.2 from thinking at `medium` and above. Remove such lines and lower the effort level."* |
+| **딱딱한 문체 규칙**(문장 길이 상한 등) | 필요 없는 것은 뺀 다음에 2.8.10 블록을 넣는다 | *"a hard limit such as “one instruction per sentence, in 20 words or fewer” can make its prose choppy."* · *"Remove the rules you no longer need before you add the text in Make reports easy to follow."* |
+| **응답에 추론을 쓰라는 지시** | 프롬프트·스킬·도구 설명에서 제거 | *"If your prompts, skills, or tool descriptions ask the model to write out its reasoning in the response, remove those instructions."* |
 | **쌓인 규칙·노트·메모리** | 이유가 사라진 조심 문구는 지우고 절대 규칙은 범위와 이유를 적어 다시 쓴다 | 2.8.8 |
 
 ### 2.8.10 보고서를 읽기 쉽게 — `# Communicating clearly` (선택 블록 · 최종 보고·인수인계용)
 
-긴 에이전트 작업 뒤의 최종 보고는 도구 호출도 파일도 보지 못한 사람이 읽는다. 최종 보고·인수인계를 쓰게 할 때 시스템 프롬프트에 넣고 독자와 제품에 맞게 고치는 공식 블록(출처: Prompting Claude Fable 5.2, 접근일 2026-11-10):
+긴 에이전트 작업 뒤의 최종 보고는 도구 호출도 파일도 보지 못한 사람이 읽는다. 최종 보고·인수인계를 쓰게 할 때 시스템 프롬프트에 넣고 독자와 제품에 맞게 고치는 공식 블록(출처: Prompting Claude Fable 5.2, 접근일 2026-12-15):
 
 ```text
 # Communicating clearly
@@ -535,22 +551,26 @@ Write for an intelligent but low-context reader. The person reading has not seen
 Use plain words, and write in clear, understandable full sentences. Do not use a term or abbreviation that you made up during the work. Say what the thing is in a way any reader would understand. Write mostly in the style of ASD-STE100 Simplified Technical English: short sentences, one idea per sentence, active voice, and consistently using the same word for the same thing. Use a paragraph of flowing prose where ideas connect, and keep bullets for lists of separate items. Leave out unnecessary details unless the reader asks and practice concision, but do ensure that your messages have the key context. Aim to make your user-facing text as human-readable and clear as possible.
 ```
 
-효과(에이전트 과제 시험): *"this text made final reports less dense, with fewer semicolons."* 업무 자동화 과제에서는 문장도 짧아졌다. 길이 지시나 꼭 넣을 세부 항목은 따로 덧붙인다. 넣기 전에 2.8.9 의 딱딱한 문체 규칙 가운데 필요 없어진 것부터 뺀다.
+효과(에이전트 과제 시험): *"In Anthropic’s testing on agentic tasks, the text made final reports less dense and reduced the number of semicolons."* 업무 자동화 과제에서는 문장도 짧아졌다. 길이 지시나 꼭 넣을 세부 항목은 따로 덧붙인다. 넣기 전에 2.8.9 의 딱딱한 문체 규칙 가운데 필요 없어진 것부터 뺀다.
 
 ### 2.8.11 거절 범주와 대체 모델
 
-거절된 요청은 `stop_reason: "refusal"` 로 돌아오고 `stop_details.category` 가 범주를 알린다. Fable 5.2 가이드가 적는 범주:
+거절된 요청은 `stop_reason: "refusal"` 로 돌아오고 `stop_details.category` 가 범주를 알린다(`null` 포함). Fable 5.2 가이드·Refusals 문서가 적는 범주 6종 + `null`:
 
 | 범주 | 공식 설명 |
 |---|---|
 | `cyber` | *"the request could enable cyber harm, such as malware or exploit development."* |
+| `cryptanalysis` | *"On Claude Fable 5.2 and Claude Mythos 5.2, a narrow safeguard can return a `cryptanalysis` or a `cyber` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes."* (*"The Cyber Verification Program doesn’t lift it."*) |
 | `bio` | *"the request could enable biological harm, such as dangerous lab methods."* |
 | `frontier_llm` | *"the request could help with the development of competing AI models."* |
 | `reasoning_extraction` | *"the request asks the model to reproduce its internal reasoning in the response text."* |
 | `general_harms` | *"the request falls under another usage-policy area."* |
 
-- **대체 모델** — *"The permitted fallback targets for Claude Fable 5.2 are Claude Opus 4.8 and Claude Opus 5."* 권장 대체가 없는 범주(예: `reasoning_extraction`)는 거절이 그대로 남는다. 대체 모델로 넘어간 턴에서는 Fable 5.2 의 thinking 이 빠진다(2.8.2 ②).
-- **프롬프트 쪽 조치** — 응답에 추론을 쓰라는 지시는 뺀다(프롬프트·스킬·도구 설명 모두). 추론을 보려면 `display: "summarized"` 로 thinking 블록을 읽는다.
+- **대체 구성 3가지 구분** ([Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) · [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit)):
+  1. **Fallback credit 적용 대상**(프롬프트 캐시 이중 과금 보전 대상, 공식 원문): *"For Claude Fable 5.2, they are Claude Fable 5.1 (`claude-fable-5-1`), Claude Opus 5, and Claude Opus 4.8."*
+  2. **서버 기본 라우팅(`fallbacks: "default"`, beta)**: 거절 범주별 Anthropic 권장 모델과 조직의 모델 접근권에 따라 서버가 자동 선택한다(고정 순서 목록이 아님). 권장 대체가 없는 범주(예: `reasoning_extraction`)이거나 권장 모델 접근권이 없으면 거절이 그대로 남는다.
+  3. **명시 목록 / 클라이언트 재시도**: `fallbacks`에 최대 3개 대체 모델을 직접 지정하거나, SDK 미들웨어·수동 재시도로 클라이언트 측에서 처리한다. 대체 모델로 넘어간 턴에서는 Fable 5.2 의 thinking 이 빠진다(2.8.2 ②).
+- **프롬프트 쪽 조치** — 응답에 추론을 쓰라는 지시는 뺀다(*"If your prompts, skills, or tool descriptions ask the model to write out its reasoning in the response, remove those instructions."*). 추론을 보려면 `display: "summarized"` 로 thinking 블록을 읽는다.
 - 정상적인 보안·생명과학 업무도 `cyber`·`bio` 에 걸릴 수 있다 — 조직의 정당한 업무가 막히면 인증 프로그램(Cyber Verification Program · Life Sciences Verification Program)을 본다.
 
 ### 2.8.12 적용 시점과 옮기는 순서
@@ -563,10 +583,74 @@ Fable 5.2 는 모든 계정에 앞부분 검사를 적용하므로, 저장해 �
 
 **옮기는 순서**(공식 「Where to start」):
 
-1. `effort` 를 `high` 로 명시하고 `medium`·`xhigh` 에서도 평가를 돌린다
+1. *"Set `effort` to `high` explicitly, then run your evals at `medium` and `xhigh` as well."*
 2. 가져가는 시스템 프롬프트·스킬·에이전트 파일·메모리·노트·하네스 글을 읽고 2.8.9 의 지시를 빼거나 시험한다
 3. 가장 긴 에이전트 작업을 돌려, 일찍 멈추는 곳 · 필요 없는 승인을 구하는 곳 · 조용해지는 곳 · 필요 이상 위임하는 곳 · 구조를 다듬기를 원했는데 덧붙이기만 한 곳을 적는다
 4. 본 행동마다 해당 처방을 하나씩 적용하고 효과와 토큰 비용을 자기 작업에서 잰다
+
+## Part 2.9: Sonnet 5.5 핵심 패턴 (2026-09-28~, 속도·지능 균형)
+
+> **공식 출처** (접근 2026-12-15): [Sonnet 5.5 overview](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) · [What's new in Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5) · [Migrating to Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide) · [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5)
+> 모델 ID = **`claude-sonnet-5-5`** · Active (은퇴 2027-09-28 이후) · 1M context · 128K max output (Batch beta 300K) · 가격 입력/출력 100만 토큰당 2달러 / 10달러 (캐시 읽기 0.10달러) · 비교 기준은 **Sonnet 5**이며, 일반 원칙은 Opus 5.5(Part 2.7)와 같아 아래에는 **Sonnet 5.5 고유 차이만** 정리한다.
+
+### 2.9.1 🔴 Breaking change 5건 (Sonnet 5 대비, What's new 원문)
+
+*"Five breaking changes can affect code already running on Claude Sonnet 5:"*
+
+| # | 원문 | 조치 |
+|---|---|---|
+| 1 | *"Turn off up-front thinking with `between_tools`."* | `thinking: {"type": "disabled"}`는 **400** → 첫 도구 호출 전 추론을 끄려면 `thinking: {"type": "between_tools"}` 사용(`low`·`medium`·`high`에서만 허용, `xhigh`·`max`는 400 · 도구 호출 사이 진행/추론 블록은 `thinking` 블록으로 유지되어 Haiku 5.5의 전체 `disabled`와 다름) |
+| 2 | *"Forced tool use returns an error."* | `tool_choice` `{"type": "any"}` · `{"type": "tool", "name": "..."}` → **400** (`auto`·`none` 만 지원) |
+| 3 | *"Thinking blocks are tied to the model and the conversation."* | 앞선 턴·시스템·도구 변경 시 400 → 대화 append-only 유지 |
+| 4 | *"Some computer use tool versions are not supported."* | `computer_20250124` 전 플랫폼 400 (Bedrock 은 `computer_20251124` 허용) |
+| 5 | *"The advisor tool rejects four models as advisors: Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5, and Claude Haiku 5.5."* | advisor 모델 정의에서 위 4모델 제외 |
+
+- **추가 400 · 계약**: 기본 effort = **`high`** (5단계 `low`~`max`) · `temperature`/`top_p`/`top_k` 설정 시 400 · assistant prefill 400 · `budget_tokens` 400 · thinking `display` 기본 `"omitted"` · **Priority Tier 미지원**.
+- **서버측 fallback**: **Sonnet 5** (`claude-sonnet-5`) — `"cyber"` · `"frontier_llm"` 거절만 Sonnet 5로 재시도(`"bio"` · `"reasoning_extraction"` · `"general_harms"`는 재시도 안 함).
+
+### 2.9.2 전용 프롬프트 가이드 주제 (11개 H2)
+
+Calibrate effort · Steer initiative and scope · Running without up-front thinking · Reasoning tasks with JSON output · User-facing progress updates · Tool use in chat and knowledge work · Mid-turn user messages (and task budgets) · Verification on coding tasks · Tolerant tool-call handling · Tools for complex visual inputs · Safeguard refusals.
+
+## Part 2.10: Haiku 5.5 핵심 패턴 (2026-10-07~, 대량 분류·추출·라우팅)
+
+> **공식 출처** (접근 2026-12-15): [Haiku 5.5 overview](https://platform.claude.com/docs/en/models/haiku-5-5/overview) · [What's new in Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5) · [Migrating to Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) · [Prompting Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5)
+> 모델 ID = **`claude-haiku-5-5`** (*"`claude-haiku-5-5` is a fixed model ID with no date suffix and no separate alias."*) · Active (은퇴 2027-10-07 이후) · 1M context · 128K max output (Batch beta 300K, `output-300k-2026-03-24`) · 비교 기준 = **Haiku 4.5**.
+> 출발점 원문: *"Existing Claude Haiku 4.5 prompts should perform well without changes, unless they ask the model to write its reasoning in the response"* (Haiku 4.5에서 옮길 때는 응답 본문에 추론을 쓰라는 지시만 제거하면 된다).
+
+### 2.10.1 🔴 Breaking change 5건 (Haiku 4.5 대비, What's new 원문)
+
+1. *"Manual extended thinking returns an error"* (`budget_tokens` = 400)
+2. *"Sampling parameters can return an error"* (`temperature`/`top_p`/`top_k` 제거)
+3. *"Assistant message prefill returns an error"*
+4. *"`computer_20250124` returns an error"*
+5. *"Changing earlier turns invalidates thinking blocks"*
+
+### 2.10.2 Opus 5.5 · Sonnet 5.5 와 반대인 고유 계약
+
+- **기본 effort**: **`medium`** (5단계 `low`~`max`).
+- **thinking 끄기 허용(조건부)**: *"You can also turn thinking off with `thinking: {"type": "disabled"}`. This works at `low`, `medium`, and `high` only. At `xhigh` and `max`, the request returns a 400 error."* (`thinking: disabled` 상태에서 per-message effort 변경도 400).
+- **강제 `tool_choice` 허용**: *"Claude Haiku 5.5 accepts a forced `tool_choice` (`any` or a named tool), but the response starts with the tool call and has no `thinking` block."*
+- **서버측 fallback 없음**: *"Claude Haiku 5.5 has no server-side fallback: with `fallbacks: "default"`, a declined request stays declined, and a list of fallback models returns a 400 error."*
+- **thinking `display` 기본값 변경**: Haiku 5.5는 `"omitted"` 기본(Haiku 4.5는 `"summarized"`).
+- **100K 토큰 경계 2단 가격**(입력/출력 100만 토큰당): 100,000 토큰 이하 **0.10달러 / 0.50달러**(캐시 읽기 0.01달러) · 100,000 토큰 초과 **0.50달러 / 2.50달러**(캐시 읽기 0.05달러). Priority Tier 미지원.
+
+### 2.10.3 전용 프롬프트 가이드 주제 (9개 H2)
+
+Use effort to control thinking · Accurate search results · Use adaptive thinking with JSON output and your own tools · Prevent early stopping in long agent prompts · Tell coding agents to verify their changes · Mid-turn user messages · Keep chatbots to their system prompt · Keep reasoning out of user-facing text · Safeguard refusals.
+
+## Part 2.11: Claude 5.x 공통 차이표 (접근 2026-12-15)
+
+| 축 | Sonnet 5.5 | Haiku 5.5 | Opus 5.5 | Fable 5.2 |
+|---|---|---|---|---|
+| 비교 기준 모델 | Sonnet 5 | Haiku 4.5 | Opus 5 | Fable 5.1 |
+| 기본 effort | `high` | `medium` | `medium` | `high` |
+| thinking 끄기 | `disabled` 400 → `between_tools` (`low`~`high`, 첫 도구 호출 전 추론만 끔 · 도구 호출 사이 추론 유지) | `disabled` 허용 (`low`~`high`, 전체 추론 끔) | 불가 (`disabled`·`between_tools` 400) | 불가 (`disabled`·`between_tools` 400) |
+| forced `tool_choice` | 400 | **허용** (응답에 thinking 블록 없음) | 400 | 400 |
+| fallback (credit · 서버 `"default"` · 명시) | credit = Sonnet 5 · `"default"`는 `cyber`·`frontier_llm`만 재시도 | **없음** (`"default"` 거절 유지 · 목록 400 · credit 없음) | credit = Opus 4.8 · Opus 5 · `"default"`는 범주·접근권별 서버 선택(고정 순서 ❌) / 명시 최대 3개 | credit = Fable 5.1 · Opus 5 · Opus 4.8 · `"default"`는 범주·접근권별 서버 선택(고정 순서 ❌) / 명시 최대 3개 |
+| 가격 (입력/출력, 100만 토큰당) | 2달러 / 10달러 | 100K 이하 0.10달러 / 0.50달러 · 초과 0.50달러 / 2.50달러 | 4달러 / 20달러 | 8달러 / 40달러 |
+| 전용 가이드 H2 | 11개 (Part 2.9) | 9개 (Part 2.10) | 12개 (Part 2.7) | 10개 (Part 2.8) |
+| Priority Tier | 미지원 | 미지원 | 미지원 | 미지원 |
 
 ## Part 3: Fable 5 핵심 패턴
 
@@ -685,9 +769,11 @@ found. If you have to choose between short and clear, choose clear.
 2. **fresh-context verifier 서브에이전트** > self-critique — "Establish a method for checking your own work at an interval of [X]"
 3. **기존 스킬·프롬프트 다이어트** — 이전 모델용 과잉 처방이 품질 저하. 기본 성능 더 좋으면 옛 지시 제거
 4. **🚨 reasoning 재출력 지시 제거** — "추론을 응답에 옮겨라" 류 = `reasoning_extraction` refusal → adaptive thinking의 `thinking` 블록으로 대체
-5. **API**: adaptive thinking 전용·thinking 출력 summarized-only·extended thinking budget 없음·`refusal` stop reason 핸들링
+5. **API**: adaptive thinking 전용·thinking 출력 summarized-only·extended thinking budget 없음·`refusal` stop reason 핸들링 (Fable 5 fallback = Opus 4.8 · Opus 5, Fable 5.2 fallback = Fable 5.1 · Opus 5 · Opus 4.8 — Part 2.8.11)
 
 ## Part 5: Sonnet 5 특화 대응 및 API 400 에러 방지
+
+> **공식 상태 (2026-12-15)**: Sonnet 5 = Active(은퇴 2027-06-30 이후) · 후속 = Sonnet 5.5(Part 2.9).
 
 ### 5.1 Tokenizer 변경으로 인한 토큰 소모 관리
 - **토큰 카운트 +30% 증가**: 신규 tokenizer 도입으로 동일 한글/코드 텍스트 대비 토큰 수 약 30% 증가.
@@ -697,13 +783,13 @@ found. If you have to choose between short and clear, choose clear.
 - **`effort` 파라미터**: 기본값 `high`(미설정 시). `low`/`medium`/`high`/`xhigh`/`max` 지원 — 얕은 추론은 `low`/`medium`, 복잡 코드·agentic 작업은 `xhigh` 권장. ⚠️ `effort`(사고 깊이·출력량 제어)와 `thinking: {type: "adaptive"}`(사고 모드 on/off)는 **별개 축**이다 — "기본값이 adaptive"는 두 축을 혼동한 표현. Sonnet 5는 `thinking`을 생략하면 adaptive가 기본으로 켜지고, `effort` 기본값은 별개로 항상 `high`.
 > **🚨 경고 — Sonnet 5는 `budget_tokens`를 완전히 제거했다.**
 > `thinking: {type: "enabled", budget_tokens: N}`는 Sonnet 5 / Opus 4.7·4.8 / Fable 5에서 **그 자체로 400을 반환**한다.
-> 아래 "budget_tokens 400 에러 조건"과 그 해결책(budget < max_tokens, 최소 1024 등)은 **Sonnet 4.5 / Haiku 4.5 이하 전용** 규칙이며, Sonnet 5에 적용하면 회피는커녕 400을 유발한다.
+> 아래 "budget_tokens 400 에러 조건"과 그 해결책(budget < max_tokens, 최소 1024 등)은 **Sonnet 4.5 (2026-11-30 은퇴, Bedrock runtime 예외) / Haiku 4.5 이하 전용** 규칙이며, Sonnet 5에 적용하면 회피는커녕 400을 유발한다.
 > Sonnet 5에서의 올바른 "400 방지"는 값 조정이 아니라 **`budget_tokens`를 아예 보내지 않는 것**이다.
 > (근거: Anthropic `claude-api` migration「Migrating to Claude Sonnet 5」— Sonnet 4.6 transitional escape hatch 제거됨.)
 
 - **✅ Sonnet 5+ 정답 규칙 (Sonnet 5 / Opus 4.7·4.8 / Fable 5)**: `budget_tokens` **금지**. 사고 깊이는 `thinking: {type: "adaptive"}` + `output_config: {effort: "low|medium|high|xhigh|max"}`로 제어. thinking을 끄려면 `{type: "disabled"}` — **단 Fable 5는 disabled도 400**이므로 `thinking` 파라미터 자체를 생략한다.
 
-- **[Sonnet 4.5 / Haiku 4.5 이하 전용] `budget_tokens` 400 에러 조건**:
+- **[Sonnet 4.5 (2026-11-30 은퇴, Bedrock runtime 예외) / Haiku 4.5 이하 전용] `budget_tokens` 400 에러 조건**:
   - `thinking` 모드가 `enabled`인데 `budget_tokens`가 너무 작게 설정된 경우(Anthropic 스펙상 최소 1024 토큰 권장).
   - `budget_tokens`가 전체 `max_tokens`보다 크거나 같게 설정된 경우 (반드시 `budget_tokens < max_tokens` 유지).
   - API 호출 시 `thinking` 파라미터가 비활성화 상태인데 `budget_tokens` 필드만 단독으로 넘어간 경우.
@@ -723,3 +809,16 @@ If you intend to call multiple tools and there are no dependencies between the t
 Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering.
 </investigate_before_answering>
 ```
+
+---
+
+## Metadata
+
+- **Version**: 1.7.0
+- **Updated**: 2026-12-15
+- **Changes v1.7.0** (2026-12-15): Part 2.9 Sonnet 5.5 · Part 2.10 Haiku 5.5 · Part 2.11 5.x 공통 차이표 · Part 2.7.9 플랫폼 ID/기능 차이 신설, Part 2.8 Fable 5.2 인용 15건·fallback 3종·`cryptanalysis`·Signal intent 재대조, Part 2.7.6 리마인더 콜론 교정, Part 1·2.5.5 web fetch/Priority Tier 정정, Part 5 Sonnet 5/4.5 상태 표기.
+- **Changes v1.6.0** (2026-11-10): Part 2.8 Fable 5.2 신설 — 어려운 추론·장기 에이전트 = Fable 5.2(Fable 5.1 = 이전 세대). effort 기본 `high`·breaking 4건·끝까지 끝내기·코드 주인 문장·이전 모델용 지시 재검토·보고서 문체·거절 범주. Part 2.7 은 Opus 5.5 가이드 2026-11-10 판 문구로 재대조.
+- **Changes v1.5.0** (2026-09-27): Part 2.7 Opus 5.5 신설 — Claude 디폴트 = Opus 5.5. effort 기본 `medium` 보정·thinking 대체 지시 제거·무인 에이전트 완주·breaking 4건.
+- **Changes v1.4.0** (2026-09-06): Part 2.6 Fable 5.1 신설 — breaking 3건·진행 보고 요청 필요·채팅 포맷팅 재역전·작업 완주 프롬프트.
+- **Changes v1.3.0** (2026-07-28): Part 2.5 Opus 5 신설 — Claude 디폴트 = Opus 5. breaking 2건·검증지시 제거·서브에이전트 억제·미지원 회귀 2건.
+- **Changes v1.2.1** (2026-07-17): §5.2 정정(Sonnet 5 `budget_tokens` 제거·400 경고 추가, 구 해결책 4.5 이하 재분류, adaptive+effort 정답 규칙 신설). 이전: 1.2.0 · 2026-07-05.

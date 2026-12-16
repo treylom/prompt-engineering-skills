@@ -2,8 +2,8 @@
 name: prompt-engineering-guide
 description: Use when generating research/factcheck/image/video/slide prompts that need base templates (IFCN·StructuredResearch 등) — 단일 통합 AI 프롬프트 엔지니어링 레퍼런스. 모델별 전략, 이미지/동영상, 리서치/팩트체크, 슬라이드, 전문가 도메인 프라이밍, Context Engineering을 모두 이 파일에서 관리(대형 파일 — grep으로 위치 확인 후 부분 Read).
 disable-model-invocation: true
-version: 3.1.0
-updated: 2026-07-21
+version: 3.7.0
+updated: 2026-12-15
 ---
 
 # AI 프롬프트 엔지니어링 통합 가이드
@@ -19,19 +19,19 @@ updated: 2026-07-21
 
 | 영역 | 이 파일에서 볼 위치 |
 |------|-------------------|
-| GPT 5.x~6.2 (**GPT-6.2 Sol = 기본**, 2026-11-17~) | 모델별 프롬프트 전략 → GPT-6.2 Astra·GPT-6.2 Sol / GPT-6 Astra·GPT-6 Sol·GPT-6 Luna / GPT-5.6 / 5.5 / 5.2 / legacy XML — GPT-6.2 · GPT-6 규칙 = `skills/gpt-5.6-prompt-enhancement/references/full.md` GPT-6.2 절 · GPT-6 절 |
-| Claude (**Opus 5.5 = 기본**, 2026-09-22~ · Fable 5.2 · Fable 5.1 · Opus 5 · Opus 4.8 · Fable 5 · Sonnet 5 / 구세대 4.x) | 모델별 프롬프트 전략 → Claude 및 통합 부록의 Claude 전략 |
-| Gemini / Veo / 이미지 | Gemini, Nano Banana, 이미지/동영상 통합 부록 |
+| GPT 5.x~6.3 (**GPT-6.2 Sol = 기본** · 어려운 작업 = GPT-6.3 Astra · GPT-6.1 Terra · GPT-6 Luna 포함) | 모델별 프롬프트 전략 → GPT-6.3 Astra / GPT-6.2 Astra·Sol / GPT-6.1 Terra / GPT-6 / GPT-5.6 / 5.5 / 5.2 / legacy XML — 최신 규칙 = `skills/gpt-5.6-prompt-enhancement/references/full.md` |
+| Claude (**Opus 5.5 = 기본** · Fable 5.2 · Sonnet 5.5 · Haiku 5.5 · Mythos 5.2(인증 조직) · Fable 5.1 · Opus 5 · Opus 4.8 · Fable 5 · Sonnet 5 / 구세대 4.x) | 모델별 프롬프트 전략 → Claude 및 통합 부록의 Claude 전략 (`skills/claude-fable-5-prompt-strategies.md`) |
+| Gemini 4 (Hydrogen 기본) / Omni·Veo / Nano Banana 3 | Gemini, Nano Banana, 이미지/동영상 통합 부록 (`skills/gemini-3.1-prompt-strategies/references/full.md` Part 0 · 3 · 7) |
 | 리서치 / 팩트체크 | 목적별 추가 블록, 글쓰기/리서치 개요, 리서치 통합 부록 |
 | 슬라이드 / PPT | 중간 구조화 워크플로우, 슬라이드 통합 부록 |
 | 전문가 프라이밍 | Expert Domain Priming 섹션과 전문가 DB 통합 부록 |
 | Context Engineering | Context Engineering 원칙 적용, 심층 통합, CE 통합 부록 |
 
 운영 규칙:
-- `skills/`에는 이 파일 하나만 둡니다.
-- GPTs/Gems 지식 파일 업로드도 이 파일 하나만 사용합니다.
-- 새 모델/워크플로우가 추가되면 새 스킬 파일을 만들지 말고 이 파일의 관련 섹션에 병합합니다.
-- `/prompt`와 `/prompt-sync`는 이 단일 파일을 기준으로 섹션을 라우팅합니다.
+- 이 파일 = 통합본(권원 표·포인터). 모델별 상세 = 전용 가이드(`skills/<가이드>/references/full.md` · flat `claude-fable-5-prompt-strategies.md` · `slide-prompt-guide.md` · `context-engineering-collection.md`) — 허브-스포크 구조로 운영합니다.
+- GPTs/Gems 지식 파일 = `bash scripts/export-knowledge.sh` 10개 번들(단일 파일 모드 또는 분할 파일 모드 선택).
+- 새 모델 상세 규칙은 해당 전용 가이드에 작성하고, 이 통합본에는 상단 표·🆕 갱신 콜아웃·포인터만 반영합니다.
+- `/prompt`와 `/prompt-sync`는 통합본과 전용 가이드를 목적·모델별로 라우팅합니다.
 
 ---
 
@@ -652,7 +652,7 @@ Role:
 
 ### Claude 4.5 (Opus/Sonnet/Haiku)
 
-> 🆕 **Claude 기본 모델 = Opus 5.5** (2026-09-22~ · 규칙 = `skills/claude-fable-5-prompt-strategies.md` Part 2.7 · 직전 기본 Opus 5 → Opus 4.8(2026-06-10~07-28) 순). 아래 줄은 Opus 4.8 기본 시기 기록: **최고난도·장기 자율 = Fable 5** · **Sonnet 최신 = Sonnet 5**. 현행 프롬프팅 규칙(짧은 지시 1개씩·프롬프트 다이어트·adaptive thinking 전용·reasoning 재출력 금지) = `skills/claude-fable-5-prompt-strategies.md` + 본 파일 통합 부록 "Claude 프롬프트 전략"의 현행 블록. 아래 Claude 4.5 내용은 계보 보존.
+> 🆕 **Claude 기본 모델 = Opus 5.5** (2026-09-22~ · 규칙 = `skills/claude-fable-5-prompt-strategies.md` Part 2.7 · Fable 5.2 Part 2.8 · Sonnet 5.5 Part 2.9 · Haiku 5.5 Part 2.10 · 공통 차이표 Part 2.11 · 직전 기본 Opus 5 → Opus 4.8 순). 아래 Claude 4.5 내용은 계보 보존.
 
 Claude 4.5 모델군은 **정밀한 지시 따르기**를 위해 훈련되었습니다. 이전 세대보다 더 명시적인 방향 제시가 필요합니다.
 
@@ -660,8 +660,8 @@ Claude 4.5 모델군은 **정밀한 지시 따르기**를 위해 훈련되었습
 
 | 모델 | 특징 | 컨텍스트 | 가격 (Input/Output) |
 |------|------|----------|---------------------|
-| **Opus 4.5** | 최고 지능, effort 파라미터 지원 | 200K | $5/$25 per 1M |
-| **Sonnet 4.5** | 최고 코딩/에이전트 모델 | 200K, 1M (beta) | $3/$15 per 1M |
+| **Opus 4.5** | 최고 지능, effort 파라미터 지원 (Deprecated · Claude API 은퇴 2027-01-22 → `claude-opus-5-5`) | 200K | $5/$25 per 1M |
+| **Sonnet 4.5** | 최고 코딩/에이전트 모델 (2026-11-30 은퇴, Bedrock runtime 예외) | 200K, 1M (beta) | $3/$15 per 1M |
 | **Haiku 4.5** | 준-프론티어 속도, 최초 Haiku thinking | 200K | $1/$5 per 1M |
 
 #### 커뮤니케이션 스타일
@@ -1062,6 +1062,8 @@ Avoid:
 
 ### Veo (Google 동영상 생성)
 
+> 🆕 **2026-12-15 갱신**: Gemini API 의 Veo 3.1 Preview(`veo-3.1-generate-preview`) 는 2026-10-22 종료 — 아래 예시 코드의 ID 는 역사 기록. 현행 = `skills/gemini-3.1-prompt-strategies/references/full.md` Part 3 (Omni 1.2 Flash / Cloud `veo-3.1-generate-001` / Flow).
+
 Veo 3.1은 Google의 최첨단 동영상 생성 모델로, 오디오와 함께 고품질 동영상을 생성합니다.
 
 #### 모델 사양
@@ -1193,6 +1195,8 @@ operation = client.models.generate_videos(
 ---
 
 ### Nano Banana (Google 이미지 생성)
+
+> 🆕 **2026-12-15 갱신**: `gemini-3.1-flash-image-preview` 2026-06-25 종료 → 안정판 `gemini-3.1-flash-image` · `gemini-2.5-flash-image` 2027-03-15 이후 종료 예정 → `gemini-3.1-flash-lite-image` · 현행 = Nano Banana 3 (`skills/gemini-3.1-prompt-strategies/references/full.md` Part 7). 아래 표·예시의 preview/구 ID 는 역사 기록.
 
 Gemini의 네이티브 이미지 생성 모델입니다. Veo 동영상의 시작 프레임이나 참조 이미지로 활용할 수 있습니다.
 
@@ -1765,9 +1769,9 @@ operation = client.models.generate_videos(
 | `prompt-engineering-guide` | 컨텍스트 엔지니어링 원칙 |
 | `ce-context-fundamentals` | 기본 원칙 (시스템 프롬프트 구조화) |
 | `ce-context-optimization` | 최적화 기법 (토큰 효율성) |
-| `prompt-engineering-guide` | GPT 5.x~6.2 통합 — **GPT-6.2 Sol = 기본**(2026-11-17~) + GPT-6 Sol(직전 기본) + lean outcome-first(GPT-5.6 Sol, 그 전 기본) + outcome-first(5.5) + legacy XML stack(5.4/5.2) |
-| `prompt-engineering-guide` | Claude 프롬프트 전략 — 현행(**Opus 5.5 = 기본** · Fable 5.2 · Fable 5.1 · Opus 5 · Opus 4.8 · Fable 5 · Sonnet 5) + 구세대(Opus 4.5/4.6/4.7, Sonnet 4.5/4.6, Haiku 4.5) |
-| `prompt-engineering-guide` | Gemini 3 프롬프트 전략 (NB2 포함) |
+| `prompt-engineering-guide` | GPT 5.x~6.3 통합 — **GPT-6.2 Sol = 기본**(2026-11-17~) · 어려운 작업 = **GPT-6.3 Astra**(2026-12-11~) · GPT-6.1 Terra + GPT-6 Sol(직전 기본) + lean outcome-first(GPT-5.6 Sol) + outcome-first(5.5) + legacy XML stack(5.4/5.2) |
+| `prompt-engineering-guide` | Claude 프롬프트 전략 — 현행(**Opus 5.5 = 기본** · Fable 5.2 · Part 2.9 Sonnet 5.5 · Part 2.10 Haiku 5.5 · Fable 5.1 · Opus 5 · Opus 4.8 · Fable 5 · Sonnet 5) + 구세대(Opus 4.5/4.6/4.7, Sonnet 4.5/4.6, Haiku 4.5) |
+| `prompt-engineering-guide` | Gemini 4 · 3 프롬프트 전략 (Nano Banana 3·2.1·2 · Omni·Veo 포함) |
 | `prompt-engineering-guide` | 이미지 생성 프롬프트 가이드 (공냥이 @specal1849 자료 기반) |
 | `prompt-engineering-guide` | 팩트체크/리서치 프롬프트 가이드 (IFCN 원칙 기반) |
 
@@ -1806,9 +1810,9 @@ operation = client.models.generate_videos(
 
 | 자료 | 위치 | 내용 |
 |------|------|------|
-| Threads 크롤링 결과 | `AI_Second_Brain/Threads/` | @choi.openai 게시물 기반 전략 |
-| GPT-5.2 프롬프트 전략 | `AI_Second_Brain/Threads/GPT-5.2-프롬프트-전략.md` | 상세 프롬프트 패턴 |
-| Claude 4.5 프롬프트 전략 | `AI_Second_Brain/Threads/Claude-4.5-프롬프트-전략.md` | Claude 전용 최적화 |
+| Threads 크롤링 결과 | `<vault>/Threads/` | @choi.openai 게시물 기반 전략 |
+| GPT-5.2 프롬프트 전략 | `<vault>/Threads/GPT-5.2-프롬프트-전략.md` | 상세 프롬프트 패턴 |
+| Claude 4.5 프롬프트 전략 | `<vault>/Threads/Claude-4.5-프롬프트-전략.md` | Claude 전용 최적화 |
 
 ---
 
@@ -2622,7 +2626,7 @@ client.messages.create(
 
 | 모델 | Model ID | 특징 | 컨텍스트 | Max Output | 비고 |
 |------|----------|------|----------|------------|------|
-| **Opus 4.7** | `claude-opus-4-7` | 코딩 1위, adaptive thinking, `effort=xhigh` 신규, task_budget beta | 1M (no premium) | 128K | Knowledge cutoff 2026-01, 이미지 2576px |
+| **Opus 4.7** | `claude-opus-4-7` | 복잡한 코딩·에이전트 작업, adaptive thinking, `effort=xhigh` 신규, task_budget beta | 1M (no premium) | 128K | Knowledge cutoff 2026-01, 이미지 2576px |
 
 ##### 1.2 Claude 4.6
 
@@ -2644,7 +2648,7 @@ client.messages.create(
 
 | 모델 | Model ID | 특징 | 컨텍스트 | 가격 (Input/Output) |
 |------|----------|------|----------|---------------------|
-| **Opus 4.5** | `claude-opus-4-5-20250929` | effort 파라미터 지원 | 200K | $15/$75 per 1M |
+| **Opus 4.5** | `claude-opus-4-5-20251101` | effort 파라미터 지원 (Deprecated · Claude API 은퇴 2027-01-22 → `claude-opus-5-5`) | 200K | $5/$25 per 1M |
 | **Sonnet 4.5** | `claude-sonnet-4-5-20250929` | 코딩/에이전트 강점 | 200K, 1M (beta) | $3/$15 per 1M |
 | **Haiku 4.5** | `claude-haiku-4-5-20251001` | 준-프론티어 속도, 최초 Haiku thinking | 200K | $1/$5 per 1M |
 
@@ -3325,6 +3329,7 @@ Avoid: Overused fonts (Inter, Roboto), clichéd color schemes, predictable layou
 
 ### Gemini 프롬프트 전략 통합 가이드
 
+> 🆕 **2026-12-15 갱신**: 현행 Gemini 기본 = **Gemini 4 Hydrogen** (샘플링 값·`cached_content` 제거 · `thinking_level` 만). 최신 상세 = `skills/gemini-3.1-prompt-strategies/references/full.md` Part 0 · 3 · 7. 아래 병합 사본은 3.x 역사 기록 보존.
 > **Version**: 2.0.0 | **Created**: 2025-12-28 | **Updated**: 2026-03-08
 > **Source**: Google AI 공식 문서 + @specal1849 Threads 꿀팁
 > **Covers**: Gemini 3, Gemini Flash, Veo 3.1, Nano Banana (Pro), NanoBanana2 (Gemini 3.1 Flash Image), 동적뷰, 노트북LM, 믹스보드
@@ -3642,6 +3647,7 @@ You are a strictly grounded assistant. Only use information from the provided co
 
 #### Part 3: Veo 3.1 프롬프트 전략
 
+> 🆕 **2026-12-15 갱신**: Gemini API 의 Veo 3.1 Preview(`veo-3.1-generate-preview`) 는 2026-10-22 종료 — 아래 예시 코드의 ID 는 역사 기록. 현행 = `skills/gemini-3.1-prompt-strategies/references/full.md` Part 3 (Omni 1.2 Flash / Cloud `veo-3.1-generate-001` / Flow).
 > Veo 3.1은 Google의 최첨단 동영상 생성 모델로, 8초 길이의 720p 또는 1080p 동영상을 오디오와 함께 생성합니다.
 
 ##### 3.1 Veo 모델 개요
@@ -3838,6 +3844,7 @@ operation = client.models.generate_videos(
 
 #### Part 4: Nano Banana 프롬프트 전략
 
+> 🆕 **2026-12-15 갱신**: `gemini-2.5-flash-image` 2027-03-15 이후 종료 예정 → `gemini-3.1-flash-lite-image` · Flow NB Pro 2026-12-22 은퇴 · 현행 = Nano Banana 3 (`skills/gemini-3.1-prompt-strategies/references/full.md` Part 7). 아래 본문은 역사 기록.
 > Nano Banana (Gemini 2.5 Flash Image)는 Gemini의 네이티브 이미지 생성 모델입니다. 텍스트에서 이미지를 생성하며, Veo 동영상의 시작 프레임이나 참조 이미지로 활용할 수 있습니다.
 
 ##### 4.1 Nano Banana 개요
@@ -4140,6 +4147,7 @@ manga style, clean linework, expressive characters
 
 #### Part 6: NanoBanana2 (Gemini 3.1 Flash Image) 프롬프트 전략
 
+> 🆕 **2026-12-15 갱신**: `gemini-3.1-flash-image-preview` 2026-06-25 종료 → 안정판 `gemini-3.1-flash-image` · 현행 = Nano Banana 3 (`skills/gemini-3.1-prompt-strategies/references/full.md` Part 7). 아래 본문의 preview ID 는 역사 기록.
 > NanoBanana2(NB2)는 Gemini 3.1 Flash 기반의 차세대 이미지 생성 모델로, NB Pro 대비 3-5배 빠르고 37% 저렴합니다. **서술형(narrative) 프롬프트**에 최적화되어 있습니다.
 
 ##### 6.1 NB2 모델 개요
@@ -5106,9 +5114,9 @@ Dialogue - {Character}: ({English emotion/manner descriptor} in {Target Language
 | 모델 | 검증 상태 | 비고 |
 |------|----------|------|
 | **Seedance** | ✅ 검증됨 | itsyun_ai (2026-05-01, 한국어) |
-| **Veo 3.1** | ⚠️ 일반화 적용 | 네이티브 다국어 음성 지원, 동일 패턴 호환 예상 |
-| **Sora 2** | ⚠️ 일반화 적용 | 대화 프롬프트 stage direction 컨벤션 학습 |
-| **Kling 3.0** | ⚠️ 일반화 적용 | 영어 메타 지시 인식 |
+| **Omni 1.2 Flash · Veo 3.1** | ⚠️ 일반화 적용 | 네이티브 다국어 음성 지원, 동일 패턴 호환 예상 |
+| **Sora 2** (API 2026-09-24 종료) | ⚠️ 일반화 적용 | 대화 프롬프트 stage direction 컨벤션 학습 |
+| **Kling 4.0** (구 3.0 포함) | ⚠️ 일반화 적용 | 영어 메타 지시 인식 |
 
 > ⚠️ 표시는 패턴 자체가 모델 비종속(시나리오 작법 컨벤션)이라 **이론적으로 적용 가능**하다는 의미. 모델별 미세 차이(억양·감정 깊이·발음)는 실제 생성으로 확인 필요.
 
@@ -6966,10 +6974,15 @@ External resources on context engineering:
 ## Skill Metadata
 
 **Created**: 2025-12-27  
-**Last Updated**: 2026-05-12  
+**Last Updated**: 2026-12-15
 **Author**: Claude Code / Codex  
-**Version**: 3.0.0  
-**Status**: Single canonical prompt engineering skill
+**Version**: 3.7.0
+**Status**: Hub-and-spoke canonical prompt engineering guide
+
+**Changes v3.7.0** (2026-12-15):
+- **[MAJOR] 허브-스포크 운영 규칙 정합화 및 모델 라인업 현행화**: 상단 커버리지 표·참조 스킬 표·frontmatter(`3.7.0`) 갱신(GPT-6.3 Astra · GPT-6.1 Terra · Claude Sonnet/Haiku 5.5 · Mythos 5.2 · Gemini 4 Hydrogen · Nano Banana 3 · Omni 1.2 Flash).
+- **[MAJOR] 종료·안정판 🆕 콜아웃 추가**: Veo 3.1 Preview(2026-10-22 종료)·`gemini-3.1-flash-image-preview`(2026-06-25 종료)·`gemini-2.5-flash-image`(2027-03-15 예정)·Claude Opus/Sonnet 4.5·Sora 2(2026-09-24 종료) 상태 표기(본문 역사 기록 보존).
+- **[PATCH] 내부 참조 위생 정비**: 개인 볼트 폴더명 표기를 `<vault>/Threads/` 로 일반화.
 
 **Changes v3.0.0** (2026-05-12):
 - **[MAJOR] 단일 스킬화**: 프롬프트 엔지니어링 계열 분리 스킬 8개를 이 파일의 통합 부록으로 병합하고, `skills/`에는 이 파일 하나만 남김.

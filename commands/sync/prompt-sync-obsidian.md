@@ -26,7 +26,7 @@ GitHub의 GPTs/Gems 최신본을 Obsidian vault에 동기화합니다.
 ### Obsidian 도구 우선순위 (2-Tier Fallback)
 
 ```bash
-OBSIDIAN_CLI="/mnt/c/Program Files/Obsidian/Obsidian.com"
+OBSIDIAN_CLI="${OBSIDIAN_CLI:-obsidian}"
 ```
 
 | 작업 | Tier 1: CLI | Tier 2: 파일 도구 |
@@ -53,7 +53,7 @@ OBSIDIAN_CLI="/mnt/c/Program Files/Obsidian/Obsidian.com"
 ### CLI read-modify-overwrite 패턴 (2순위)
 
 ```bash
-OBSIDIAN_CLI="/mnt/c/Program Files/Obsidian/Obsidian.com"
+OBSIDIAN_CLI="${OBSIDIAN_CLI:-obsidian}"
 
 # 1. CLI로 현재 내용 읽기
 "$OBSIDIAN_CLI" read path="Prompt-Engineering/GPTs-Prompt-Generator-Instructions.md"
@@ -112,14 +112,14 @@ Write(file_path="<vault>/Prompt-Engineering/GPTs-Prompt-Generator-Instructions.m
 
 ## Obsidian Vault 경로 규칙 (CRITICAL)
 
-**Vault root = `Second_Brain` 폴더**
+**Vault root = `<your-vault>` 폴더**
 
 ```
 ✅ 올바른 경로:
    Prompt-Engineering/GPTs-Prompt-Generator-Instructions.md
 
 ❌ 잘못된 경로:
-   Second_Brain/Prompt-Engineering/...  (중첩 폴더 생성됨!)
+   <your-vault>/Prompt-Engineering/...  (중첩 폴더 생성됨!)
 ```
 
 ## 동기화 옵션

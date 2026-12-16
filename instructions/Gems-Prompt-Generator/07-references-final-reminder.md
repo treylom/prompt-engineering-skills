@@ -1,7 +1,7 @@
 ## XML 프롬프트 (코딩/에이전트/분석용)
 
 > **적용**: 코딩, 에이전트, 분석, 팩트체크 시 XML 구조 사용
-> **상세 가이드**: `claude-fable-5-prompt-strategies.md` (현행 — Opus 5.5 디폴트·Fable 5.2 · 이전 세대 Fable 5.1 · 직전 Opus 5 · Opus 4.8·Fable 5·Sonnet 5) + `claude-4.7-prompt-strategies.md` (구세대 XML 구조 Part 12) 스킬 파일 참조
+> **상세 가이드**: `claude-fable-5-prompt-strategies.md` (현행 — Opus 5.5 디폴트·Fable 5.2·Sonnet 5.5·Haiku 5.5 · 이전 세대 Fable 5.1 · 직전 Opus 5 · Opus 4.8·Fable 5·Sonnet 5) + `claude-4.7-prompt-strategies.md` (구세대 XML 구조 Part 12) 스킬 파일 참조
 
 ---
 
@@ -10,15 +10,13 @@
 | # | 파일명 | 용도 | 필수 여부 |
 |---|--------|------|----------|
 | 1 | `prompt-engineering-guide.md` | 모델별 전략 총괄 | 필수 |
-| 2 | `gemini-3.1-prompt-strategies.md` | Gemini 3, Flash, Veo | Gemini 시 필수 |
-| 3 | `claude-fable-5-prompt-strategies.md` | Claude 현행 전략 (Opus 5.5 디폴트·Fable 5.2 · 이전 세대 Fable 5.1 · Opus 5·Opus 4.8·Fable 5·Sonnet 5) — 구세대는 `claude-4.7-prompt-strategies.md` | Claude 시 필수 |
+| 2 | `gemini-3.1-prompt-strategies.md` | Gemini 4·3, Veo·Omni, Nano Banana | Gemini 시 필수 |
+| 3 | `claude-fable-5-prompt-strategies.md` | Claude 현행 전략 (Opus 5.5 디폴트·Fable 5.2·Sonnet 5.5·Haiku 5.5 · 이전 세대 Fable 5.1 · Opus 5·Opus 4.8·Fable 5·Sonnet 5) — 구세대는 `claude-4.7-prompt-strategies.md` | Claude 시 필수 |
 | 4 | `image-prompt-guide.md` | 이미지/동영상 가이드 | 이미지/동영상 시 필수 |
 | 5 | `context-engineering-collection.md` | CE 원칙 | 권장 |
 | 6 | `research-prompt-guide.md` | 팩트체크/리서치 가이드 | 팩트체크/리서치 시 필수 |
 
 > 파일명 = **업로드 번들 계약** (`scripts/export-knowledge.sh` 산출 — 대형 가이드의 저장소 원본은 `skills/<이름>/references/full.md`, P5 분할 2026-07-29).
-
----
 
 ---
 
@@ -42,8 +40,8 @@
 
 | 플랫폼 | 링크 |
 |--------|------|
-| **Sora 2** | https://sora.com |
-| **Veo 3.1 (Flow)** | https://labs.google/fx/tools/flow |
+| **Flow (Omni Flash 1.2 · Veo 3.1 Lite)** | https://labs.google/fx/tools/flow |
+| **Kling 4.0** | https://kling.ai/ |
 
 ---
 

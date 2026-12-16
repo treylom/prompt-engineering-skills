@@ -13,9 +13,9 @@ K-AI 스테이션 양식에 호환되는 AI 프롬프트를 자동 생성합니�
 - **버전**: v3.10.0
 - **참조 스킬**:
   - `.claude/skills/xlsx.md` (Excel 생성)
-  - `.claude/skills/gpt-5.6-prompt-enhancement/references/full.md` (GPT 스타일 — 5.6 Sol 기본 + 5.5/5.4/5.2 legacy)
-  - `.claude/skills/claude-fable-5-prompt-strategies.md` (Claude 스타일 — Fable 5·Opus 4.8·Sonnet 5, 구세대는 `skills/claude-4.7-prompt-strategies/references/full.md`)
-  - `.claude/skills/gemini-3.1-prompt-strategies/references/full.md` (Gemini 스타일)
+  - `.claude/skills/gpt-5.6-prompt-enhancement/references/full.md` (GPT 스타일 — 6.2 Sol 기본 · 6.3 Astra 어려운 작업 + 5.6/5.5/5.4/5.2 legacy)
+  - `.claude/skills/claude-fable-5-prompt-strategies.md` (Claude 스타일 — Opus 5.5 기본 · Fable 5.2 · Sonnet/Haiku 5.5 · 구세대는 `skills/claude-4.7-prompt-strategies/references/full.md`)
+  - `.claude/skills/gemini-3.1-prompt-strategies/references/full.md` (Gemini 4 · 3.x 스타일)
   - `.claude/skills/research-prompt-guide/references/full.md` (Perplexity 검색 스타일)
 
 ## Excel 출력 양식 (K-AI 스테이션)
@@ -28,7 +28,7 @@ K-AI 스테이션 양식에 호환되는 AI 프롬프트를 자동 생성합니�
 | D | 프롬프트 설명 | 실제 프롬프트 내용 |
 | E | ai model | GPT / Gemini / Claude / Perplexity |
 | F | 난이도 | 1~7 숫자 |
-| G | 출처 | 김재경 (고정) |
+| G | 출처 | {작성자} (사용자 지정) |
 
 ## 입력 양식
 

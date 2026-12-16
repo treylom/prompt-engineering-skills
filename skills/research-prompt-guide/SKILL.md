@@ -6,8 +6,8 @@ references:
   - prompt-engineering-guide
   - context-engineering-collection
   - gpt-5.6-prompt-enhancement
-version: 3.3.0
-updated: 2026-07-29
+version: 3.7.0
+updated: 2026-12-15
 ---
 
 # research-prompt-guide — 라우팅 인덱스
@@ -15,7 +15,7 @@ updated: 2026-07-29
 > **전체 본문 = [references/full.md](references/full.md)** (약 650줄). 내용 수정은 full.md 에만.
 > ⚠️ /prompt 팩트체크·리서치 게이트의 **베이스 템플릿 기준 파일은 prompt-engineering-guide** 쪽(LoopFactChecker·QuickFactCheck·StructuredResearch_v1.0 — [../prompt-engineering-guide/references/full.md](../prompt-engineering-guide/references/full.md)). 본 파일은 워크플로·출력 형식 보조.
 
-## 섹션 맵 (grep 앵커 — 줄번호는 as-of 2026-07-29 참고값)
+## 섹션 맵 (grep 앵커 — 줄번호는 as-of 2026-12-15 참고값)
 
 | 목적 | grep 앵커 | 위치(참고) |
 |---|---|---|

@@ -85,7 +85,7 @@
 
 ```json
 {
-  "model": "Veo 3.1",
+  "model": "Omni Flash 1.2",
   "shared_style": {
     "visual_style": "Cute and whimsical 2D storybook illustration, soft textures, vibrant festive colors",
     "color_grade": "Warm golden glow against deep indigo starry night",

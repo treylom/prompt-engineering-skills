@@ -1,6 +1,7 @@
 ## Version History
 
-**Version**: 3.6.1 | **Updated**: 2026-12-12
+**Version**: 3.7.0 | **Updated**: 2026-12-15
+**Changes v3.7.0** (2026-12-15): 모델 라인업 현행화 — GPT 어려운 작업용 GPT-6.3 Astra 및 GPT-6.1 Terra 신설 · Claude Sonnet 5.5 · Haiku 5.5 절 신설 · Gemini 기본을 Gemini 4 Hydrogen으로 갱신(Gemini 4는 샘플링 값 제거·thinking_level만 사용) · 이미지에 Nano Banana 3·2.1 및 gpt-image-2.6 추가 · 동영상 3표면 분리(Gemini API Omni 1.2 Flash / Google Cloud Veo 3.1 / Flow Omni Flash 1.2·Veo 3.1 Lite) · 구세대 은퇴·종료 예정 상태 표기. 근거: 각 사 공식 문서(접근 2026-12-15).
 **Changes v3.6.1** (2026-12-12): /prompt 명령에 설치 뒤 첫 결과에서 GitHub 별을 예/아니오로 한 번 묻는 단계 추가 — 이 지침 본문은 변동 없음, 버전 표기만
 **Changes v3.6.0** (2026-11-18): GPT 디폴트 = GPT-6.2 Sol(`gpt-6.2-sol`, 2026-11-17 출시 · 최고 성능 = GPT-6.2 Astra `gpt-6.2-astra`). GPT-6 Sol = 직전 디폴트 · GPT-6 Astra·Sol·Luna·GPT-5.6 Sol 은 지정하면 그대로 · GPT-6 Luna 는 6.2 판이 없어 대량·반복 작업에 그대로. 머리 줄·추천 모델 표·모델별 구조 표·GPT 라우팅 규칙 갱신. 근거 = OpenAI 공식 가이드 «Using GPT-6.2» + 출시 공지(접근 2026-11-18).
 **Changes v3.5.1** (2026-11-11): /prompt 명령 본문의 가격 표기를 「8달러」 꼴로 바꾼 판(호출 때 깨지던 표기 고침) — 이 지침 본문은 변동 없음, 버전 표기만 맞춤.

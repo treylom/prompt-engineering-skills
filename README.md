@@ -29,10 +29,10 @@ codex plugin add prompt-engineering-skills@tofukyung-plugins
 
 | 영역 | 통합본 위치 | 분할본 파일 |
 |------|------------|-----------|
-| GPT 5.x~6.2 (**GPT-6.2 Sol = 기본**, 2026-11-17~ · GPT-6.2 Astra · GPT-6 Astra·Sol·Luna 포함) | `skills/prompt-engineering-guide/references/full.md` 모델별 섹션 | `skills/gpt-5.6-prompt-enhancement/references/full.md` (GPT-6.2 절 + GPT-6 절 + GPT-5.6 본문, 5.5/5.4 legacy 포함, 구 `gpt-5.5-…`는 stub) |
-| **Claude Opus 5.5 (디폴트, 2026-09-22~) / Fable 5.2 (어려운 추론·장기 에이전트, 2026-11-09~) / Fable 5.1 / Opus 5 / Fable 5 / Opus 4.8** | `skills/prompt-engineering-guide/references/full.md` 모델별 섹션 | `skills/claude-fable-5-prompt-strategies.md` |
+| GPT 5.x~6.3 (**GPT-6.2 Sol = 기본** · **GPT-6.3 Astra = 어려운 작업** · 6.1 Terra · 6 Luna 포함) | `skills/prompt-engineering-guide/references/full.md` 모델별 섹션 | `skills/gpt-5.6-prompt-enhancement/references/full.md` (GPT-6.3 절 + GPT-6.2 절 + GPT-6.1 Terra + GPT-6 절 + GPT-5.6 본문, 5.5/5.4 legacy 포함, 구 `gpt-5.5-…`는 stub) |
+| **Claude Opus 5.5 (디폴트) / Fable 5.2 (어려운 추론·장기 에이전트) / Sonnet 5.5 / Haiku 5.5 / Fable 5.1 / Opus 5 / Fable 5 / Opus 4.8** | `skills/prompt-engineering-guide/references/full.md` 모델별 섹션 | `skills/claude-fable-5-prompt-strategies.md` |
 | Claude 4.x (구세대) | `skills/prompt-engineering-guide/references/full.md` 모델별 섹션 | `skills/claude-4.7-prompt-strategies/references/full.md` |
-| Gemini / Veo | `skills/prompt-engineering-guide/references/full.md` 통합 부록 | `skills/gemini-3.1-prompt-strategies/references/full.md` |
+| Gemini 4 / Gemini 3.x / Omni·Veo / Nano Banana | `skills/prompt-engineering-guide/references/full.md` 통합 부록 | `skills/gemini-3.1-prompt-strategies/references/full.md` |
 | 이미지 프롬프트 | `skills/prompt-engineering-guide/references/full.md` 이미지 부록 | `skills/image-prompt-guide/references/full.md` |
 | 리서치 / 팩트체크 | `skills/prompt-engineering-guide/references/full.md` 리서치 부록 | `skills/research-prompt-guide/references/full.md` |
 | 슬라이드 / PPT | `skills/prompt-engineering-guide/references/full.md` 슬라이드 부록 | `skills/slide-prompt-guide.md` |
@@ -53,13 +53,16 @@ prompt-engineering-skills/
 |   |   `-- references/full.md                #   full.md = 본문 기준 파일 (Claude Code 기본 설치 대상)
 |   |
 |   |-- claude-4.7-prompt-strategies/         # 구세대 Claude first-class      } 대형 가이드 공통 구조:
-|   |-- gpt-5.6-prompt-enhancement/           # GPT 5.x~6.2 통합 (GPT-6.2 Sol 디폴트)  } SKILL.md 인덱스
-|   |-- gemini-3.1-prompt-strategies/         # Gemini 3/3.1·Veo·NB2           } + references/full.md
-|   |-- image-prompt-guide/                   # 이미지 원본 = 공냥 킷 v4 계약   }
-|   |-- expert-domain-priming/                # 전문가 DB 12도메인              }
-|   |-- research-prompt-guide/                # IFCN 팩트체크·리서치            }
+|   |-- gpt-5.6-prompt-enhancement/           # GPT 5.x~6.3 통합 (6.2 Sol 기본·6.3 Astra) } SKILL.md 인덱스
+|   |-- gemini-3.1-prompt-strategies/         # Gemini 4·3.x·Omni·Veo·NB3/2.1/2           } + references/full.md
+|   |-- image-prompt-guide/                   # 이미지 원본 = 공냥 킷 v4 계약 + §M 2.6    }
+|   |-- expert-domain-priming/                # 전문가 DB 12도메인                        }
+|   |-- research-prompt-guide/                # IFCN 팩트체크·리서치                      }
 |   |
-|   |-- claude-fable-5-prompt-strategies.md   # Opus 5.5·Fable 5.2·Fable 5.1·Opus 5·Fable 5·Opus 4.8 전략 (flat, 2026-11-10)
+|   |-- prompt/                               # Codex /prompt 래퍼 (SKILL.md + references/prompt-command.md)
+|   |-- image-prompt-kit/                     # 공냥 프롬프트 킷 v4 동봉 (무수정 vendor, 변경 금지)
+|   |
+|   |-- claude-fable-5-prompt-strategies.md   # Opus 5.5·Fable 5.2·Sonnet/Haiku 5.5·Opus 5·4.8 전략 (flat, 2026-12-15)
 |   |-- gpt-5.5-prompt-enhancement.md         # → stub (5.6로 이관)
 |   |-- slide-prompt-guide.md
 |   |-- context-engineering-collection.md
@@ -82,7 +85,8 @@ prompt-engineering-skills/
 |       `-- prompt-sync-obsidian.md
 |
 |-- instructions/
-|   |-- GPTs-Prompt-Generator.md              # GPTs Instructions (단일 파일)
+|   |-- GPTs-Prompt-Generator.md              # GPTs Instructions (원본)
+|   |-- GPTs-INSTRUCTIONS-PASTE.md            # GPTs Instructions 붙여넣기 압축본 (정책 상한 7,850자)
 |   |-- Gems-Prompt-Generator.md              # Gems Instructions (단일 파일)
 |   `-- Gems-Prompt-Generator/                # Gems Instructions 분할 8개 모듈
 |       |-- SKILL.md
@@ -94,6 +98,12 @@ prompt-engineering-skills/
 |       |-- 06-gemini-guide-json-structures.md
 |       |-- 07-references-final-reminder.md
 |       `-- 08-changelog.md
+|
+|-- scripts/
+|   |-- export-knowledge.sh                   # 웹 UI 지식 업로드 번들 10파일 생성기
+|   |-- p5-ref-verify.sh                      # P5 참조 무결성 검증기
+|   |-- prompt-output-gate.mjs                # /prompt 산출·버전·거울·GPTs 길이 코드 게이트
+|   `-- star-prompt.sh                        # 설치 뒤 첫 결과 GitHub 별 묻기 헬퍼
 |
 `-- examples/
     |-- claude-4.5-examples.md
@@ -151,19 +161,24 @@ Remove-Item -Recurse -Force "$env:TEMP\pes"
 | **단일 파일 모드** (간단) | export 번들의 `prompt-engineering-guide.md` 1개 (`bash scripts/export-knowledge.sh` 로 생성 — raw `full.md` 직접 업로드 ❌: basename 이 Instructions 참조명과 어긋남) | `instructions/GPTs-Prompt-Generator.md` 또는 `instructions/Gems-Prompt-Generator.md` <!-- knowledge-bundle-name --> |
 | **분할 파일 모드** (영역별 분리) | `bash scripts/export-knowledge.sh` 산출 번들(기본 `/tmp/pes-knowledge/`)에서 필요한 가이드 선택 | 동일 (Instructions가 번들 파일명을 참조) |
 
-GPTs는 Knowledge 파일 10개 한도가 있으므로, 모든 분할 가이드가 필요하면 핵심만 선택 업로드하거나 통합본을 사용하세요. Gems는 첨부 한도가 다르므로 분할 파일 전체 업로드도 가능합니다.
+공식 GPT 지식 파일 첨부 한도는 **20개**이며, `export-knowledge.sh`가 생성하는 export 번들은 **10개 파일**입니다. 운영 방식에 따라 통합본 1개만 올리거나 필요한 분할 가이드를 선택해 업로드하세요.
 
 > **업로드 번들이 왜 필요한가** — 웹 UI 지식 파일은 **파일명이 참조 계약**입니다(Instructions 가 `prompt-engineering-guide.md` 같은 번들 파일명으로 참조, 기존 배포 GPTs/Gems 와 호환). 저장소 원본은 P5 분할(2026-07-29) 이후 `skills/<이름>/references/full.md` 이므로, 업로드 직전 `bash scripts/export-knowledge.sh` 로 업로드 계약 basename 번들을 생성해 그 파일들을 업로드합니다. <!-- knowledge-bundle-name -->
+
+### 웹 UI 상태
+
+- **Custom GPTs**: 표준 종료 **2026-12-11**(승인된 Enterprise · FedRAMP는 **2027-02-28**). `instructions/GPTs-*.md`는 호환·이전용으로 유지합니다.
+- **Gemini 앱 Gems → Skills**: 개인(18세 이상) **2026-12-17** Gems 접근 종료(2026-11-17 읽기 전용 전환) · Workspace **2027-03** · Education **2027-06** · Skill 1개 최대 **100MB**. `instructions/Gems-*.md`는 Skill 이전용 원본으로 유지합니다.
 
 ## 사용 시나리오별 선택 가이드
 
 | 상황 | 권장 자산 |
 |------|----------|
 | Claude Code 신규 사용자, 빠른 설치 | 통합본 1개 (`skills/prompt-engineering-guide/references/full.md`) + commands |
-| Claude Code 고급 사용자, Skills 2.0 분할 활용 | 통합본 + `skills/prompt-engineering-guide/` 분할 모듈 |
+| Claude Code 고급 사용자, 영역별 전용 가이드 활용 | 통합본 + 전용 가이드(`skills/<가이드>/references/full.md`) |
 | GPTs Knowledge 한도 빡빡함 | export 번들의 통합본(`prompt-engineering-guide.md`) 1개만 업로드 <!-- knowledge-bundle-name --> |
 | GPTs에서 이미지·리서치만 별도 운영 | export 번들의 `image-prompt-guide.md` + `research-prompt-guide.md` 만 업로드 <!-- knowledge-bundle-name --> |
-| Gems에 풍부한 분할 자산 모두 활용 | 분할 가이드 8개 + Instructions 분할 모듈 |
+| Gems / Skills 에 풍부한 분할 자산 모두 활용 | export 번들 10개 파일 + Instructions 분할 모듈 |
 
 ## 운영 규칙
 

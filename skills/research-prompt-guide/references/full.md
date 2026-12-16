@@ -385,11 +385,11 @@ references:
 
 ## 3. 모델별 최적화
 
-> 🆕 **현행 라인업 (2026-07 · 디폴트 표기 2026-11-18 갱신)**: 팩트체크 고정 = **GPT-5.6 Thinking** · 웹 리서치 1순위 = **Claude Opus 4.8 Search**. GPT 현행 디폴트 = GPT-6.2 Sol(2026-11-17~ · 직전 디폴트 GPT-6 Sol · 그 전 GPT-5.6 Sol = lean outcome-first Markdown) — 블록 구조·GPT-6.2 · GPT-6 규칙은 `skills/gpt-5.6-prompt-enhancement/references/full.md` 참조.
+> 🆕 **현행 라인업 (2026-12-15 갱신)**: 팩트체크 = **GPT-6.3 Astra** (대안: Gemini 4 Hydrogen Grounding · Perplexity Sonar Pro) · 웹 리서치 = **Gemini 4 Hydrogen Grounding** / **GPT-6.2 Sol (검색)** / **Claude Opus 5.5 (web search·web fetch)**. GPT 현행 기본 = GPT-6.2 Sol · 어려운 작업 = GPT-6.3 Astra — 규칙은 `skills/gpt-5.6-prompt-enhancement/references/full.md` 참조.
 
 ### 3.1 GPT 최적화 (구 GPT-5.2 XML 스타일 — 참고 보존)
 
-> 아래 XML 템플릿은 5.2 세대 스타일. GPT-5.2 Search 는 검색 용도로 여전히 현역이나, 텍스트 리서치 디폴트는 GPT-6.2 Sol(위 포인터 · 직전 GPT-6 Sol · 그 전 GPT-5.6 Sol).
+> 아래 XML 템플릿은 5.2 세대 스타일. 텍스트 리서치 기본은 GPT-6.2 Sol · 어려운 추론·리서치는 GPT-6.3 Astra(위 포인터 · 직전 GPT-6 Sol · 그 전 GPT-5.6 Sol).
 
 ```xml
 <system_prompt>
@@ -421,7 +421,7 @@ references:
 </system_prompt>
 ```
 
-### 3.2 Gemini 3.1 최적화
+### 3.2 Gemini 3.1 최적화 (Gemini 4 는 `skills/gemini-3.1-prompt-strategies/references/full.md` Part 0)
 
 ```markdown
 ## Constraints (Read First)

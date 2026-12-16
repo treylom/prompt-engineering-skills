@@ -1,6 +1,6 @@
 # 변주 예시 모음 (Before/After)
 
-> 🆕 세대 안내 (2026-07-21): GPT 예시는 구 5.2 XML 세대 스타일로 표기 — 현행 GPT 디폴트 = GPT-6.2 Sol(2026-11-17~, 직전 디폴트 GPT-6 Sol · 그 전 GPT-5.6 Sol = Markdown lean outcome-first) — 규칙은 `skills/gpt-5.6-prompt-enhancement/references/full.md`. Claude 예시는 Opus 4.8 · Fable 5 기준(현행 Claude 디폴트 = Opus 5.5 → `skills/claude-fable-5-prompt-strategies.md` Part 2.7), Gemini 는 3.1 기준.
+> 🆕 세대 안내 (2026-12-15): GPT 예시는 구 5.2 XML 세대 스타일로 표기 — 현행 GPT 기본 = GPT-6.2 Sol · 어려운 작업 = GPT-6.3 Astra(직전 디폴트 GPT-6 Sol · 그 전 GPT-5.6 Sol = Markdown lean outcome-first) — 규칙은 `skills/gpt-5.6-prompt-enhancement/references/full.md`. Claude 예시는 Opus 4.8 · Fable 5 기준(현행 Claude 기본 = Opus 5.5 · Sonnet/Haiku 5.5 · Fable 5.2 → `skills/claude-fable-5-prompt-strategies.md` Part 2.7~2.11), Gemini 는 3.1 기준(Gemini 4 = `skills/gemini-3.1-prompt-strategies/references/full.md` Part 0).
 
 3가지 직업군 × 4개 모델 × 3가지 난이도 = 완전한 예시 세트.
 

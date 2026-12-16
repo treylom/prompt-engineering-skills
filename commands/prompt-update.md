@@ -40,14 +40,14 @@ $ARGUMENTS
 - `/prompt-sync` Mode A 실행 (GPTs + Gems + Skills + Obsidian)
 - `.claude/` 사본 동기화 + Obsidian vault 동기화
 - `cd prompt-engineering-skills && git add . && git commit && git push origin master`
-- Windows 클론 동기화: 수정 파일을 `/mnt/c/.../prompt-engineering-skills/`에 복사 → commit → `git push origin master` (treylom/prompt-engineering-skills)
+- Windows 클론 동기화: 수정 파일을 `"$WIN_CLONE_DIR"`에 복사 → commit → `git push origin master` (treylom/prompt-engineering-skills)
 
 ## Git Push 대상 (2개 리포)
 
 | 리포 | 브랜치 | 방식 |
 |------|--------|------|
-| `<your-vault-repo>` | master | WSL 메인 리포에서 직접 push |
-| `treylom/prompt-engineering-skills` | master | Windows 클론(`/mnt/c/.../prompt-engineering-skills/`)에 파일 복사 → commit → push |
+| `<your-vault-repo>` | master | 메인 리포에서 직접 push |
+| `treylom/prompt-engineering-skills` | master | 로컬 클론(`"$WIN_CLONE_DIR"`)에 파일 복사 → commit → push |
 
 ## 수정 대상 파일
 
@@ -68,9 +68,9 @@ $ARGUMENTS
 
 | 원본 | 사본 |
 |------|------|
-| prompt-engineering-skills/skills/*.md | .claude/skills/*.md |
+| prompt-engineering-skills/skills/ | .claude/skills/ |
 | prompt-engineering-skills/commands/prompt.md | .claude/commands/prompt.md |
-| prompt-engineering-skills/instructions/GPTs-*.md | Obsidian Prompt-Engineering/GPTs-*.md |
-| prompt-engineering-skills/instructions/Gems-*.md | Obsidian Prompt-Engineering/Gems-*.md |
+| prompt-engineering-skills/instructions/GPTs-*.md | "$VAULT_PROMPT_DIR"/GPTs-*.md |
+| prompt-engineering-skills/instructions/Gems-*.md | "$VAULT_PROMPT_DIR"/Gems-*.md |
 
 Skill("tofu-at", args: "scan prompt-engineering-skills/")

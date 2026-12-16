@@ -1,17 +1,20 @@
 # /prompt - AI 프롬프트 생성기
 
-> **Version**: 3.6.1 | **Updated**: 2026-12-12 — ⭐ **v3.6.1: GitHub 별 묻기 추가**(설치 뒤 첫 /prompt 결과(5가지 메뉴)를 낸 뒤 «프롬프트 생성기가 유용하셨다면 GitHub 별(Star)을 눌러 주시겠어요?»를 예/아니오로 한 번만 묻고, «예»일 때만 사용자 gh 로그인으로 누름(새 `scripts/star-prompt.sh` · 시험 `scripts/star-prompt.test.sh` 7경우 · `--batch`·AUTO 면제)) · 직전 🆕 **v3.6.0: GPT 디폴트 = GPT-6.2 Sol**(2026-11-17 출시 · 공식 가이드 «Using GPT-6.2» 대조, 접근 2026-11-18 — 머리 GPT 소스 줄·batch 1번째 토큰·모델별 필수 블록·GPT 라우팅 표·추천 모델 표·AskUserQuestion 모델 옵션 갱신 · GPT-6 Astra·Sol·Luna·GPT-5.6 Sol 은 지정하면 그대로 · GPT-6 Luna 는 6.2 판 없음). 이전: 🩹 **v3.5.1: 가격 표기 5곳을 「8달러」 꼴로**(명령 본문의 달러 기호+숫자는 호출 때 넘긴 인자의 그 번째 낱말로 바뀌어 깨짐 → Fable 5.2 소스 줄 4곳·Sora 2 Pro 표 1곳 고침 · 그 밖 내용 변동 없음). 🆕 **v3.5.0: 어려운 추론·장기 에이전트 = Claude Fable 5.2**(2026-11-09 출시 · 공식 문서 대조, 접근 2026-11-10 — Fable 5.2 소스 줄·추천 모델 표·Claude 라우팅 표·Fable 5.2 대상 생성 규칙·모델별 필수 블록·AskUserQuestion 모델 옵션 갱신 · Claude 디폴트는 그대로 Opus 5.5 · Fable 5.1 = 이전 세대). 이전: **v3.4.0: Claude 디폴트 = Opus 5.5 · GPT 디폴트 = GPT-6 Sol**(2026-09-22 출시 · 공식 문서 대조, 접근 2026-09-27 — 머리 소스 줄·Claude/GPT 라우팅 표·batch 1번째 토큰·모델별 필수 블록·AskUserQuestion 모델 옵션 갱신). 이전: v3.3.2: 사용자 대면 문안 4건 치환(Gem 분할 모듈 changelog 3·업로드 번들 image-prompt-guide 1 — 사용자에게 보이는 면 기준 재분류). v3.3.1: /deep-research→/searchflow 명칭 정합 3줄 + prompt-sync MCP 도구명 정정. 지난 판 변경 이력 = 아래 `## Metadata`.
-> **Model Rankings**: [LMArena Leaderboard](https://lmarena.ai) (2026년 3월 기준)
+> **Version**: 3.7.0 | **Updated**: 2026-12-15 — ⭐ **v3.7.0: 모델 라인업 현행화**(GPT-6.3 Astra · Sonnet/Haiku 5.5 · Gemini 4 · Nano Banana 3 · 동영상 3표면) · 직전 v3.6.1(GitHub 별 묻기) · v3.6.0(GPT-6.2 Sol) · 지난 판 변경 이력 = 아래 `## Metadata`.
+> **Model Rankings**: 목적별 추천 = 각 사 공식 "start with"·용도 문장 기준(2026-12-15) — 외부 순위표 수치는 인용하지 않음
 > **이미지 프롬프트 소스 (원본 킷)**: **공냥 프롬프트 킷 v4** — [gongnyang/gongnyang-prompt-kit](https://github.com/gongnyang/gongnyang-prompt-kit) (MIT, 원문 vendor `skills/image-prompt-kit/` · 계약 전사 `skills/image-prompt-guide/references/full.md` §0·§K). 보조: [[OpenAI-gpt-image-2-Prompting-Guide-2026-04]] (쿡북) + [[EvoLinkAI-awesome-gpt-image-2-prompts-2026-04]] (커뮤니티 — 충돌 시 킷 우선)
-> **Opus 5.5 공식 소스 (현행 디폴트, 2026-09-22 출시 · `claude-opus-5-5`)**: [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) + [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5) + [Migrating to Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide) (접근 2026-09-27) — effort 기본 `medium`(Opus 5 = `high`) → 명시·재측정 · Fable 5.1 과 같이 thinking 항상 켜짐(끄기 불가)·강제 `tool_choice` 불가 · 1M context. 선택 기준 원문: *"If you're unsure which model to use, start with Claude Opus 5.5 for most workloads."* ([Models overview](https://platform.claude.com/docs/en/models/overview)) · 어려운 추론·장기 에이전트 자리는 2026-11-09 부터 Fable 5.2(아래 줄). 상세: `skills/claude-fable-5-prompt-strategies.md` Part 2.7
-> **Fable 5.2 공식 소스 (어려운 추론·장기 에이전트, 2026-11-09 출시 · `claude-fable-5-2`)**: [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) + [What's new in Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2) + [Models overview](https://platform.claude.com/docs/en/models/overview) (접근 2026-11-10) — 쓰는 때 원문: *"for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short."* · effort 기본 `high`(*"Start at `high`, the default on the Claude API."*) · 가격 입력/출력 100만 토큰당 8달러 / 40달러(Fable 5.1 = 10달러 / 50달러) · thinking 항상 켜짐·강제 `tool_choice` 불가 · 1M context. 상세: `skills/claude-fable-5-prompt-strategies.md` Part 2.8
+> **Opus 5.5 공식 소스 (현행 디폴트, 2026-09-22 출시 · `claude-opus-5-5`)**: [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) + [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5) + [Migrating to Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide) (접근 2026-09-27 · 2026-12-15 재대조) — effort 기본 `medium`(Opus 5 = `high`) → 명시·재측정 · Fable 5.1 과 같이 thinking 항상 켜짐(끄기 불가)·강제 `tool_choice` 불가 · 1M context. 선택 기준 원문: *"If you're unsure which model to use, start with Claude Opus 5.5 for most workloads."* ([Models overview](https://platform.claude.com/docs/en/models/overview)) · 어려운 추론·장기 에이전트 자리는 2026-11-09 부터 Fable 5.2(아래 줄). 상세: `skills/claude-fable-5-prompt-strategies.md` Part 2.7
+> **Fable 5.2 공식 소스 (어려운 추론·장기 에이전트, 2026-11-09 출시 · `claude-fable-5-2`)**: [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) + [What's new in Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2) + [Models overview](https://platform.claude.com/docs/en/models/overview) (접근 2026-12-15) — 쓰는 때 원문: *"for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short."* · effort 기본 `high`(*"Start at `high`, the default for Claude Fable 5.2 on the Claude API."*) · 가격 입력/출력 100만 토큰당 8달러 / 40달러(Fable 5.1 = 10달러 / 50달러) · thinking 항상 켜짐·강제 `tool_choice` 불가 · 1M context. 상세: `skills/claude-fable-5-prompt-strategies.md` Part 2.8
+> **Claude Sonnet 5.5 · Haiku 5.5**: 각 prompting guide · migration guide (접근 2026-12-15) — 상세 = `skills/claude-fable-5-prompt-strategies.md` Part 2.9 · 2.10
 > **Fable 5.1 공식 소스 (이전 세대 — 사용자가 지정하면 그대로)**: [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1) — 상세: `skills/claude-fable-5-prompt-strategies.md` Part 2.6
-> **Opus 5 공식 소스 (직전 디폴트)**: [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5) + [What's new in Opus 5](https://platform.claude.com/docs/en/about-claude/models/whats-new-opus-5) — thinking 기본 ON · `disabled`+effort `xhigh|max`=400 · **web fetch·Priority Tier 미지원**(그 경우 4.8 명시)
+> **Opus 5 공식 소스 (직전 디폴트)**: [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5) + [What's new in Opus 5](https://platform.claude.com/docs/en/about-claude/models/whats-new-opus-5) — thinking 기본 ON · `disabled`+effort `xhigh|max`=400 · web fetch = 전 모델 지원(공식 web fetch 문서) · Priority Tier 는 5.x 전 모델 미지원("Service tiers are legacy.")
 > **Opus 4.8 / Fable 5 공식 소스 (구세대 first-class)**: [Prompting Claude Opus 4.8](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8) + [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5) — **Claude 디폴트 = Opus 5.5** (2026-09-27 반영 · 직전 디폴트 Opus 5 = 2026-07-28~). 상세: `skills/claude-fable-5-prompt-strategies.md` Part 2.7 (Opus 5 = Part 2.5)
 > **Opus 4.7 / 4.6 공식 소스 (구세대 first-class)**: [platform.claude.com/docs — Claude 4 best practices](https://platform.claude.com/docs/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices) + [Adaptive thinking](https://platform.claude.com/docs/en/docs/build-with-claude/adaptive-thinking) + [Migrating to Claude 4](https://platform.claude.com/docs/en/docs/about-claude/models/migrating-to-claude-4) — 사용자 명시 시 4.7/4.6 코드 패턴 적용
 > **GPT 공식 가이드 (디폴트 = GPT-6.2 Sol, 2026-11-17 출시 · `gpt-6.2-sol`)**: [Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model) (접근 2026-11-18) — GPT-6.2 Astra·Sol 을 한 페이지에서 다룸(GPT-6.2 Sol 전용 프롬프트 가이드 = 확인 범위 내 미발견). 용도 원문: GPT-6.2 Astra *"for the most demanding tasks"* · GPT-6.2 Sol *"for complex work at lower cost"*. 예시 프롬프트 범위 원문: *"The examples address behaviors we’ve seen when working with GPT-6.2 Astra and Sol."* · effort 원문: *"Start with `medium` for a new integration."* · 대화 중간에 앞쪽 기록(지시문·도구 호출)을 고치면 API 가 reasoning items 를 버림 · 가격(출시 공지, 100만 토큰당 입력 / 출력) GPT-6.2 Astra 8달러 / 40달러 · GPT-6.2 Sol 2달러 / 10달러. 상세: `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절
-> **GPT-6 공식 가이드 (직전 디폴트 = GPT-6 Sol, 2026-09-22 출시 · `gpt-6-sol` — 지정하면 그대로)**: [Using GPT-6](https://developers.openai.com/api/docs/guides/latest-model) (접근 2026-09-27 · 같은 주소가 지금은 «Using GPT-6.2») — GPT-6 패밀리 가이드 1페이지(GPT-6 Sol·GPT-6 Luna 전용 프롬프트 가이드 = 확인 범위 내 미발견). 용도 원문: *"Use gpt-6-astra for our highest level of capability, gpt-6-sol for strong reasoning on demanding tasks, or gpt-6-luna for efficient, repeatable work at scale."* 가이드의 예시 프롬프트 = GPT-6 Astra 관찰 기반 출발점 · GPT-6 Sol/Luna 는 자기 워크로드로 평가. 상세: `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6 Sol · Luna» 절 (GPT-6 Astra = 같은 파일 «GPT-6 Astra» 절)
+> **GPT-6.3 Astra** (2026-12-11): [Using GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra) (접근 2026-12-15) — 어려운 추론·코딩·시각 설계·리서치. 상세: `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.3 Astra» 절
+> **GPT-6 공식 가이드 (직전 디폴트 = GPT-6 Sol, 2026-09-22 출시 · `gpt-6-sol` — 지정하면 그대로)**: [Using GPT-6](https://developers.openai.com/api/docs/guides/latest-model) (접근 2026-09-27 · 같은 주소가 지금은 «Using GPT-6.3») — GPT-6 패밀리 가이드 1페이지(GPT-6 Sol·GPT-6 Luna 전용 프롬프트 가이드 = 확인 범위 내 미발견). 용도 원문: *"Use gpt-6-astra for our highest level of capability, gpt-6-sol for strong reasoning on demanding tasks, or gpt-6-luna for efficient, repeatable work at scale."* 가이드의 예시 프롬프트 = GPT-6 Astra 관찰 기반 출발점 · GPT-6 Sol/Luna 는 자기 워크로드로 평가. 상세: `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6 Sol · Luna» 절 (GPT-6 Astra = 같은 파일 «GPT-6 Astra» 절)
 > **GPT-5.6 공식 가이드 (그 전 디폴트 = GPT-5.6 Sol, 2026-07)**: [Prompting guidance for GPT-5.6](https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6) — lean outcome-first. 상세: `skills/gpt-5.6-prompt-enhancement/references/full.md`. 5.5 outcome-first(6섹션)·5.4 XML 12블록 stack은 legacy — 모델별 라우팅 적용.
+> **Gemini 4** (Hydrogen · Neon · Carbon): AI Studio 모델 문서 · What's new (접근 2026-12-15) — 상세 = `skills/gemini-3.1-prompt-strategies/references/full.md` 「Part 0」
 
 > 🔗 **이중 관리 쌍 (바이트 동일)** — 기준 파일 = `commands/prompt.md` · 사본 = `skills/prompt/references/prompt-command.md`.
 > **두 파일은 바이트까지 같아야 합니다.** 한쪽만 고치지 마세요 — 동시 패치 후
@@ -82,7 +85,7 @@ $ARGUMENTS
 
 **리서치/팩트체크 목적 감지 = 프롬프트 생성 전 첫 행동이 `skills/prompt-engineering-guide/references/full.md` 해당 섹션 Read다. 이미지 목적 감지 = 플러그인 내부 `skills/image-prompt-guide/references/full.md` 전체 Read가 첫 행동이다.** 게이트를 건너뛰고 일반 XML이나 자유형 산문으로 자체 생성 = 형식 격하(회귀: batch 절에만 지시가 있어 인터랙티브 흐름에서 반복 스킵).
 
-| 목적 | 로드할 섹션 (⚠️ 전체 통독 ❌ — 파일 257KB) | 방법 |
+| 목적 | 로드할 섹션 (⚠️ 전체 통독 ❌ — 파일 약 256KiB(LF 261,958바이트, 2026-12-15)) | 방법 |
 |------|------|------|
 | 팩트체크 | IFCN 베이스 템플릿(LoopFactChecker / QuickFactCheck) | `grep -n` 으로 위치 확인 → 해당 offset 부분 Read |
 | 리서치/조사 | StructuredResearch_v1.0 템플릿 | 동일 (grep → 부분 Read) |
@@ -135,14 +138,14 @@ $ARGUMENTS
 ```
 /prompt --batch {모델} {상세도} {지시문}
 Skill("prompt", "--batch Claude 상세 AI 에이전트 메모리 아키텍처 리서치")
-Skill("prompt", "--batch GPT-5.2 상세 Chain-of-Verification 핵심 주장 검증")
+Skill("prompt", "--batch GPT-6.3-Astra 상세 Chain-of-Verification 핵심 주장 검증")
 ```
 
 ### Batch 파싱 규칙
 | 위치 | 값 예시 | 설명 |
 |------|--------|------|
 | `--batch` | (필수 플래그) | 인터랙티브 우회 신호 |
-| 1번째 토큰 | `Claude` / `GPT-5.2` / `GPT-5.4` / `GPT-5.5` / `GPT-5.6` / `GPT-6.2-Sol` / `GPT-6.2-Astra` / `GPT-6.2` / `GPT-6-Sol` / `GPT-6-Luna` / `GPT-6-Astra` / `GPT-6` / `Gemini` / `gpt-image` / `Gemini-Image` / `Seedream` | 타겟 모델 (모델별 최적화 블록 결정). `Claude`는 **Opus 5.5 기본**(effort 기본 `medium` → 명시; Fable 5.1 과 같이 thinking 항상 켜짐·`disabled`/`budget_tokens`=400·강제 `tool_choice` 불가 — `skills/claude-fable-5-prompt-strategies.md` Part 2.7; Fable 5.1/Opus 5/4.8/4.7/4.6/Fable 5는 명시 시), GPT 미지정·`GPT-6.2-Sol`·`GPT-6.2`(변형 미지정)은 **GPT-6.2 Sol 기본**(`skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절), `GPT-6.2-Astra` = 같은 절(가장 어려운 작업), `GPT-6-Sol` = 같은 파일 «GPT-6 Sol · Luna» 절(직전 디폴트), `GPT-6-Luna` = 같은 절(대량·반복·효율 · 6.2 판 없음), `GPT-6-Astra`·`GPT-6`(변형 미지정) = 같은 파일 «GPT-6 Astra» 절, `GPT-5.6` = GPT-5.6 Sol(그 전 디폴트 — 같은 파일 5.6 본문, lean outcome-first), 5.5/5.4/5.2는 legacy 명시 시. 이미지 모델 지정 시 Step 5의 텍스트 모델 블록은 스킵하고 모델별 라우팅: `gpt-image` = `skills/image-prompt-guide/references/full.md` §0·§K 킷 계약(텍스트 프롬프트, 웹 UI만 JSON legacy) / `Gemini-Image`·`Seedream` = 킷 보편 원칙(구체 시각어·전면 긍정형·전문가 시각 언어)만 공유, gpt-image-2 전용 규격(사이즈락·티어 문자열·검증기)은 비적용 — 해당 모델 최적 자연어 서술. 미지정 = 현재 환경 자동 탐지(Step 1 🔀 절) |
+| 1번째 토큰 | `Claude` / `Claude-Fable-5.2` / `Claude-Sonnet-5.5` / `Claude-Haiku-5.5` / `GPT-6.3-Astra` / `GPT-6.3` / `GPT-6.1-Terra` / `GPT-6.2-Sol` / `GPT-6.2-Astra` / `GPT-6.2` / `GPT-6-Sol` / `GPT-6-Luna` / `GPT-6-Astra` / `GPT-6` / `GPT-5.6` / `GPT-5.5` / `GPT-5.4` / `GPT-5.2` / `Gemini` / `Gemini-4-Neon` / `Gemini-4-Carbon` / `Gemini-3` / `gpt-image` / `gpt-image-2.6` / `Gemini-Image` / `Seedream` | 타겟 모델 (모델별 최적화 블록 결정). `Claude`는 **Opus 5.5 기본**(effort 기본 `medium` → 명시; Fable 5.1 과 같이 thinking 항상 켜짐·`disabled`/`budget_tokens`=400·강제 `tool_choice` 불가 — `skills/claude-fable-5-prompt-strategies.md` Part 2.7), `Claude-Fable-5.2` = Part 2.8, `Claude-Sonnet-5.5` = Part 2.9, `Claude-Haiku-5.5` = Part 2.10(Fable 5.1/Opus 5/4.8/4.7/4.6/Fable 5는 명시 시). `GPT-6.3-Astra`·`GPT-6.3`(변형 미지정 = Astra) = `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.3 Astra» 절, `GPT-6.1-Terra` = 같은 파일 «GPT-6.1 Terra» 소절, GPT 미지정·`GPT-6.2-Sol`·`GPT-6.2`(변형 미지정)은 **GPT-6.2 Sol 기본**(«GPT-6.2 Astra · Sol» 절), `GPT-6.2-Astra` = 같은 절, `GPT-6-Sol` = «GPT-6 Sol · Luna» 절(직전 디폴트), `GPT-6-Luna` = 같은 절(저비용 반복), `GPT-6-Astra`·`GPT-6`(변형 미지정) = «GPT-6 Astra» 절, `GPT-5.6` = 5.6 본문(lean outcome-first), 5.5/5.4/5.2는 legacy 명시 시. `Gemini` = **Gemini 4 Hydrogen 기본**(`skills/gemini-3.1-prompt-strategies/references/full.md` Part 0 — 샘플링 값·`cached_content` 제거, `thinking_level` 만), `Gemini-4-Neon`·`Gemini-4-Carbon` = 같은 Part 0, `Gemini-3` = 기존 Gemini 3 규칙(Part 1 · `temperature` 1.0 유지, Gemini 4 규칙과 섞지 않음). 이미지 모델 지정 시 Step 5의 텍스트 모델 블록은 스킵하고 모델별 라우팅: `gpt-image` = `skills/image-prompt-guide/references/full.md` §0·§K 킷 계약(gpt-image-2 전용, 킷 변경 없음, 웹 UI만 JSON legacy) / `gpt-image-2.6` = 같은 파일 신설 §M(킷 계약 미적용 — 킷 강제 ❌) / `Gemini-Image` = **Nano Banana 3 기본**(NB2·NB2.1·NB Pro 는 명시 시, 킷 보편 원칙만 공유) / `Seedream` = 킷 보편 원칙만 공유 — gpt-image-2 전용 규격 비적용. 미지정 = 현재 환경 자동 탐지(Step 1 🔀 절) |
 | 2번째 토큰 | `간결` / `보통` / `상세` | 프롬프트 상세도 |
 | 나머지 | 자유 텍스트 | 워커가 수행할 핵심 지시문 (목적 자동 감지) |
 
@@ -156,14 +159,17 @@ Skill("prompt", "--batch GPT-5.2 상세 Chain-of-Verification 핵심 주장 검�
      → IFCN 기반 베이스 템플릿(LoopFactChecker / QuickFactCheck / StructuredResearch_v1.0 등) 채택
      → 사용자 지시문/주제로 placeholder 치환
 5. 모델별 필수 블록 적용:
-     - Claude → <default_to_action>, <use_parallel_tool_calls>
+     - Claude → <default_to_action>, <use_parallel_tool_calls> (Sonnet 5.5 → Part 2.9 · Haiku 5.5 → Part 2.10 · Fable 5.2 → Part 2.8)
+     - GPT-6.3 Astra → `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.3 Astra» 절 — 서식·코딩 스타일·프런트엔드 디자인의 포괄 지시는 하나씩 빼고 같은 과제로 평가 · 지속 추론(Responses 베타)을 쓸 땐 `reasoning.effort` 를 고정하지 않음 · Pro·Ultrafast 모드 없음 · 분량 = `text.verbosity`
      - GPT-6.2 Sol(디폴트) / GPT-6.2 Astra → `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절 — 가이드 처방 블록(글쓰기 · 작업 완수 · 코딩 · 프런트엔드) 중 관찰된 문제에 맞는 것만 · 글을 읽을 독자에 따라 사용자 용어 따르기 / 바깥 독자 맞춤을 고름 · `reasoning.effort` 명시(`medium` 에서 시작, `none`·`minimal` 을 쓰던 곳은 `low`) · 도구 호출 = Responses API
      - GPT-6 Sol(직전 디폴트, 명시 시) / GPT-6 Luna → 같은 파일 «GPT-6 Sol · Luna» 절 — 패밀리 가이드 예시 프롬프트 = GPT-6 Astra 관찰 기반 출발점(GPT-6 Sol/Luna 는 자기 워크로드로 평가) · 기본 길이 = `text.verbosity` · `reasoning.effort` 명시(기본 `medium`, `none` 지원)
      - GPT-6 Astra(`GPT-6-Astra`·`GPT-6`) → 같은 파일 «GPT-6 Astra» 절
+     - GPT-6.1 Terra → 같은 파일 «GPT-6.1 Terra» 소절(시각·컴퓨터 사용·간결한 글)
      - GPT-5.6 Sol(그 전 디폴트, 명시 시) → Markdown lean: `# Success Criteria` / `# Stop Rules` / 불확실성 처리 지시 — 상세 `skills/gpt-5.6-prompt-enhancement/references/full.md`
      - GPT-5.2/5.4(legacy 명시 시) → <output_verbosity_spec>, <web_search_rules>, <uncertainty_and_ambiguity>
-     - Gemini 3 → Constraints 최상단
-     - `gpt-image` / `Gemini-Image` / `Seedream` (이미지 전용) → 텍스트 모델 블록 스킵. 플러그인 내부 `skills/image-prompt-guide/references/full.md` 전체 Read 후 **모델별 라우팅**: `gpt-image`(gpt-image-2/`$imagegen`) = **킷 계약(§0·§K)** — 포맷 A(라벨 6섹션)/B(화보 콤마형) 텍스트 프롬프트 + 끝 `AR`(배치 = jsonl, 검증 = check_prompt.mjs), 웹 UI 간이 경로만 JSON 골격(§L) / `Gemini-Image`·`Seedream` = **킷 보편 원칙만 공유**(구체 시각어·전면 긍정형·수치·전문가 시각 언어 앵커) — gpt-image-2 전용 규격(사이즈락 6종·Tier-1 고정 문자열·`$imagegen` 규약·검증기 강제) 비적용, 해당 모델 최적 자연어 서술로. 미지정 = 현재 환경 자동 탐지(생성 연계 = gpt-image-2 기본, 산출에 "타겟: <모델>" 1줄). 플러그인 밖 `image-prompt`·`gongnyang-photo` 호출 금지(킷 원문은 내부 `skills/image-prompt-kit/`). 네거티브는 티어드 — 기본 전면 긍정형, 렌더 텍스트 있을 때만 Tier-1 결합 공식 1회(자유 네거티브 스택 ❌). 전문가 프롬프팅 = 실존 전문가 시각 언어 앵커(화보 `Director signature:`·`Lens character:` / 포맷 A Camera·Lighting·Color grading 결과 서술)
+     - Gemini 4(기본 Hydrogen · Neon · Carbon) 및 3.6+ → Constraints 최상단 · `temperature`/`top_p`/`top_k`·`cached_content` 를 요청에서 제거 · 생각 깊이 = `thinking_level` 만
+     - Gemini 3 · 3.1(명시 시) → Constraints 최상단 · `temperature` 1.0 유지(Gemini 3 한정 규칙)
+     - `gpt-image` / `gpt-image-2.6` / `Gemini-Image` / `Seedream` (이미지 전용) → 텍스트 모델 블록 스킵. 플러그인 내부 `skills/image-prompt-guide/references/full.md` 전체 Read 후 **모델별 라우팅**: `gpt-image`(gpt-image-2/`$imagegen`) = **킷 계약(§0·§K)** — 포맷 A(라벨 6섹션)/B(화보 콤마형) 텍스트 프롬프트 + 끝 `AR`(배치 = jsonl, 검증 = check_prompt.mjs), 웹 UI 간이 경로만 JSON 골격(§L) / `gpt-image-2.6`(Sunburst·Flare) = 같은 파일 §M(킷 계약 미적용 — 킷 규격 강제 ❌) / `Gemini-Image`(Nano Banana 3(기본) · 2.1 · 2)·`Seedream` = **킷 보편 원칙만 공유**(구체 시각어·전면 긍정형·수치·전문가 시각 언어 앵커) — gpt-image-2 전용 규격(사이즈락 6종·Tier-1 고정 문자열·`$imagegen` 규약·검증기 강제) 비적용, 해당 모델 최적 자연어 서술로. 미지정 = 현재 환경 자동 탐지(생성 연계 = gpt-image-2 기본, 산출에 "타겟: <모델>" 1줄). 플러그인 밖 `image-prompt`·`gongnyang-photo` 호출 금지(킷 원문은 내부 `skills/image-prompt-kit/`). 네거티브는 티어드 — 기본 전면 긍정형, 렌더 텍스트 있을 때만 Tier-1 결합 공식 1회(자유 네거티브 스택 ❌). 전문가 프롬프팅 = 실존 전문가 시각 언어 앵커(화보 `Director signature:`·`Lens character:` / 포맷 A Camera·Lighting·Color grading 결과 서술)
 6. CE 체크리스트(U자형, Lost-in-Middle 방지) 적용
 7. 프롬프트 코드블록 1개만 출력 → 응답 종료
 ```
@@ -198,7 +204,7 @@ Batch 지시문에 다음 키워드 중 하나라도 포함되면, **Codex Triad
 5. `<output_format>` — `{ role, final_phase_status, files_touched, summary, blockers? }` JSON
 
 **권위 있는 템플릿 명세**:
-`~/.claude/skills/tofu-at-spawn-templates/references/worker-templates.md#codex-triad-mode`
+(사용자 환경의 워커 템플릿 스킬 — 경로는 환경마다 다름)
 
 Batch 호출 시 워커 템플릿이 자동 적용되며, `/tofu-at` 및 `/tofu-at-codex`의 STEP 7 스폰 로직이 이 규칙에 의존합니다.
 
@@ -251,43 +257,46 @@ Batch 호출 시 워커 템플릿이 자동 적용되며, `/tofu-at` 및 `/tofu-
 
 ---
 
-## 목적별 추천 모델 (LMArena 기준)
+## 목적별 추천 모델 (공식 용도 문장 기준)
 
-> 출처: [LMArena Leaderboard](https://lmarena.ai) 기준 사용자 투표 순위 + 2026-11-18 모델 라인업 반영 (Claude 디폴트 = **Opus 5.5** · 어려운 추론·장기 에이전트 = **Fable 5.2**(2026-11-09 출시 · Fable 5.1 = 이전 세대) / GPT 디폴트 = **GPT-6.2 Sol**(2026-11-17 출시) · 최고 성능 = GPT-6.2 Astra · 대량·반복 = GPT-6 Luna(6.2 판 없음)). 신모델(2026-09-22 · 2026-11-09 · 2026-11-17 출시) 자리는 공식 문서의 용도 안내(Claude = «대부분 작업은 Opus 5.5 로 시작», 어려운 추론·장기 에이전트 = Fable 5.2 · GPT-6.2 Astra 가장 어려운 작업 / GPT-6.2 Sol 복잡한 작업을 낮은 비용으로 / GPT-6 Luna 대량·반복)를 이 표에 옮긴 편집 판단이며, LMArena 재측정 순위도 회사 간 공식 비교도 아닙니다. 직전 디폴트 = Claude Opus 5 · GPT-6 Sol.
+> 출처: 각 사 공식 모델 문서의 "start with"·용도 문장(접근 2026-12-15). 순위가 아니라 용도별 출발점이다.
 
-| 목적 | 1순위 | 2순위 | 3순위 |
-|------|-------|-------|-------|
-| **코딩/개발** | **Claude Opus 5.5** (effort 명시) | GPT-6.2 Sol / GPT-5.5 Codex | Claude Opus 4.8 / 4.7 (기존 코드·구세대) |
-| **수학/논리** | **Claude Opus 5.5** | Gemini 3.1 Pro | GPT-6.2 Sol / Claude Opus 4.8 |
-| **글쓰기/창작** | Gemini 3.1 Pro | Gemini 3 Pro | Claude Opus 5.5 / 4.8 |
-| **종합/분석** | **Claude Opus 5.5** | Gemini 3.1 Pro | GPT-6.2 Sol / Claude Opus 4.8 |
-| **최고난도·미해결 문제** | **Claude Fable 5.2** | GPT-6.2 Astra | Claude Opus 5.5 |
-| **에이전틱 (1M context)** | **Claude Opus 5.5** (1M) | **Claude Fable 5.2** (장기 에이전트) | GPT-6.2 Sol / GPT-5.5 Codex (Browser Use) |
-| **비전/멀티모달** | Gemini 3 Pro | Gemini 3 Flash | GPT-5.1 |
-| **이미지 생성** | **gpt-image-2** (OpenAI, 2026-04) [⭐ NEW] | Gemini 3.1 Flash Image (NB2) | Gemini 3 Pro Image |
-| **이미지 편집** | **gpt-image-2** (ChatGPT) — identity/geometry/layout 보존 강점 | Gemini 3 Pro Image | Seedream 4.5 |
-| **Text-to-Video** | Veo 3.1 | Sora 2 | Sora 2 Pro |
-| **Image-to-Video** | Veo 3.1 | Wan 2.5 | Kling 2.6 Pro |
+| 목적 | 기본 출발점 | 주요 대안 | 추가 선택지 |
+|------|------------|----------|------------|
+| **코딩/개발** | **Claude Opus 5.5** (effort 명시) | GPT-6.3 Astra / GPT-6.2 Sol | Gemini 4 Neon / Claude Opus 4.8·4.7 (기존 코드·구세대) |
+| **수학/논리** | **Claude Opus 5.5** | GPT-6.3 Astra | Gemini 4 Carbon |
+| **글쓰기/창작** | **Claude Opus 5.5** | GPT-6.1 Terra (간결한 글) | Gemini 4 Hydrogen |
+| **종합/분석** | **Claude Opus 5.5** | GPT-6.3 Astra | Gemini 4 Neon / GPT-6.2 Sol |
+| **최고난도·미해결 문제** | **Claude Fable 5.2** | GPT-6.3 Astra | Gemini 4 Carbon (장시간 비동기) / Claude Opus 5.5 |
+| **에이전틱 (1M context)** | **Claude Opus 5.5** (1M) | **Claude Fable 5.2** (장기 에이전트) | GPT-6.1 Terra (컴퓨터 사용) / Gemini 4 Hydrogen |
+| **비전/멀티모달** | Gemini 4 Hydrogen | GPT-6.1 Terra | GPT-6.3 Astra (영상 입력 `video_read`) |
+| **이미지 생성** | **Nano Banana 3** (`gemini-nano-banana-3`, 2026-12-08) | gpt-image-2.6 Sunburst·Flare | gpt-image-2 (API 2027-02-10 종료 예정 · 킷 v4 계약) |
+| **이미지 편집** | **Nano Banana 3** (레이어·하드 마스크·편집 가능한 SVG) | gpt-image-2 | Seedream 4.5 |
+| **Text-to-Video** | Omni 1.2 Flash (Gemini API) · Veo 3.1 (Google Cloud) | Kling 4.0 | Grok Imagine Video 1.5 |
+| **Image-to-Video** | Omni 1.2 Flash · Veo 3.1 (Cloud) | Kling 4.0 | Wan 2.5 |
 
-> 대량·반복·효율 작업 = **GPT-6 Luna** (공식: «efficient, repeatable work at scale» · 6.2 판 없음 — 필요하면 GPT-6.2 Sol 과 비용·품질 비교).
+> 저비용·반복 = **GPT-6 Luna** (공식: "for the lowest cost and latency") · 시각·컴퓨터 사용 = **GPT-6.1 Terra**.
 
 ### 동영상 생성 모델 상세 (생성 길이 비교)
 
+> Gemini API 의 Veo 3.1 Preview 는 2026-10-22 종료 — Gemini API 는 Omni 1.2 Flash, Google Cloud 는 `veo-3.1-generate-001`, Flow 는 Omni Flash 1.2 · Veo 3.1 Lite. Sora 2 는 2026-09-24 API 종료(1:1 대체 API 없음).
 > **기본 길이** = 확장/스토리보드 기능 미사용 시
 > **최대 길이** = 확장/스토리보드/Flow 사용 시
 
 | 모델 | 기본 길이 | 최대 길이 | 해상도 | 비고 |
 |------|----------|----------|--------|------|
-| **Veo 3.1** | 4-8초 | 60초 (~148초) | 1080p | 네이티브 오디오, 7초씩 확장 가능 |
-| **Sora 2** | 10초 | 15초 | 720p | ChatGPT Plus 이상 |
-| **Sora 2 Pro** | 20초 | 25초 | 1080p | ChatGPT Pro (200달러/월) |
+| **Omni 1.2 Flash** (Gemini API) | 3~15초 (기본 10) | 1회 3~10초 연장 · 확장 합계 최대 30초 | 360p·720p(기본)·1080p·4K 업스케일 | 네이티브 오디오 · 참조 이미지 ≤6 (캐릭터 ≤2, 각 3장) · 첫/끝 프레임 보간 3~10초 |
+| **Omni Flash 1.2 · Veo 3.1 Lite** (Google Flow 웹 UI) | Omni: 비구독 3~10초 · Plus/Pro/Ultra 3~15초 / Veo Lite: 4·6·8초 | Omni 확장(구독·웹 한정): 1회 3~10초(이미지 ≤3) / Veo Lite: 확장·편집 미지원 | Omni: 360p·720p 생성 · 360p 영상 업스케일 최대 1080p(구독)·4K(Ultra) / Veo Lite: 720p | 확장·업스케일은 구독 조건 적용 · Veo Lite 참조→영상은 8초만 · API 참조 이미지 ≤6 상한은 Flow 전체에 일괄 적용되지 않음 |
+| **Veo 3.1** (Google Cloud `veo-3.1-generate-001`) | 4·6·8초 | — | 720p·1080p·4K | 24fps · 소리 생성 · 피사체 참조 ≤3 |
+| **Kling 4.0** (`kling-4.0`) | 3~30초 | 30초 | 720p·1080p·4K | 네이티브 오디오 · 키프레임 ≤10 · Omni 참조 합계 ≤15 (개발 API 기준) |
+| **Grok Imagine Video 1.5** (`grok-imagine-video-1.5`) | 1~15초 (기본 8) | 15초 | 1080p 네이티브 | 입모양 동기화 음성 · 참조 이미지 ≤14(참조 방식은 15초·720p) · 단순 생성 저비용 = 1.5 Lite · 편집·연장 = 무접미 `grok-imagine-video` |
 
 ---
 
-| 목적 | 1순위 | 2순위 | 3순위 |
-|------|-------|-------|-------|
-| **웹 검색/리서치** | Gemini 3 Pro Grounding | GPT-5.2 Search | GPT-5.1 Search |
-| **팩트체크** | **GPT-5.6 Thinking** | Gemini 3 Pro Grounding | Perplexity Sonar Pro |
+| 목적 | 기본 출발점 | 주요 대안 | 추가 선택지 |
+|------|------------|----------|------------|
+| **웹 검색/리서치** | Gemini 4 Hydrogen Grounding | GPT-6.2 Sol (검색) | Claude Opus 5.5 (web search·web fetch) |
+| **팩트체크** | **GPT-6.3 Astra** | Gemini 4 Hydrogen Grounding | Perplexity Sonar Pro |
 
 ---
 
@@ -370,44 +379,47 @@ Batch 호출 시 워커 템플릿이 자동 적용되며, `/tofu-at` 및 `/tofu-
 |------------|----------|----------|
 | Claude 모델 미지정 + 일반 작업 · "Opus 5.5", "claude-opus-5-5", "최신 Claude" | **Opus 5.5** (디폴트) | Fable 5.1 과 같이 **thinking 항상 켜짐(끄기 불가)** — `thinking: {"type": "disabled"}`·`budget_tokens` = 400 · **effort 기본 `medium`**(Opus 5 = `high`) → 명시 + 여러 단계 재측정, 생각을 줄이려면 effort 먼저 · 「응답에 추론을 써라」·"think carefully"·"don't think" 류 지시 제거 · Fable 5.1 과 같이 강제 `tool_choice`(`any`/`tool`) 불가 → 프롬프트에 도구를 쓰는 조건 명시 · 1M context. `skills/claude-fable-5-prompt-strategies.md` Part 2.7 |
 | "Fable 5.2", "claude-fable-5-2", "최신 Fable", "가장 어려운 추론·장기 에이전트" | **Fable 5.2** | 어려운 추론·장기 에이전트 작업(2026-11-09 출시). thinking 끄기 불가·강제 `tool_choice` 불가 · effort 기본 `high`(명시 후 `medium`·`xhigh` 재측정) · 앞부분 검사가 모든 계정에 적용 → 대화 기록은 덧붙이기만, 프롬프트·도구 설명 변경은 새 대화부터 · 아래 「Fable 5.2 대상 프롬프트 생성 규칙」 적용. `skills/claude-fable-5-prompt-strategies.md` Part 2.8 |
+| "Sonnet 5.5", "claude-sonnet-5-5" | **Sonnet 5.5** | 기본 effort `high` · 첫 도구 호출 전 추론 끄기 = `thinking: {"type": "between_tools"}`(low~high 에서만, 도구 호출 사이 추론·진행 블록 유지 · `disabled` = 400) · 강제 `tool_choice` 400 · `temperature`/`top_p`/`top_k` 400 · 서버측 fallback = Sonnet 5 (`skills/claude-fable-5-prompt-strategies.md` Part 2.9) |
+| "Haiku 5.5", "claude-haiku-5-5", "대량 분류·추출·라우팅" | **Haiku 5.5** | 기본 effort `medium` · `thinking: {"type": "disabled"}` 가능(low~high) · 강제 `tool_choice` 허용(응답에 thinking 블록 없음) · 서버측 fallback 없음 · 100K 토큰 경계 2단 가격 (`skills/claude-fable-5-prompt-strategies.md` Part 2.10) |
+| "Mythos 5.2", "claude-mythos-5-2" | **Mythos 5.2** (인증 조직 한정) | Fable 5.2 와 같은 모델·사양. Anthropic 인증 프로그램을 거친 조직만 — 디폴트로 쓰지 않음, 쓰기 전에 접근 권한 확인 |
 | "Fable 5.1", "claude-fable-5-1" | **Fable 5.1** (이전 세대) | 사용자가 지정하면 그대로 쓴다(옮기기를 강요하지 않음). thinking 끄기 불가·강제 `tool_choice` 불가·thinking 블록이 모델·대화에 묶임 · effort 기본 `high`. `skills/claude-fable-5-prompt-strategies.md` Part 2.6 |
 | "Opus 5", "claude-opus-5" | **Opus 5** (직전 디폴트) | **thinking 기본 ON**(필드 생략) + effort(low/medium 적극·xhigh 시 `max_tokens` 64k+) + 1M context. **검증·재확인 지시 제거**(과검증) · 간결성 명시 · 서브에이전트 억제. `skills/claude-fable-5-prompt-strategies.md` Part 2.5 |
-| **web fetch 도구 · Priority Tier 필요** | **Opus 4.8 명시** | Opus 5 **미지원** — 해당 기능 쓰는 프롬프트는 4.8 로 분기 (Opus 5.5 지원 여부 = 이번 대조 문서에서 확인 범위 내 미발견) |
-| "Opus 4.8", "claude-opus-4-8" | **Opus 4.8** (구세대 first-class) | adaptive thinking 명시 필요 + effort(xhigh 코딩 기본) + 1M context. literal 해석·effort 엄수·코드리뷰 coverage 프롬프트 |
+| "Opus 4.8", "claude-opus-4-8" | **Opus 4.8** (구세대 first-class · Active · 은퇴 2027-05-28 이후 · fast mode 2026-11-30 제거) | adaptive thinking 명시 필요 + effort(xhigh 코딩 기본) + 1M context. literal 해석·effort 엄수·코드리뷰 coverage 프롬프트 |
 | "Fable 5", "claude-fable-5" | **Fable 5** (구세대) | 사용자가 지정하면 그대로 쓴다. adaptive thinking 전용·summarized-only·extended thinking budget ❌ — 장기 자율 run·병렬 서브에이전트. 어려운 추론·장기 에이전트 작업은 위 Fable 5.2 행. `skills/claude-fable-5-prompt-strategies.md` |
 | "Opus 4.7", "claude-opus-4-7" | **Opus 4.7** | adaptive thinking + xhigh + task_budget |
 | "Opus 4.6", "이전 Opus", "claude-opus-4-6" | **Opus 4.6** | budget_tokens 사용 가능, temperature/top_p OK, prefill OK |
+| "Opus 4.5" · "Sonnet 4.5" · "Opus 4.1" · "Opus 4" · "Sonnet 4" | 상태 안내 후 사용자 결정 | Opus 4.5 = Deprecated(Claude API 은퇴 2027-01-22 → `claude-opus-5-5`) · Sonnet 4.5 = 2026-11-30 은퇴(Bedrock runtime 예외) · Opus 4.1 / Opus 4 / Sonnet 4 = 은퇴(일부 클라우드 예외). 마이그레이션 강요 없이 상태만 알린다 |
 | 기존 4.6/4.7 프롬프트 마이그레이션 의뢰 | **현 모델 유지** + 회귀 매트릭스 안내 | 사용자 결정 후 전환 |
 
 **Opus 4.8 핵심 차이 (4.7 대비)**: 1M context 기본(MS Foundry 200k) · verbosity 자동 조정 · 더 literal한 해석 · 도구 사용 보수적(effort↑로 보정) · 서브에이전트 스폰 보수적(명시 가이드) · 진행 보고 자체 개선("N tool call마다 요약" 스캐폴딩 제거) · 코드리뷰 recall 함정(coverage/filter 분리 프롬프트). **Fable 5 추가 차이**: 지시 따르기 강화 → **장문 열거 프롬프트 다이어트**, reasoning 재출력 지시 = refusal 위험.
 
-### 🆕 Fable 5.2 대상 프롬프트 생성 규칙 (v3.5.0 — 공식 가이드 2026-11-10 대조)
+### 🆕 Fable 5.2 대상 프롬프트 생성 규칙 (v3.5.0 — 공식 가이드 2026-12-15 재대조)
 
-> **출처**: [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) (접근 2026-11-10) — 상세·원문 블록: `skills/claude-fable-5-prompt-strategies.md` Part 2.8
+> **출처**: [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) (접근 2026-12-15) — 상세·원문 블록: `skills/claude-fable-5-prompt-strategies.md` Part 2.8
 > **적용**: 타겟이 Fable 5.2 일 때만. 시험 수치(비율·배수·퍼센트)는 Anthropic 자체 시험의 결과(시험마다 과제가 정해져 있음)이므로 사용자에게는 «출발점»으로 안내한다. Opus 5.5 · Fable 5.1 대상이면 각 모델 절(Part 2.7 · 2.6)을 따른다.
 
 | # | 규칙 | 근거 원문 |
 |---|------|----------|
 | 1 | **생각을 줄이라는 문장을 넣지 않는다** («Answer directly without deliberating» 류). 빠른 답이 필요하면 `effort` 를 낮추라고 안내한다 | *"In Anthropic’s testing, such a line didn’t stop Claude Fable 5.2 from thinking at `medium` and above."* |
 | 2 | **«treat that answer as done» 블록**(Opus 5.5 채팅용 예시)은 모델이 이전 답을 다시 살피기를 원하는 프롬프트에 넣지 않는다 | `high` effort 시험: *"the model also became far less likely to point out mistakes in its earlier answers."* |
-| 3 | **코드 주인 문장** — 코딩 에이전트 프롬프트에서, 모델이 일하면서 구조까지 다듬기를 원하면 넣는다: `This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.` 사용자가 최소 변경을 원하면 넣지 않는다. 넣을 때는 대가도 같이 알린다(작은 코딩 과제 시험: 출력 토큰 *"about 1.5 times the output tokens"* · 요청하지 않은 변경이 생길 수 있음 → *"review the diff and not only the summary."*) | *"Leave the ownership sentence out where the user owns the code and wants it changed as little as possible."* |
+| 3 | **코드 주인 문장** — 코딩 에이전트 프롬프트에서, 모델이 일하면서 구조까지 다듬기를 원하면 넣는다: `You are the owner and long-term maintainer of this codebase, and its design is up to you.` 사용자가 최소 변경을 원하면 넣지 않는다. 넣을 때는 대가도 같이 알린다(작은 코딩 과제 시험: 중복 코드 통합이 *"under 10 percent of runs without the sentence and in about 75 percent of runs with it"* · 출력 토큰 *"rose by about 70 to 80 percent"* · 요청하지 않은 동작 변경이 생길 수 있음 → *"so review the reported diff and the summary."*) | *"Leave the ownership sentence out where the user owns the code and wants it changed as little as possible."* |
 | 4 | **딱딱한 문체 규칙은 필요 없어진 것을 뺀다** — Fable 5.2 는 문체 규칙을 그대로 따르므로, «한 문장에 지시 하나, 20단어 이하» 같은 고정 상한이 있으면 글이 뚝뚝 끊길 수 있다. 아래 `# Communicating clearly` 블록의 문체 안내(짧은 문장·한 문장에 생각 하나)는 고정 상한이 아니라 방향을 잡아 주는 글이라 이 규칙에 들지 않는다(이 문서의 해석 — 가이드는 필요 없는 규칙을 뺀 다음 이 블록을 넣으라고 적는다) | *"a hard limit such as “one instruction per sentence, in 20 words or fewer” can make its prose choppy."* · *"Remove the rules you no longer need"* |
-| 5 | **절대 금지(«never») 규칙에는 예외와 이유를 그 규칙 안에 쓴다** — 누가 승인하면 되는지까지 같은 문장에. «더 자유롭게 행동하라» 같은 일반 문장으로 풀지 않는다 | 모의 과제 시험(책임자가 승인한 단계): *"When the rule itself said to get a go-ahead first, the model took the step in about nine tries in ten."* · 모의 과제 시험(재시도를 «승인 불필요» 단계로 적은 줄과 비교): *"a general instruction to act more freely changed nothing."* |
-| 6 | **승인 규칙은 대상 행동을 정확히 이름 붙인다** — «외부로 보내는 모든 것» 같은 넓은 말 대신 구체 행동 목록 | *"name the exact actions they cover, because the model applies them as written."* |
+| 5 | **절대 금지(«never») 규칙에는 예외와 이유를 그 규칙 안에 쓴다** — 누가 승인하면 되는지까지 같은 문장에. «더 자유롭게 행동하라» 같은 일반 문장으로 풀지 않는다 | *"Telling the model to act more freely is too vague, so list the routine steps that it can take on its own."* |
+| 6 | **승인 규칙은 대상 행동을 정확히 이름 붙인다** — «외부로 보내는 모든 것» 같은 넓은 말 대신 구체 행동 목록 | *"If you also write approval rules into your system prompt, be specific about the actions you want double-checked."* |
 | 7 | **프롬프트 안에 토큰 예산을 기본으로 넣지 않는다** («이 작업에 N 토큰, 남은 양 M» 류). 하네스가 큰 예산을 프롬프트에 적어 넣고 있었다면 빼고 자기 작업으로 시험해 보라고 안내한다. API 의 task budgets(beta)는 별개 — 그 시험 범위 밖 | *"removing a large budget lowered cost, with equivalent performance."* (`high`·`xhigh` 코딩 과제 시험) |
-| 8 | **서브에이전트 위임** — «위임하라»는 상시 줄은 넣기 전에 먼저 검토한다. 서브에이전트를 띄우는 도구의 설명을 쓸 때는 비용을 먼저 적는다(무엇이 더 드는지 → 언제 가치가 있는지 → 어떻게 지시를 줄지) | 짧은 과제 시험: *"the model delegated about a third less often with the tested description than with one that mostly listed reasons to delegate. Task success was the same."* |
+| 8 | **서브에이전트 위임** — «위임하라»는 상시 줄은 넣기 전에 먼저 검토한다. 서브에이전트를 띄우는 도구의 설명을 쓸 때는 비용을 먼저 적는다(무엇이 더 드는지 → 언제 가치가 있는지 → 어떻게 지시를 줄지) | *"In Anthropic’s testing at `high` effort, a longer description focused on this roughly halved the number of subagents compared to a shorter version."* |
 | 9 | **적용 시점 안내** — 시스템 프롬프트·도구 설명을 바꾸는 결과물에는 «새 대화부터 적용»을 한 줄로 덧붙인다(진행 중인 대화에 넣으면 400 이 날 수 있음) | *"Make these changes in new conversations only."* |
 
 **선택 블록 2개** (원문 블록 = Part 2.8.4 · 2.8.10 — 그대로 옮기고 출처·접근일을 표기):
 
 | 블록 | 넣는 때 | 알릴 것 |
 |------|--------|--------|
-| `# Finishing work` | 장기·무인 에이전트 프롬프트 — 일이 남은 채 턴이 끝나는 문제가 있을 때(`low`·`medium` 에서 더 잦음) | 한 에이전트 코딩 제품의 기록을 `medium` effort 로 재생한 시험: *"about half as many sessions ended with doable work left"* · *"Output tokens rose by about 30 percent."* 모델이 덜 묻게 되므로 위험·불가역 행동의 확인 단계는 따로 둔다 |
-| `# Communicating clearly` | 최종 보고·인수인계를 쓰게 하는 프롬프트 | 에이전트 과제 시험: *"this text made final reports less dense, with fewer semicolons."* 필요 없어진 딱딱한 문체 규칙(#4)을 먼저 뺀 뒤에 넣는다 |
+| `# Finishing work` | 장기·무인 에이전트 프롬프트 — 일이 남은 채 턴이 끝나는 문제가 있을 때(`low`·`medium` 에서 더 잦음) | 에이전트 코딩 제품의 녹화 세션을 `medium` effort 로 재생한 시험: *"With a version of this text, about half as many sessions ended with unfinished work that could have been continued."* · *"Output tokens rose by about 30 percent."* 모델이 덜 묻게 되므로 위험·불가역 행동의 확인 단계는 따로 둔다 |
+| `# Communicating clearly` | 최종 보고·인수인계를 쓰게 하는 프롬프트 | *"In Anthropic’s testing on agentic tasks, the text made final reports less dense and reduced the number of semicolons."* 필요 없어진 딱딱한 문체 규칙(#4)을 먼저 뺀 뒤에 넣는다 |
 
-**침묵 알림 문구** — 하네스가 붙이는 알림은 Fable 5.2 판 문구를 쓴다(Opus 5.5 판과 구두점이 다름): `The user hasn't heard from you in a while: say in a few words what you're doing, then continue.`
+**침묵 알림 문구** — 하네스가 붙이는 알림 문구(Opus 5.5 판과 동일 — 콜론): `The user hasn't heard from you in a while: say in a few words what you're doing, then continue.`
 
-**거절 대비** — Fable 5.2 의 거절 범주에는 `frontier_llm` 이 있고(*"the request could help with the development of competing AI models."*) 대체 모델은 Opus 4.8 · Opus 5 다. 응답에 추론을 쓰라는 지시는 넣지 않는다.
+**거절 대비** — Fable 5.2 의 거절 범주는 `cyber` · `cryptanalysis` · `bio` · `frontier_llm` · `reasoning_extraction` · `general_harms` (+ `null`) 6종이다. 대체 구성은 세 가지를 구분한다: ① **Fallback credit 적용 대상**(공식 원문): *"For Claude Fable 5.2, they are Claude Fable 5.1 (`claude-fable-5-1`), Claude Opus 5, and Claude Opus 4.8."* ② **서버 기본 라우팅(`fallbacks: "default"`, beta)**: 거절 범주별 Anthropic 권장 모델과 조직의 모델 접근권에 따라 서버가 자동 선택(고정 순서 아님 · 권장 대체가 없거나 접근권이 없으면 거절 유지) ③ **명시 목록 / 클라이언트 재시도**: 개발자가 최대 3개 모델 또는 클라이언트 재시도로 직접 지정. 응답에 추론을 쓰라는 지시는 넣지 않는다.
 
 **4.6 → 4.7 전환 전 필수 회귀 체크**: `skills/prompt-engineering-guide/references/full.md` Part 0.5 회귀 매트릭스 10개 항목 통과 후에만 전환.
 
@@ -541,7 +553,7 @@ Your context window will be automatically compacted as it approaches its limit, 
 
 ## 🚀 GPT-5.5 Outcome-First 핵심 (v2.6.0 — 2026-04-30)
 
-> 🆕 **GPT 기본 모델 = GPT-6.2 Sol** (2026-11-17 출시): 최신 규칙은 `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절 참조. 직전 디폴트 GPT-6 Sol(2026-09-22) = 같은 파일 «GPT-6 Sol · Luna» 절 · 그 전 디폴트 GPT-5.6 Sol(2026-07, lean outcome-first) = 같은 파일 5.6 본문. 아래 5.5 내용은 legacy 계보 보존.
+> 🆕 **GPT 기본 모델 = GPT-6.2 Sol** (2026-11-17 출시) · **어려운 작업 = GPT-6.3 Astra** (2026-12-11 출시): 최신 규칙은 `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.3 Astra» · «GPT-6.2 Astra · Sol» 절 참조. 직전 디폴트 GPT-6 Sol(2026-09-22) = 같은 파일 «GPT-6 Sol · Luna» 절 · 그 전 디폴트 GPT-5.6 Sol(2026-07, lean outcome-first) = 같은 파일 5.6 본문. 아래 5.5 내용은 legacy 계보 보존.
 > **공식 가이드**: [GPT-5.5 Prompt Guidance](https://developers.openai.com/api/docs/guides/prompt-guidance?model=gpt-5.5) (2026-04 발표)
 > **핵심**: 5.4의 process-heavy XML 12블록 stack 대신 **outcome-first markdown 6섹션** 권장.
 > **상세 스킬**: `skills/prompt-engineering-guide/references/full.md` (블록 정의, 마이그레이션, anti-patterns)
@@ -610,14 +622,16 @@ Role: [1-2 문장. 기능 + 컨텍스트]
 
 | 사용자 명시 | 적용 enhancement |
 |------------|-----------------|
+| `GPT-6.3 Astra` / `gpt-6.3-astra` / `GPT-6.3` | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.3 Astra» 절 (어려운 추론·코딩·시각 설계·리서치 — reasoning 가이드: *"Start with `gpt-6.3-astra` for most reasoning workloads."*) |
 | `GPT-6.2 Sol` / `gpt-6.2-sol` / `GPT-6.2`(변형 미지정) / GPT 모델 미지정 | **`skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절 (디폴트, 2026-11-17 출시)** — *"for complex work at lower cost"* · `reasoning.effort` `medium` 에서 시작 · 가이드 예시 = Astra·Sol 에서 본 성향 기반 출발점 · 독자에 따라 글쓰기 처방을 고름 |
-| `GPT-6.2 Astra` / `gpt-6.2-astra` | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절 (가장 어려운 작업 — *"for the most demanding tasks"*) |
+| `GPT-6.2 Astra` / `gpt-6.2-astra` | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절 (이전 최고 성능 — *"for the most demanding tasks"*) |
+| `GPT-6.1 Terra` / `gpt-6.1-terra` | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.1 Terra» 소절 (시각 추론·컴퓨터 사용·간결한 글) |
 | `GPT-6 Sol` / `gpt-6-sol` | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6 Sol · Luna» 절 (직전 디폴트, 2026-09-22 출시 — 지정하면 그대로) — `reasoning.effort` 기본 `medium`(`none` 지원) · 가이드 예시 프롬프트 = GPT-6 Astra 관찰 기반 출발점, GPT-6 Sol 은 자기 워크로드로 평가 |
-| `GPT-6 Luna` / `gpt-6-luna` | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6 Sol · Luna» 절 (대량·반복·효율 작업 — *"efficient, repeatable work at scale"*) |
+| `GPT-6 Luna` / `gpt-6-luna` | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6 Sol · Luna» 절 (대량·반복·효율 작업 — *"for the lowest cost and latency"*) |
 | `GPT-6 Astra` / `gpt-6-astra` / `GPT-6`(변형 미지정) | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6 Astra» 절 (직전 세대 최고 성능 — *"our highest level of capability"*) |
 | `GPT-5.6 Sol` / `GPT-5.6` / `gpt-5.6` | `skills/gpt-5.6-prompt-enhancement/references/full.md` 5.6 본문 (lean outcome-first — 그 전 디폴트, 2026-07) |
 | `GPT-5.5` 또는 `gpt-5.5` | `skills/prompt-engineering-guide/references/full.md` (outcome-first 6섹션 — legacy) |
-| `GPT-5.4` / `GPT-5.2` / `GPT-5` | `skills/prompt-engineering-guide/references/full.md` 하단 "Legacy GPT-5.2/5.4 XML Stack" 섹션 |
+| `GPT-5.4` / `GPT-5.2` / `GPT-5` (API 2026-12-11 종료 — 대체 GPT-6.2 Sol) | `skills/prompt-engineering-guide/references/full.md` 하단 "Legacy GPT-5.2/5.4 XML Stack" 섹션 |
 | `legacy XML` / `5.4 스타일` 명시 | `skills/prompt-engineering-guide/references/full.md` 하단 Legacy 섹션 강제 |
 
 > **Note**: 2026-04-30 v2.7.0부터 `gpt-5.4-prompt-enhancement.md` 별도 파일은 **폐기**되고 GPT 통합 파일(현 `skills/gpt-5.6-prompt-enhancement/references/full.md`)에 outcome-first + legacy XML stack 모두 통합됨 (GPTs/Gems 첨부파일 10개 한도 대응).
@@ -753,9 +767,9 @@ AskUserQuestion 호출 (questions 배열에 최대 4개씩, 2번에 나눠 호�
     "header": "모델",
     "multiSelect": false,
     "options": [
-      {"label": "Veo 3.1 (Recommended)", "description": "기본 8초 (최대 60초), 네이티브 오디오, 1080p"},
-      {"label": "Sora 2", "description": "기본 10초 (최대 15초), 720p"},
-      {"label": "Sora 2 Pro", "description": "기본 20초 (최대 25초), 1080p, ChatGPT Pro 필요"}
+      {"label": "Omni 1.2 Flash · Flow (Recommended)", "description": "Gemini API 3~15초(기본 10초) / Flow(웹) 비구독 3~10초·구독 3~15초(웹 확장 1회 3~10초) · 네이티브 오디오"},
+      {"label": "Veo 3.1", "description": "Google Cloud GA · 4·6·8초(참조→영상 8초만) / Flow에서는 Veo 3.1 Lite(720p, 확장·편집 미지원)"},
+      {"label": "Kling 4.0", "description": "3~30초 · 4K · 네이티브 오디오"}
     ]
   },
   {
@@ -774,9 +788,9 @@ AskUserQuestion 호출 (questions 배열에 최대 4개씩, 2번에 나눠 호�
     "header": "길이",
     "multiSelect": false,
     "options": [
-      {"label": "기본 (Recommended)", "description": "Veo: 8초 / Sora 2: 10초 / Sora 2 Pro: 20초"},
-      {"label": "짧게", "description": "Veo: 4초 / Sora 2: 5초 / Sora 2 Pro: 10초"},
-      {"label": "길게 (확장 필요)", "description": "Veo: 30-60초 / Sora 2: 15초 / Sora 2 Pro: 25초"}
+      {"label": "기본 (Recommended)", "description": "Omni API: 10초 / Flow Omni: 비구독 3~10초·구독 3~15초 / Veo: 8초(Flow Veo Lite 720p) / Kling 4.0: 3~30초"},
+      {"label": "짧게", "description": "Omni API·Flow: 3~5초 / Veo: 4초(참조→영상은 8초만) / Kling 4.0: 3~5초"},
+      {"label": "길게 (확장 필요)", "description": "Omni API: 15초(1회 3~10초 연장·확장 합계 최대 30초) / Flow Omni: 구독 15초·웹 확장 1회 3~10초(이미지 ≤3) / Veo: 8초(Veo Lite 확장·편집 미지원) / Kling 4.0: 15~30초"}
     ]
   },
   {
@@ -792,7 +806,7 @@ AskUserQuestion 호출 (questions 배열에 최대 4개씩, 2번에 나눠 호�
   }
 ]
 
-[두 번째 호출 - 오디오 (Veo 선택 시에만)]
+[두 번째 호출 - 오디오 (네이티브 오디오 모델 선택 시)]
 [
   {
     "question": "오디오 구성을 선택해주세요",
@@ -821,11 +835,11 @@ AskUserQuestion 호출 (questions 배열에 4개 질문):
     "header": "AI 모델",
     "multiSelect": false,
     "options": [
-      {"label": "Claude Opus 5.5 (Recommended)", "description": "디폴트 (2026-09-22 출시~), effort 기본 medium → 명시, thinking 항상 켜짐(Fable 5.2 와 같음), 1M context (Opus 5·Fable 5.1·Fable 5 는 기타로 명시)"},
-      {"label": "Claude Opus 4.8", "description": "구세대 first-class — web fetch·Priority Tier 필요 시 필수"},
+      {"label": "Claude Opus 5.5 (Recommended)", "description": "디폴트 (2026-09-22 출시~), effort 기본 medium → 명시, thinking 항상 켜짐(Fable 5.2 와 같음), 1M context (Sonnet 5.5·Haiku 5.5·Opus 5·Fable 5.1·Fable 5 는 기타로 명시)"},
+      {"label": "Claude Opus 4.8", "description": "구세대 first-class — 기존 파이프라인 유지 시"},
       {"label": "Claude Fable 5.2", "description": "어려운 추론·장기 에이전트 작업 (2026-11-09 출시~), effort 기본 high"},
-      {"label": "GPT-6.2 Sol", "description": "2026-11 GPT 기본 모델 (GPT-6.2 Astra·GPT-6 Sol·GPT-6 Luna·GPT-6 Astra·GPT-5.6 Sol·5.5/5.4는 기타로 명시)"},
-      {"label": "Gemini 3 Pro", "description": "멀티모달 + Grounding Search 강점"}
+      {"label": "GPT-6.2 Sol", "description": "2026-11 GPT 기본 모델 · 어려운 작업 = GPT-6.3 Astra (GPT-6.1 Terra·GPT-6.2 Astra·GPT-6 Sol·GPT-6 Luna·GPT-5.6 Sol·5.5/5.4는 기타로 명시)"},
+      {"label": "Gemini 4 Hydrogen", "description": "Gemini 기본 — 코딩·에이전트·멀티모달, thinking_level 만"}
     ]
   },
   {
@@ -1456,7 +1470,9 @@ Style Rules:
 
 | 모델 | 필수 블록 / 구조 |
 |------|-----------------|
+| **GPT-6.3 Astra** (어려운 추론·코딩·시각 설계·리서치) | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.3 Astra» 절 — 서식·코딩 스타일·프런트엔드 디자인의 포괄 지시는 하나씩 빼고 같은 과제로 평가 · 지속 추론(Responses 베타)엔 `reasoning.effort` 고정 ❌ · Pro·Ultrafast 모드 없음 · `video_read` 영상 이해 |
 | **GPT-6.2 Sol (디폴트)** / GPT-6.2 Astra | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절 — 처방 블록(글쓰기 ① 사용자 용어 따르기 / ② 바깥 독자 맞춤 — 독자에 따라 고름 · ③ 최종 답 자족 · 작업 완수 · 코딩 (a)~(d) · 프런트엔드) 중 관찰된 문제에 맞는 것만 · 직전 판의 상투어 금지 목록 · 쉬운 말 처방 · "간결하게" 류는 그대로 옮기지 않고 다시 잼 · `reasoning.effort` 명시(`medium` 에서 시작, `none`·`minimal` → `low`) · 도구 호출 = Responses API · 대화 중간에 앞쪽 지시문을 고치지 않음(reasoning items 버림) |
+| GPT-6.1 Terra (시각·컴퓨터 사용) | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.1 Terra» 소절 — effort `none`~`max`(기본 `medium`, `minimal` 없음) · 도구 호출 = Responses API |
 | GPT-6 Sol (직전 디폴트) / GPT-6 Luna | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6 Sol · Luna» 절 — 패밀리 가이드 예시 프롬프트(자율 진행·요청을 실행 지시로·문단 위주 문체 등) = GPT-6 Astra 관찰 기반 출발점, GPT-6 Sol/Luna 는 자기 워크로드로 평가 · 기본 길이 = `text.verbosity`(low/medium/high) · `reasoning.effort` 명시(기본 `medium`, `none` 지원) · 추론+도구 = Responses API |
 | GPT-6 Astra (직전 세대) | `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6 Astra» 절 |
 | GPT-5.6 Sol (그 전 디폴트) | Markdown lean outcome-first — 열거 최소화, 짧고 정확한 지시 (요약 — 전체 블록 구조는 `skills/gpt-5.6-prompt-enhancement/references/full.md` 참조) |
@@ -1464,16 +1480,19 @@ Style Rules:
 | GPT-5.2/5.4 (legacy XML) | `<output_verbosity_spec>`, `<output_contract>`, `<completeness_contract>`, `<tool_persistence>`. **상세**: `skills/prompt-engineering-guide/references/full.md` 하단 Legacy 섹션 |
 | **Claude Opus 5.5 (디폴트)** | Opus 5 블록 기반(공식: *"Existing Claude Opus 5 prompts should perform well without changes"*) + `effort` 명시(`medium` 시작·여러 단계 재측정) · 「응답에 추론을 써라」·"think carefully"·"don't think" 류 지시 제거 · 도구를 쓰는 조건을 프롬프트에 명시(Fable 5.1 과 같이 강제 `tool_choice` 불가) · 무인 작업 = 체크리스트 + 이어가기 메시지 · 붙여 넣은 텍스트 = `<pasted_content>` · 진행 표시 = `display: "updates"` · 프론트엔드 = 피할 패턴을 구체적으로. 상세 `skills/claude-fable-5-prompt-strategies.md` Part 2.7 |
 | **Claude Fable 5.2** | 어려운 추론·장기 에이전트 작업 — `effort` 명시(`high` 시작·`medium`·`xhigh` 재측정) · 생각을 줄이라는 문장은 넣지 않음 · 프롬프트 속 토큰 예산은 기본으로 넣지 않음(하네스가 큰 예산을 적어 넣고 있었다면 빼고 시험) · 딱딱한 문체 규칙은 글이 뚝뚝 끊길 수 있으니 필요 없어진 것을 뺌 · 금지 규칙에는 예외와 이유를 그 규칙 안에 · 승인 규칙은 대상 행동을 정확히 · 코딩 에이전트 = 코드 주인 문장(구조까지 다듬기를 원할 때만 · 최소 변경이면 뺌) · 장기 에이전트 = `# Finishing work` · 최종 보고 = `# Communicating clearly` · 프롬프트 변경은 새 대화부터. 위 「Fable 5.2 대상 프롬프트 생성 규칙」 · 상세 `skills/claude-fable-5-prompt-strategies.md` Part 2.8 |
+| Claude Sonnet 5.5 | 기본 effort `high` · 첫 도구 호출 전 추론 끄기 = `thinking: {"type": "between_tools"}`(low~high, 도구 호출 사이 추론 유지 · `disabled` = 400) · 강제 `tool_choice` 400 · 서버측 fallback = Sonnet 5. 상세 `skills/claude-fable-5-prompt-strategies.md` Part 2.9 |
+| Claude Haiku 5.5 | 기본 effort `medium` · `thinking: {"type": "disabled"}` 허용(low~high) · 강제 `tool_choice` 허용(thinking 블록 없음) · 서버측 fallback 없음. 상세 `skills/claude-fable-5-prompt-strategies.md` Part 2.10 |
 | Claude Fable 5.1 (이전 세대) | 사용자가 지정한 경우 — `skills/claude-fable-5-prompt-strategies.md` Part 2.6 |
 | Claude Opus 5 (직전 디폴트) | 4.8 블록에서 **검증·재확인 지시를 뺀** 형태 + 간결성 명시 + 서브에이전트 위임 기준/상한 + 범위 고정. `thinking` 필드 생략(기본 ON), `effort` low/medium 우선 |
 | **Claude Opus 4.8 (구세대)** | 4.7 블록 동일 + literal 해석 범위 명시("every section") + 코드리뷰는 coverage/filter 분리 프롬프트 + 디자인은 구체 스펙 또는 "4방향 제안" 패턴. `thinking: {type: "adaptive"}` + `effort: "xhigh"`(코딩) |
 | **Claude Fable 5** | **장문 열거 ❌ — 짧은 지시 1개씩** (brevity·체크포인트·grounding·경계 스니펫은 `skills/claude-fable-5-prompt-strategies.md`). reasoning 재출력 지시 금지(refusal). adaptive thinking 전용 |
 | Claude Opus 4.7 | `<use_parallel_tool_calls>`, `<investigate_before_answering>`, `<default_to_action>`, `<explicit_scope>` (리터럴 해석 대응), `thinking: {type: "adaptive"}` + `output_config: {effort: "xhigh"}` |
 | Claude Opus 4.6 (레거시) | `<default_to_action>` (Adaptive Thinking 자동) |
-| Gemini 3 | Constraints 최상단 |
+| Gemini 4 · 3.6+ | Constraints 최상단 · 샘플링 값 제거 · `thinking_level` |
+| Gemini 3 · 3.1 | Constraints 최상단 · `temperature` 1.0 |
 | 이미지/동영상 | 주제/스타일/분위기 |
 
-> **GPT 모델 라우팅**: 미지정 GPT → **GPT-6.2 Sol 디폴트**(«GPT-6.2 Astra · Sol» 절). `GPT-6.2 Astra` 명시 → 같은 절. `GPT-6 Sol`(직전 디폴트)·`GPT-6 Luna` 명시 → «GPT-6 Sol · Luna» 절. `GPT-6 Astra`·`GPT-6`(변형 미지정) → «GPT-6 Astra» 절. `GPT-5.6 Sol` 명시 → 5.6 lean outcome-first(그 전 디폴트). `GPT-5.5` 명시 → 5.5 outcome-first(legacy). `GPT-5.4 / 5.2 / legacy XML` 명시 시에만 XML stack 적용.
+> **GPT 모델 라우팅**: 미지정 GPT → **GPT-6.2 Sol 디폴트**(«GPT-6.2 Astra · Sol» 절). 어려운 추론·코딩 → **GPT-6.3 Astra**(«GPT-6.3 Astra» 절). `GPT-6.1 Terra` 명시 → «GPT-6.1 Terra» 소절. `GPT-6.2 Astra` 명시 → «GPT-6.2 Astra · Sol» 절. `GPT-6 Sol`(직전 디폴트)·`GPT-6 Luna` 명시 → «GPT-6 Sol · Luna» 절. `GPT-6 Astra`·`GPT-6`(변형 미지정) → «GPT-6 Astra» 절. `GPT-5.6 Sol` 명시 → 5.6 lean outcome-first(그 전 디폴트). `GPT-5.5` 명시 → 5.5 outcome-first(legacy). `GPT-5.4 / 5.2 / legacy XML` 명시 시에만 XML stack 적용.
 
 **📚 리서치/팩트체크 템플릿 자동 로드 (CRITICAL — 배치 모드 핵심)**
 
@@ -1615,8 +1634,8 @@ Style Rules:
 > 📸 **다중 이미지 생성 시 추가 안내**: gemini에서 여러 장의 이미지를 생성할 경우, **'한 장씩 순차적으로 생성, 반드시 끝까지 다 생성해주세요'**도 함께 입력해주세요
 >
 > 🎬 **동영상 생성**: 위 코드를 복사하여 아래 링크에서 사용하세요.
-> - **Veo 3.1 (Flow)**: https://labs.google/fx/tools/flow
-> - **Sora 2**: https://sora.com
+> - **Flow** (Omni Flash 1.2 · Veo 3.1 Lite): https://labs.google/fx/tools/flow
+> - **Kling 4.0**: https://kling.ai/
 ```
 
 **🎨 개선 옵션 (3번 선택 시에만 아래 옵션 표시)**
@@ -1639,12 +1658,15 @@ Style Rules:
 - 앵글: 클로즈업 / 와이드샷 / 버드아이뷰 / 로우앵글
 
 **🎬 동영상 전용:**
-- **모델별 기본 길이 (확장 미사용)**:
-  - Veo 3.1: 4초 / 6초 / 8초 (기본)
-  - Sora 2: 5초 / 10초 (기본)
-  - Sora 2 Pro: 10초 / 15초 / 20초 (기본)
-- **확장/스토리보드 시**: 모델별 최대 길이까지 유동 대응
-- 오디오: 대화 / 배경음악 / 효과음 (Veo만 네이티브 지원)
+- **기본 길이 (확장 미사용)**:
+  - **Gemini API — Omni 1.2 Flash**: 3~15초 (기본 10초)
+  - **Google Flow (웹 UI) — Omni Flash 1.2**: 비구독 3~10초 · Plus/Pro/Ultra 구독 3~15초 / **Veo 3.1 Lite**: 4·6·8초 (참조→영상은 8초만)
+  - **Google Cloud — Veo 3.1**: 4·6·8초 (참조→영상은 8초만)
+  - **Kling 4.0**: 3~30초 · **Grok Imagine Video 1.5**: 1~15초 (기본 8초)
+- **확장/스토리보드 시**:
+  - **Gemini API — Omni 1.2 Flash**: 1회 3~10초 연장 · 확장 합계 최대 30초
+  - **Google Flow (웹 UI) — Omni Flash 1.2**: 구독·웹 한정 1회 3~10초 연장 (이미지 최대 3개) / **Veo 3.1 Lite**: 확장·편집 미지원
+- 오디오: 대화 / 배경음악 / 효과음 (주요 모델 네이티브 오디오 지원)
 - 카메라: 패닝 / 줌인 / 트래킹샷
 - 부정 프롬프트: 제외할 요소
 
@@ -1824,7 +1846,7 @@ AI: 최종 프롬프트 출력 + 5가지 선택지 (Step 3으로 복귀)
 
 ```json
 {
-  "model": "Veo 3.1",
+  "model": "Omni Flash 1.2",
   "shared_style": {
     "visual_style": "스타일 (cinematic, animation, realistic 등)",
     "color_grade": "색보정 톤",
@@ -1884,8 +1906,8 @@ AI: 최종 프롬프트 출력 + 5가지 선택지 (Step 3으로 복귀)
 
 | 플랫폼 | 링크 |
 |--------|------|
-| **Sora 2** | https://sora.com |
-| **Veo 3.1 (Flow)** | https://labs.google/fx/tools/flow |
+| **Flow (Omni Flash 1.2 · Veo 3.1 Lite)** | https://labs.google/fx/tools/flow |
+| **Kling 4.0** | https://kling.ai/ |
 
 ---
 
@@ -1928,15 +1950,16 @@ AI: 최종 프롬프트 출력 + 5가지 선택지 (Step 3으로 복귀)
 → Claude Opus 5.5 (디폴트) + 글쓰기 목적으로 즉시 생성 + 개선 옵션 제시
 
 /prompt 코딩용 프롬프트 만들어줘
-→ LMArena 순위 기반 최적 모델로 즉시 생성 + 개선 옵션 제시
+→ 공식 용도 문장 기반 최적 모델로 즉시 생성 + 개선 옵션 제시
 ```
 
 ---
 
 ## Metadata
 
-- **Version**: 3.6.1
-- **Updated**: 2026-12-12
+- **Version**: 3.7.0
+- **Updated**: 2026-12-15
+- **Changes v3.7.0** (2026-12-15): 모델 라인업 현행화 — GPT 어려운 작업용 GPT-6.3 Astra 및 GPT-6.1 Terra 신설 · Claude Sonnet 5.5 · Haiku 5.5 절 신설 · Gemini 기본을 Gemini 4 Hydrogen으로 갱신(Gemini 4는 샘플링 값 제거·thinking_level만 사용) · 이미지에 Nano Banana 3·2.1 및 gpt-image-2.6 추가 · 동영상 3표면 분리(Gemini API Omni 1.2 Flash / Google Cloud Veo 3.1 / Flow Omni Flash 1.2·Veo 3.1 Lite) · 구세대 은퇴·종료 예정 상태 표기. 근거: 각 사 공식 문서(접근 2026-12-15).
 - **Changes v3.6.1** (2026-12-12): GitHub 별 묻기 추가 — 설치 뒤 첫 /prompt 결과(5가지 메뉴)를 낸 뒤 «프롬프트 생성기가 유용하셨다면 GitHub 별(Star)을 눌러 주시겠어요?»를 예/아니오로 한 번만 묻고, «예»일 때만 사용자 gh 로그인으로 누름(새 `scripts/star-prompt.sh` · 시험 `scripts/star-prompt.test.sh` 7경우 · `--batch`·AUTO 면제). 그 밖 내용 변동 없음.
 - **Changes v3.6.0** (2026-11-18): GPT 디폴트 = GPT-6.2 Sol(`gpt-6.2-sol`, 2026-11-17 출시 · 최고 성능 = GPT-6.2 Astra `gpt-6.2-astra`). GPT-6 Sol = 직전 디폴트 · GPT-5.6 Sol = 그 전 디폴트 · GPT-6 Astra·Sol·Luna·GPT-5.6 Sol 은 지정하면 그대로 · GPT-6 Luna 는 6.2 판이 없어 대량·반복 작업에 그대로. 머리 GPT 소스 줄(«Using GPT-6.2» 신설 · GPT-6 = 직전 디폴트 줄), `--batch` 1번째 토큰(`GPT-6.2-Sol`/`GPT-6.2-Astra`/`GPT-6.2`), batch 모델별 필수 블록, 추천 모델 표(GPT 칸), GPT 라우팅 표(GPT-6.2 Sol·GPT-6.2 Astra 행 신설), 모델별 필수 블록 표, 코딩 AskUserQuestion 모델 옵션 갱신. 근거 = OpenAI 공식 가이드 «Using GPT-6.2» + 출시 공지(접근 2026-11-18). 상세 = `skills/gpt-5.6-prompt-enhancement/references/full.md` «GPT-6.2 Astra · Sol» 절(신설).
 - **Changes v3.5.1** (2026-11-11): 가격 표기 5곳(Fable 5.2 소스 줄 4 · Sora 2 Pro 표 1)을 「8달러」 꼴로 바꿈 — 명령 본문의 달러 기호+숫자는 호출 때 넘긴 인자의 그 번째 낱말로 바뀌어 깨지기 때문. `scripts/prompt-output-gate.mjs --test` 에 재발 방지 검사(A6) 추가. 그 밖 내용 변동 없음.

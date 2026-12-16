@@ -2,8 +2,8 @@
 name: prompt-engineering-guide
 description: Use when generating research/factcheck/image/video/slide prompts that need base templates (IFCN·StructuredResearch 등) — 단일 통합 AI 프롬프트 엔지니어링 레퍼런스의 라우팅 인덱스. 본문 전체는 references/full.md(대형 파일 — grep으로 위치 확인 후 부분 Read).
 disable-model-invocation: true
-version: 3.6.0
-updated: 2026-11-18
+version: 3.7.0
+updated: 2026-12-15
 ---
 
 # prompt-engineering-guide — 라우팅 인덱스
@@ -18,21 +18,21 @@ grep -n "<앵커 문자열>" skills/prompt-engineering-guide/references/full.md
 → 해당 offset 부분 Read
 ```
 
-## 섹션 맵 (grep 앵커 — 줄번호는 as-of 2026-07-29 참고값, 앵커 문자열이 기준)
+## 섹션 맵 (grep 앵커 — 줄번호는 as-of 2026-12-15 참고값, 앵커 문자열이 기준)
 
 | 목적 | grep 앵커 | 위치(참고) |
 |---|---|---|
 | 운영 원칙·용어 | `## 단일 스킬 운영 원칙` / `## 용어 해설` | L16·L38 |
-| Context Engineering | `## Context Engineering 원칙 적용` / `## Context Engineering 심층 통합` | L98·L1446 |
+| Context Engineering | `## Context Engineering 원칙 적용` / `## Context Engineering 심층 통합` | L98·L1452 |
 | 전문가 프라이밍 | `## Expert Domain Priming` | L124 |
-| 모델별 전략 (GPT-5.2/Codex/5.5·Claude 4.5·Gemini 3·Veo) | `## 모델별 프롬프트 전략` | L151~ |
-| 목적별 블록·상세도 | `## 목적별 추가 블록` / `## 상세도별 출력 지침` | L1352·L1406 |
-| 개선 워크플로우·품질 | `## 프롬프트 개선 워크플로우` / `## 품질 체크리스트` | L1509·L1656 |
-| 에이전틱 패턴 | `## 에이전틱 워크플로우 패턴` | L1711 |
-| 중간 구조화(스토리보드·개요) | `## 중간 구조화 워크플로우` | L1813 |
-| **팩트체크 베이스 템플릿** | `LoopFactChecker` / `QuickFactCheck` | L5262·L5414 |
-| **리서치 베이스 템플릿** | `StructuredResearch_v1.0` | L5445 |
-| 통합 부록(이전 분리 스킬 병합본) | `## 통합 부록` | L1947~ |
+| 모델별 전략 (GPT 5.x~6.3·Claude 5.5/5.2/4.x·Gemini 4/3·Omni·Veo) | `## 모델별 프롬프트 전략` | L151~ |
+| 목적별 블록·상세도 | `## 목적별 추가 블록` / `## 상세도별 출력 지침` | L1358·L1412 |
+| 개선 워크플로우·품질 | `## 프롬프트 개선 워크플로우` / `## 품질 체크리스트` | L1515·L1662 |
+| 에이전틱 패턴 | `## 에이전틱 워크플로우 패턴` | L1717 |
+| 중간 구조화(스토리보드·개요) | `## 중간 구조화 워크플로우` | L1819 |
+| **팩트체크 베이스 템플릿** | `LoopFactChecker` / `QuickFactCheck` | L5281·L5428 |
+| **리서치 베이스 템플릿** | `StructuredResearch_v1.0` | L5459 |
+| 통합 부록(이전 분리 스킬 병합본) | `## 통합 부록` | L1953~ |
 
 ## 관련 스킬
 

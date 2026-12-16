@@ -4,10 +4,11 @@
 
 **모델 선택:**
 
-| 모델 | 프롬프트 스타일 | 속도 | 추천 |
-|------|---------------|------|------|
-| NB Pro (Gemini Image) | 태그 나열형 | 15-20초 | 고품질 |
-| NB2 (Gemini 3.1 Flash Image) | 서술형(narrative) | 4-6초 | 빠른 생성, CJK 텍스트 |
+| 모델 | 프롬프트 스타일 | 주요 사양 | 추천 |
+|------|---------------|----------|------|
+| **Nano Banana 3** (`gemini-nano-banana-3`) | 서술형 + 레이어·마스크 지시 | 1K~8K · 14비율 · 참조 14장(물체 ≤10 · 인물 ≤4) | 새 프로젝트 기본, 레이어·SVG |
+| NB2.1 (`gemini-nano-banana-2.1`) / NB2 (`gemini-3.1-flash-image`) | 서술형(narrative) | 1K~4K · 14비율 · 참조 14장 | 빠른 생성, CJK 텍스트 |
+| NB Pro (`gemini-3-pro-image`) | 태그 나열형 | API 안정판(Flow NB Pro 2026-12-22 은퇴) | 기존 파이프라인 유지 |
 
 **NB Pro — 프롬프트 구조:**
 
@@ -28,9 +29,11 @@ Subject(피사체) + Action(동작) + Environment(환경) + Mood(분위기) + Ca
 | 약함 | "A Cat" |
 | 강함 | "Black, fluffy cat sitting on a yellow sofa, looking at the camera, soft natural lighting" |
 
-**비율:** 1:1(기본) | 16:9(와이드) | 9:16(세로) | 4:3(PPT) | NB2: 14종 지원
+**비율:** 1:1(기본) | 16:9(와이드) | 9:16(세로) | 4:3(PPT) | NB3·NB2.1·NB2: 14종 지원
 
-### Veo 3.1 (동영상 생성)
+### 동영상 생성 (Omni 1.2 Flash · Veo 3.1)
+
+> Gemini API 의 Veo 3.1 Preview 는 2026-10-22 종료 — Gemini API 는 Omni 1.2 Flash, Google Cloud 는 `veo-3.1-generate-001`, Flow 는 Omni Flash 1.2 · Veo 3.1 Lite. Sora 2 는 2026-09-24 API 종료(1:1 대체 API 없음).
 
 **필수 요소:** 주제 + 동작 + 스타일
 
@@ -115,7 +118,7 @@ Subject(피사체) + Action(동작) + Environment(환경) + Mood(분위기) + Ca
 
 ```json
 {
-  "model": "Veo 3.1",
+  "model": "Omni Flash 1.2",
   "cinematographer": "실존 시네마토그래퍼/디렉터 1인 지명 - 스토리보드 단계부터 그 사람의 촬영·조명 어휘로 장면 기술 (대원칙 §1)",
   "shared_style": {
     "visual_style": "스타일 (cinematic, animation, realistic 등)",
@@ -137,7 +140,7 @@ Subject(피사체) + Action(동작) + Environment(환경) + Mood(분위기) + Ca
 }
 ```
 
-**필수 요소 (Veo 3.1 공식 가이드 기준):**
+**필수 요소 (Omni 1.2 Flash · Veo 3.1 공식 가이드 기준):**
 - **Subject**: 피사체 (사람, 동물, 사물, 풍경)
 - **Action**: 동작 (걷기, 달리기, 머리 돌리기)
 - **Style**: 영상 스타일 (SF, 필름누아르, 만화)

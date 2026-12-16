@@ -6,8 +6,9 @@ references:
   - prompt-engineering-guide
   - context-engineering-collection
   - image-prompt-kit
-version: 2.0.0
+version: 2.1.0
 created: 2025-12-28
+updated: 2026-12-15
 author: Claude Code (공냥이(@specal1849)님 자료 기반)
 source_credits:
   - name: 공냥이(@specal1849)
@@ -32,7 +33,7 @@ Codex의 `prompt` 스킬이 이미지 목적을 감지하면 이 파일을 **직
 - 고가치 산출물은 응답 전 `node skills/image-prompt-kit/scripts/check_prompt.mjs`(stdin 가능, jsonl은 `--jsonl`) 검증 — `ok:true`가 산출 조건입니다.
 - 출력 직전 자가검사: ① 포맷 A/B 구조인가(§K3) ② 철칙 9 위반 없나(§K2 — 특히 네거티브 전면 긍정형·SD어휘 0·끝 AR) ③ 렌더 텍스트가 있으면 Tier-1 결합 공식 1회인가. 누락 시 이 계약으로 한 번 재생성합니다.
 - 웹 UI(ChatGPT gpt-image·Gemini) 간이 경로의 JSON 골격은 **legacy 부록**(§L)으로만 사용합니다.
-- **적용 범위(모델별 라우팅 — 대원칙)**: 본 킷 계약 전체는 **gpt-image-2 계열**(`$imagegen`·gpt-image API·ChatGPT) 전용입니다. **Gemini-Image(NB2/3 Pro Image)·Seedream** 타겟은 킷의 **보편 원칙만 공유**(구체 시각어·전면 긍정형·수치 박기·전문가 시각 언어 앵커)하고, gpt-image-2 전용 규격(사이즈락 6종·Tier-1 고정 문자열·`$imagegen` 규약·검증기 강제)은 적용하지 않습니다 — 해당 모델 최적 자연어 서술로 컴파일. 타겟 모델 미지정 = 현재 환경 자동 탐지(생성 연계 = gpt-image-2 기본), 산출에 "타겟: <모델>" 1줄 명시.
+- **적용 범위(모델별 라우팅 — 대원칙)**: 본 킷 계약 전체는 **gpt-image-2 계열**(`$imagegen`·gpt-image API·ChatGPT) 전용입니다. **gpt-image-2 API 종료 2027-02-10(공지 2026-11-10) — 킷 v4 계약은 gpt-image-2 전용 그대로, 다른 모델에 강제하지 않음.** **gpt-image-2.6(Sunburst·Flare, §M)** · **Gemini-Image(Nano Banana 3/2.1/2/Pro)** · **Seedream** 타겟은 킷의 **보편 원칙만 공유**(구체 시각어·전면 긍정형·수치 박기·전문가 시각 언어 앵커)하고, gpt-image-2 전용 규격(사이즈락 6종·Tier-1 고정 문자열·`$imagegen` 규약·검증기 강제)은 적용하지 않습니다 — 해당 모델 최적 자연어 서술로 컴파일. 타겟 모델 미지정 = 현재 환경 자동 탐지(생성 연계 = gpt-image-2 기본), 산출에 "타겟: <모델>" 1줄 명시.
 - **전문가 프롬프팅(대원칙)**: 모든 이미지 프롬프트에 실존 전문가의 **시각 언어 앵커**를 반영합니다 — 화보(포맷 B) = `Director signature:`·`Lens character:` 슬롯(철칙4 예외의 공식 경로), 포맷 A = Camera·Lighting·Color grading 섹션에 해당 실존 포토그래퍼/아트디렉터 스타일을 결과 서술로 번역. "전문가처럼/최고급" 빈 수사는 철칙3대로 금지 — 전문가는 *지명*, 수사는 *구체 어휘로 환원*.
 
 ---
@@ -808,7 +809,23 @@ Create high-quality, vertical layout infographic
 
 ---
 
-## 15. 동영상 프롬프트 JSON 구조 (Veo/Kling 등)
+## M. gpt-image-2.6 (Sunburst · Flare) — 킷 계약 밖
+
+> **공식 출처** (접근일 2026-12-15): [Image prompting — GPT-Image-2.6](https://developers.openai.com/api/docs/guides/image-prompting?model=gpt-image-2.6) · [Image generation — GPT-Image-2.6](https://developers.openai.com/api/docs/guides/image-generation#gpt-image-26) · [gpt-image-2.6-sunburst](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst) · [gpt-image-2.6-flare](https://developers.openai.com/api/docs/models/gpt-image-2.6-flare) · [Changelog](https://developers.openai.com/api/docs/changelog).
+> **공식 프롬프팅 가이드와 저장소 킷 계약의 구분**:
+> - **OpenAI 공식 GPT-Image-2.6 프롬프팅 가이드**: Sunburst·Flare 모델 선택 기준, `complexity`(`low`/`medium`/`high`, 기본 `high`)·`quality`(`auto`/`low`/`medium`/`high`/`xhigh`/`max`)·`output_format`(`png`/`jpeg`/`webp`, 생성 시 `svg`·`gif`)·`markup`(편집용 동일 크기 투명 PNG 오버레이) 매개변수(`input_fidelity` 생략 · `reasoning.summary` 미지원)와 8가지 공식 프롬프팅 원칙·예제를 제공한다. 핵심 권고는 *"Start with the image you need, then describe the subject, composition, style, and constraints. For edits, identify what should change and what must stay the same."*이며, 특수 문법에 의존하지 않고 유지보수하기 쉬운 형식(단문·서술형·라벨 섹션·JSON 유사)을 고르고 `quality`/`complexity`는 한 번에 하나씩 비교할 것을 권한다.
+> - **이 저장소의 공냥 프롬프트 킷 v4(`§K`) 면제 규칙**: `§K`의 포맷 A/B 및 끝 `AR x:y` 계약은 **`gpt-image-2` 전용**이며, `gpt-image-2.6`에는 강제하지 않는다(산출 코드 게이트 A4에서도 면제).
+
+| 모델 | ID | 출시 | 공식 용도 · 기능 |
+|---|---|---|---|
+| **GPT-Image-2.6 Sunburst** | `gpt-image-2.6-sunburst` | 2026-11-04 | 세부 표현·정밀 편집용 기본 모델 · *"adjustable complexity, SVG generation, and animated GIF generation"* · `markup` 오버레이 편집 |
+| **GPT-Image-2.6 Flare** | `gpt-image-2.6-flare` | 2026-11-04 | 응답 속도·빠른 반복 우선용 경량 모델 · 같은 Image API 기능 계열(Sunburst 통과 후 동일 조건으로 속도 비교 권장) |
+
+- `gpt-image-2` (`gpt-image-2-2026-04-21`) API는 **2027-02-10 종료 예정**(2026-11-10 공지)이며 공식 권장 대체 모델은 2.6 Sunburst / Flare다.
+
+---
+
+## 15. 동영상 프롬프트 JSON 구조 (Omni/Veo/Kling 등)
 
 > **핵심 원칙**: 이미지와 동일하게 JSON으로 구조를 잡고, 유연한 설명이 필요한 부분만 자연어로 작성합니다.
 
@@ -921,9 +938,9 @@ Dialogue - {Character}: ({English emotion/manner descriptor} in {Target Language
 | 모델 | 검증 상태 | 비고 |
 |------|----------|------|
 | **Seedance** | ✅ 검증됨 | itsyun_ai (2026-05-01, 한국어) |
-| **Veo 3.1** | ⚠️ 일반화 적용 | 네이티브 다국어 음성 지원, 동일 패턴 호환 예상 |
-| **Sora 2** | ⚠️ 일반화 적용 | 대화 프롬프트 stage direction 컨벤션 학습 |
-| **Kling 3.0** | ⚠️ 일반화 적용 | 영어 메타 지시 인식 |
+| **Omni 1.2 Flash · Veo 3.1** | ⚠️ 일반화 적용 | 네이티브 다국어 음성 지원, 동일 패턴 호환 예상 |
+| **Sora 2** (API 2026-09-24 종료) | ⚠️ 일반화 적용 | 대화 프롬프트 stage direction 컨벤션 학습 |
+| **Kling 4.0** (구 3.0 포함) | ⚠️ 일반화 적용 | 영어 메타 지시 인식 |
 
 > ⚠️ 표시는 패턴 자체가 모델 비종속(시나리오 작법 컨벤션)이라 **이론적으로 적용 가능**하다는 의미. 모델별 미세 차이(억양·감정 깊이·발음)는 실제 생성으로 확인 필요.
 
@@ -1068,9 +1085,13 @@ Style Rules: Do [가이드라인] / Don't [안티패턴]
 ## Skill Metadata
 
 **Created**: 2025-12-28
-**Version**: 2.0.0
+**Version**: 2.1.0
 **Author**: Claude Code (공냥이(@specal1849)님 자료 기반)
-**Last Updated**: 2026-07-29
+**Last Updated**: 2026-12-15
+**Changes v2.1.0** (2026-12-15):
+- **[MAJOR] §0 적용 범위 갱신**: `gpt-image-2` API 2027-02-10 종료 예정 공지 표기, 킷 v4 계약은 `gpt-image-2` 전용 유지(타 모델 비강제).
+- **[NEW] §M 신설**: `gpt-image-2.6-sunburst` · `gpt-image-2.6-flare` (2026-11-04 출시) — OpenAI 공식 GPT-Image-2.6 프롬프팅 가이드 링크·매개변수·권고와 저장소 공냥 킷 v4(`gpt-image-2` 전용) 면제 규칙을 구분해 기록.
+- **[PATCH] §15.6 표 갱신**: `Omni 1.2 Flash · Veo 3.1`, `Sora 2 (API 2026-09-24 종료)`, `Kling 4.0` 반영.
 **Changes v2.0.0** (2026-07-29):
 - **[MAJOR] 원본 계약 교체 — 공냥 프롬프트 킷 v4 이식**: gpt-image-2/`$imagegen` 산출 = 킷 텍스트 프롬프트(포맷 A 라벨 6섹션 / 포맷 B 화보 콤마형 + 끝 `AR`), 배치 = jsonl 레코드. 구 JSON 골격(6키 purpose/hero/… 및 subject/style JSON)은 웹 UI 간이 경로 legacy로 강등(§0·§K 배너)
 - **[MAJOR] §K 신설**: 킷 핵심 충실 전사 — 워크플로우·철칙 9(티어드 네거티브: 기본 전면 긍정형+Tier-1 화이트리스트 7종+Tier-2 페어)·포맷 A/B·사이즈 락 6종·텍스트 렌더 요점·라우팅 표(C1~C12/P1~P12/TP1~TP17/L1~L9/M·R·X·T축)·jsonl 스키마·검증기(check_prompt.mjs)·완성 예시

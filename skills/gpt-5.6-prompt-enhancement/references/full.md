@@ -1,14 +1,14 @@
 ---
 name: gpt-5-6-prompt-enhancement
-description: Use when composing prompts targeting GPT-6.2 Sol (GPT 디폴트), GPT-6.2 Astra, GPT-6 Sol (직전 디폴트), GPT-6 Astra, GPT-6 Luna, GPT-5.6 Sol or legacy GPT-5.5/5.4/5.2 — lean outcome-first 7블록 규칙 + LEGACY 섹션(구 XML 스택)을 담은 GPT 프롬프트 전략 레퍼런스. /prompt 커맨드가 GPT 타겟 감지 시 로드.
+description: Use when composing prompts targeting GPT-6.3 Astra (어려운 추론·코딩·시각 설계·리서치), GPT-6.2 Sol (GPT 디폴트), GPT-6.2 Astra, GPT-6.1 Terra (시각·컴퓨터 사용), GPT-6 Sol (직전 디폴트), GPT-6 Astra, GPT-6 Luna, GPT-5.6 Sol or legacy GPT-5.5/5.4/5.2 — lean outcome-first 7블록 규칙 + LEGACY 섹션(구 XML 스택)을 담은 GPT 프롬프트 전략 레퍼런스. /prompt 커맨드가 GPT 타겟 감지 시 로드.
 disable-model-invocation: true
 ---
 
 # GPT-5.6 Sol 프롬프트 향상 스킬 (Lean Outcome-First + Legacy)
 
-> **Version**: 1.5.0 | **Updated**: 2026-11-18 (GPT-6.2 Astra · Sol 절 신설 — GPT 디폴트를 GPT-6.2 Sol 로 전환, 공식 가이드 «Using GPT-6.2» 의 성향 4가지 · 처방 블록 원문 · reasoning items 를 버리는 조건 · 옮길 때 바꿀 값 · GPT-6 처방 중 6.2 에서 바뀐 것에 «GPT-6 판 한정» 표지.) | 이전: 1.4.0 · 2026-09-27 (GPT-6 Sol·Luna 절 신설 — GPT 디폴트를 GPT-6 Sol 로 전환, `none` 지원·Chat Completions 함수 호출 조건·샘플링 매개변수 제거·출시 공지 기준 문체·GPT-5.6 Sol → GPT-6 Sol/Luna 마이그레이션 체크. 공식 문서 대조.) | 이전: 1.3.0 · 2026-09-06
-> **Source**: [Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model) · [GPT-6.2 출시 공지 (OpenAI 개발자 포럼)](https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531) — 접근일 2026-11-18 · [Prompting guidance for GPT-5.6 Sol](https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6) · [Using GPT-6](https://developers.openai.com/api/docs/guides/latest-model) (GPT-6 패밀리 가이드 — 같은 주소가 지금은 «Using GPT-6.2» · 구 표기 «Using GPT-6 Astra») · 모델 카드 [gpt-6-sol](https://developers.openai.com/api/docs/models/gpt-6-sol.md) · [gpt-6-luna](https://developers.openai.com/api/docs/models/gpt-6-luna.md) · [출시 공지](https://openai.com/index/introducing-gpt-6-sol-and-luna/) — 접근일 2026-09-27
-> **Scope**: GPT 5.x~6.2 통합 — **GPT-6.2 Sol = 현행 GPT 디폴트(2026-11-17~)**, GPT-6.2 Astra = 최고 성능, GPT-6 Sol = 직전 디폴트(2026-09-22~), GPT-6 Astra = 직전 세대 최고 성능, GPT-6 Luna = 대량·반복·효율(6.2 판 없음), GPT-5.6 Sol = 그 전 디폴트. GPT-6.2 Astra · Sol 절 + GPT-6 Sol·Luna 절 + GPT-6 Astra 절 + lean outcome-first(5.6/5.5) + 하단 legacy(5.5 outcome-first / 5.4·5.2 XML stack) 보존. GPTs/Gems 첨부 10개 한도 대응으로 단일 파일 통합.
+> **Version**: 1.6.0 | **Updated**: 2026-12-15 (GPT-6.3 Astra 절 · GPT-6.1 Terra 소절 신설, GPT-5/5.x/5.6 종료 상태 표기) — 이전 판 이력은 파일 끝 `## Metadata` 참조.
+> **Source**: [Using GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra) · [Reasoning models](https://developers.openai.com/api/docs/guides/reasoning) · [Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning) · [gpt-6.3-astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) · [gpt-6.1-terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) — 접근일 2026-12-15 · [Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra) · [GPT-6.2 출시 공지](https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531) — 접근일 2026-11-18 · [Prompting guidance for GPT-5.6 Sol](https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6) · [Using GPT-6](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) · 모델 카드 [gpt-6-sol](https://developers.openai.com/api/docs/models/gpt-6-sol.md) · [gpt-6-luna](https://developers.openai.com/api/docs/models/gpt-6-luna.md) · [출시 공지](https://openai.com/index/introducing-gpt-6-sol-and-luna/) — 접근일 2026-09-27
+> **Scope**: GPT 5.x~6.3 통합 — **GPT-6.2 Sol = 현행 범용 GPT 디폴트(2026-11-17~)**, **GPT-6.3 Astra = 어려운 추론·코딩·시각 설계·리서치(2026-12-11~)**, **GPT-6.1 Terra = 시각 추론·컴퓨터 사용·간결한 글(2026-10-26~)**, GPT-6.2 Astra = 이전 최고 성능, GPT-6 Sol = 직전 디폴트(2026-09-22~), GPT-6 Astra = 직전 세대 최고 성능, GPT-6 Luna = 대량·반복·효율(6.2 판 없음), GPT-5.6 Sol = 그 전 디폴트. GPT-6.3 Astra 절 + GPT-6.2 Astra·Sol 절 + GPT-6.1 Terra 소절 + GPT-6 Sol·Luna 절 + GPT-6 Astra 절 + lean outcome-first(5.6/5.5) + 하단 legacy(5.5 outcome-first / 5.4·5.2 XML stack) 보존. GPTs/Gems 첨부 10개 한도 대응으로 단일 파일 통합.
 
 ---
 
@@ -274,6 +274,36 @@ Run the most relevant validation (test/type/lint/build/smoke). Stop when success
 
 ---
 
+## GPT-6.3 Astra (2026-12-11~, 어려운 추론·코딩·시각 설계·리서치)
+
+> **공식 출처** (접근일 2026-12-15): [Using GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra) · [Reasoning models](https://developers.openai.com/api/docs/guides/reasoning) · [Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning) · [Video understanding](https://developers.openai.com/api/docs/guides/tools-video-understanding) · [gpt-6.3-astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+> 모델 ID = **`gpt-6.3-astra`** (2026-12-11 출시 · 6.3 계열은 Astra만 공개됨) · 1,050,000 컨텍스트(최대 입력 922,000 / 최대 출력 128,000) · 지식 컷오프 2026-05-18 · 표준 가격(100만 토큰당 입력/캐시/출력): **8달러 / 0.40달러 / 40달러** (입력 272,000 토큰 초과 시 전체 요청 장문 요율 **16달러 / 0.80달러 / 60달러**). 7블록 출발점은 위 GPT-5.6·아래 GPT-6.2 절을 따르며 여기서는 **GPT-6.2 Astra 대비 차이만** 정리한다.
+
+### 공식 출발점 구분 (일반 API vs 추론 작업)
+
+- **API 일반 워크플로**: *"For most API workflows, start with GPT-6.2 Sol at medium reasoning effort."* (Model selection · API deployment checklist) → 범용 기본값 = **GPT-6.2 Sol**.
+- **어려운 추론·코딩·시각 설계·리서치**: *"Start with `gpt-6.3-astra` for most reasoning workloads."* (Reasoning models) → 어려운 작업 = **GPT-6.3 Astra**.
+
+### 매개변수 · 모드 차이 (vs GPT-6.2 Astra)
+
+| 항목 | GPT-6.3 Astra | 비고 |
+|---|---|---|
+| 고정 `reasoning.effort` | `low` · `medium`(기본) · `high` · `xhigh` · `max` | `none` · `minimal` 미지원 |
+| 분량 제어 | `text.verbosity`: `low` · `medium`(기본) · `high` | 배포 체크리스트에서도 `text: { verbosity: "low" }` 사용 |
+| 도구 호출 · 샘플링 | 도구 호출 = Responses API · `temperature`/`top_p`/`logprobs`/`top_logprobs` 제거 | 6.2 와 동일 |
+| **모드 제거** | *"doesn't support Pro mode or Ultrafast mode"* | 6.2 의 `reasoning.mode: "pro"` 제거 · Ultrafast 불가(`service_tier: "fast"` 또는 생략) |
+| **지속 추론 (Responses 베타)** | `reasoning.experimental.persistent.deadline: "24h"` + hosted `clock` 도구 | 이때 고정 `reasoning.effort`는 생략하거나 `null`로 둔다(*"leave reasoning effort unset"*) · 턴당 최대 24시간(도구 대기 포함) · Conversations API · `truncation` · Responses multi-agent 미지원 → 고정 effort 경로와 분리 운영 |
+| **영상 이해 (`video_read`)** | Files API `purpose: "user_data"` 업로드 + `input_video_reference.file_id` (클라이언트 도구 방식 별도) | 일반 파일(`input_file`) 요청 합계 상한 50 MB 와 별도 계약 |
+
+### 지울 것 (D1-12 · 평가 조건부)
+
+> *"Try removing broad instructions about formatting, coding style"* (Using GPT-6.3)
+
+- 기존 프롬프트에서 서식·코딩 스타일·프런트엔드 디자인에 대한 포괄 지시를 **하나씩 빼고 같은 과제·운영 reasoning 설정으로 평가**한다(필요한 제품 규칙·출력 계약은 유지).
+- 한 줄 상태 응답으로 충분한 자리에 매번 요약과 다음 행동을 붙이게 하는 지시도 제거 후보로 점검한다.
+
+---
+
 ## GPT-6.2 Astra · Sol (2026-11-17~, GPT 디폴트 = GPT-6.2 Sol)
 
 > **공식 출처** (접근일 2026-11-18): [Using GPT-6.2](https://developers.openai.com/api/docs/guides/latest-model) (GPT-6.2 패밀리 가이드 — 같은 주소의 직전 판 제목 = «Using GPT-6») · 모델 카드 [gpt-6.2-astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) · [gpt-6.2-sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) · [출시 공지 (OpenAI 개발자 포럼)](https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531)
@@ -290,7 +320,7 @@ Run the most relevant validation (test/type/lint/build/smoke). Stop when success
 - 성향 목록의 소제목은 «GPT-6.2 Astra behavior» 지만 바로 앞 문장 기준으로 이 절의 처방은 두 모델 공통이다.
 - GPT-6 Luna 의 6.2 판은 공식 페이지에 없다 → 대량·반복·효율 작업은 아래 «GPT-6 Sol · Luna» 절의 GPT-6 Luna 를 그대로 쓴다.
 - 이 페이지에는 직전 판의 `configuration_update`(대화 중 추론 강도 변경)·턴 중간 조종(mid-turn steering)·오정렬 모니터링 안내와 «Limitations»·«Subagent delegation» 소제목이 없다(확인 범위 내 미발견). 기능이 없어졌다는 뜻인지는 이 페이지만으로 알 수 없다 — 쓰기 전에 그 기능 문서를 따로 확인한다.
-- 같은 주소의 2026-10-28 웹 보관본(제목 «Using GPT-6»)에는 GPT-6.1 Sol · GPT-6.1 Terra 도 실려 있었고 그때 가이드가 안내하던 Sol 은 GPT-6.1 Sol 이다. 이 파일의 GPT-6 절들(아래 «GPT-6 Astra» · «GPT-6 Sol · Luna»)은 2026-09-27 접근 판 기준이고 GPT-6.1 은 다루지 않는다. 그래서 이 저장소의 «직전 디폴트 = GPT-6 Sol» 은 이 스킬이 직전에 기본으로 쓰던 모델이라는 뜻이다. 이 절의 «직전 판» 비교 문구는 2026-10-28 보관본 기준이다.
+- OpenAI 공식 모델 카드([GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol))와 [API Changelog](https://developers.openai.com/api/docs/changelog)에 따르면 `GPT-6.1 Sol`(`gpt-6.1-sol`, 2026-09-29 API 출시 · `reasoning.effort` `low`~`max` 기본 `medium` · 도구 호출 = Responses API)과 `GPT-6.1 Terra`(2026-10-26 출시, 아래 소절 참조)가 6.1 세대로 공개되었다. 이 파일의 «GPT-6 Astra» · «GPT-6 Sol · Luna» 절은 2026-09-27 접근 판 기준이며, 이 저장소의 기본값 이력은 **GPT-6 Sol(직전 디폴트) → GPT-6.2 Sol(현행 디폴트)** 를 그대로 유지한다. 이 절의 «직전 판» 대비 비교는 2026-11-18 «Using GPT-6.2» 접근 당시의 직전 «Using GPT-6» 문서와 대조한 기록이다.
 
 ### 트리거 조건
 
@@ -300,12 +330,13 @@ Run the most relevant validation (test/type/lint/build/smoke). Stop when success
 - "GPT-6 Astra"·"GPT-6 Sol"·"GPT-6 Luna"·"GPT-5.6 Sol" 처럼 세대를 적어 지정하면 그 모델의 절을 그대로 쓴다(이 절로 바꾸지 않는다).
 - 🔴 **맨 "Sol"·"Astra" 단독은 트리거로 쓰지 않는다** — GPT-6.2 · GPT-6 · GPT-5.6 이 이름이 겹친다. 세대가 적혀 있지 않으면 어느 쪽인지 확인하고 산출 프롬프트에도 `GPT-6.2 Sol` 처럼 세대를 붙인다.
 
-### 모델 선택 — GPT-6.2 Astra / GPT-6.2 Sol
+### 모델 선택 — GPT-6.3 Astra / GPT-6.2 Astra / GPT-6.2 Sol
 
 | 모델 | ID | 가이드 원문 | 출시 공지 원문 |
 |---|---|---|---|
-| GPT-6.2 Astra | `gpt-6.2-astra` | "for the most demanding tasks" | "A frontier model built for your hardest projects." · "less than a third of the cost per task of GPT‑6 Astra" |
-| **GPT-6.2 Sol** (디폴트) | `gpt-6.2-sol` | "for complex work at lower cost" | "An efficient and versatile model for everyday work." · "On FrontierCode 2.0, Sol nearly matches Astra on merge-ready changes to real codebases at about one-fifth the cost." |
+| **GPT-6.3 Astra** (어려운 추론·코딩·리서치) | `gpt-6.3-astra` | *"Start with `gpt-6.3-astra` for most reasoning workloads."* | 2026-12-11 출시 플래그십(위 «GPT-6.3 Astra» 절) |
+| GPT-6.2 Astra (이전 최고 성능 · 지정 시) | `gpt-6.2-astra` | "for the most demanding tasks" | "A frontier model built for your hardest projects." · "less than a third of the cost per task of GPT‑6 Astra" |
+| **GPT-6.2 Sol** (디폴트) | `gpt-6.2-sol` | *"For most API workflows, start with GPT-6.2 Sol at medium reasoning effort."* · "for complex work at lower cost" | "An efficient and versatile model for everyday work." · "On FrontierCode 2.0, Sol nearly matches Astra on merge-ready changes to real codebases at about one-fifth the cost." |
 
 - 비교 수치는 출시 공지의 서술 그대로 옮긴다(평가 조건은 공지 참조).
 
@@ -668,14 +699,22 @@ Codex 로 옮길 때 (가이드 «Migrate with Codex» 원문):
 $openai-docs migrate this project to the GPT-6 model family
 ```
 
+### GPT-6.1 Terra (2026-10-26~, 시각 추론·컴퓨터 사용·간결한 글)
+
+- **모델 ID**: `gpt-6.1-terra` (2026-10-26 출시 · 1,050,000 컨텍스트 · 입력 최대 922,000 / 출력 최대 128,000 · 지식 컷오프 2026-06-01).
+- **용도**: 시각 추론 · 정밀 컴퓨터 사용(CUA) · 간결한 글쓰기.
+- **매개변수**: `reasoning.effort` = `none` · `low` · `medium`(기본) · `high` · `xhigh` · `max` (`minimal` 미지원) · 도구 호출 = **Responses API** · effort ≠ `none`이면 `temperature`/`top_p`/`logprobs`/`top_logprobs` 제거.
+- **가격 (표준, 100만 토큰당 입력/캐시/출력)**: **1달러 / 0.05달러 / 5달러**.
+
 ---
 
 # 📦 LEGACY — GPT-5.5 outcome-first / GPT-5.4·5.2 XML stack (명시 요청 시 fallback)
 
-> 아래는 이전 세대 패턴 보존분이다. 사용자가 "5.5", "5.4 XML 스타일", "legacy XML stack", 또는 GPT-5.5/5.4/5.2/5/4o 이하 모델을 명시할 때만 적용. 그 외 GPT 작업은 위 절 사용 — 모델 미지정 = GPT-6.2 Astra · Sol 절(GPT 디폴트 = GPT-6.2 Sol), GPT-6 명시 = GPT-6 절(직전 디폴트), GPT-5.6 명시 = GPT-5.6 lean outcome-first(그 전 디폴트).
+> 아래는 이전 세대 패턴 보존분이다. 사용자가 "5.5", "5.4 XML 스타일", "legacy XML stack", 또는 GPT-5.5/5.4/5.2/5/4o 이하 모델을 명시할 때만 적용. 그 외 GPT 작업은 위 절 사용 — 모델 미지정 = GPT-6.2 Astra · Sol 절(GPT 디폴트 = GPT-6.2 Sol), 어려운 작업 = GPT-6.3 Astra 절, GPT-6 명시 = GPT-6 절(직전 디폴트), GPT-5.6 명시 = GPT-5.6 lean outcome-first(그 전 디폴트).
 
 ## ▼ GPT-5.5 / 5.4 / 5.2 패턴 (원본 보존)
 
+> **공식 종료 상태 (2026-12-15)**: GPT-5 base/mini/nano/pro API = 2026-12-11 종료(대체 6.2 Sol · 6.1 Terra · 6 Luna · 6.2 Sol Pro) · `gpt-5.1` · `gpt-5.3-codex` · `gpt-5.4-nano` = 2027-04-01 종료 예정 · GPT-5.6 = ChatGPT/Codex 2026-12-23 목표 종료(API 종료일 확인 불가).
 > **provenance**: 아래는 구 `gpt-5.5-prompt-enhancement.md` v1.1.0 (2026-04-30)에서 이관·보존한 원본이다.
 
 ### [LEGACY] 핵심 변화 요약 (GPT-5.4 → GPT-5.5)
@@ -1127,15 +1166,19 @@ Ask only for the smallest missing input if blocked.
 
 ## Metadata
 
-- **Version**: 1.5.0
+- **Version**: 1.6.0
 - **Created**: 2026-07-11
-- **Updated**: 2026-11-18
-- **Source**: OpenAI Using GPT-6.2 · GPT-6.2 출시 공지 (접근 2026-11-18) + OpenAI GPT-5.6 Sol Prompt Guidance (2026-07) + OpenAI Using GPT-6 Astra (2026-09) + OpenAI Using GPT-6 · gpt-6-sol / gpt-6-luna 모델 카드 · GPT-6 Sol·Luna 출시 공지 (접근 2026-09-27) + preserved GPT-5.5/5.4/5.2 legacy patterns
+- **Updated**: 2026-12-15
+- **Source**: OpenAI Using GPT-6.3 · Reasoning models · Persistent reasoning · gpt-6.3-astra / gpt-6.1-terra 모델 카드 (접근 2026-12-15) + OpenAI Using GPT-6.2 · GPT-6.2 출시 공지 (접근 2026-11-18) + OpenAI GPT-5.6 Sol Prompt Guidance (2026-07) + OpenAI Using GPT-6 Astra (2026-09) + OpenAI Using GPT-6 · gpt-6-sol / gpt-6-luna 모델 카드 · GPT-6 Sol·Luna 출시 공지 (접근 2026-09-27) + preserved GPT-5.5/5.4/5.2 legacy patterns
 - **Author**: tofukyung (prompt-engineering-skills maintainers)
+- **Changes v1.6.0** (2026-12-15):
+  - [NEW] GPT-6.3 Astra 절 신설 — 일반 API(Sol) vs 추론 작업(Astra) 출발점 구분, effort `low`~`max` · `text.verbosity`, 지속 추론(Responses 베타 `deadline: "24h"` + hosted `clock` + effort unset), Pro·Ultrafast 모드 제거, `video_read`, D1-12 광범위 지시 제거 평가, 표준/장문 가격(N달러).
+  - [NEW] GPT-6.1 Terra 소절 신설 — 시각 추론·컴퓨터 사용·간결한 글, effort `none`~`max`(기본 `medium`), Responses 도구 호출, 가격 1달러/0.05달러/5달러.
+  - [NOTE] LEGACY 절 머리에 GPT-5(2026-12-11 종료) · GPT-5.1/5.3-codex/5.4-nano(2027-04-01 예정) · GPT-5.6(ChatGPT/Codex 2026-12-23 목표) 공식 종료 상태 1줄 추가.
 - **Changes v1.5.0** (2026-11-18):
   - [NEW] GPT-6.2 Astra · Sol 절 신설 — 공식 출처와 한계(두 모델을 한 페이지에서 다룸 · GPT-6.2 Sol 전용 가이드 확인 범위 내 미발견 · GPT-6 Luna 의 6.2 판 없음), 트리거(맨 "Sol"·"Astra" 단독 ❌), 모델 선택 표(가이드·출시 공지 원문), 행동 성향 4가지, reasoning items 를 버리는 조건, 처방 블록 원문(Writing style 3 · Task completion 3 · Coding style (a)~(d) · Frontend design 1)과 7블록 위치, 독자에 따라 ① 사용자 용어 따르기 / ② 바깥 독자 맞춤 고르기, 옮길 때 바꿀 값 표, 직전 판에서 바뀐 것, 마이그레이션 체크.
   - [MAJOR] GPT 디폴트 = GPT-6.2 Sol (2026-11-17~). GPT-6 Sol = 직전 디폴트 · GPT-5.6 Sol = 그 전 디폴트 — 머리·트리거·모델 미지정·LEGACY 안내 문장 갱신. GPT-6 Astra · Sol · Luna · GPT-5.6 Sol 절은 그대로(사용자가 지정하면 그 절).
-  - [NOTE] GPT-6 처방 중 6.2 에서 바뀐 것에 «GPT-6 판 한정» 표지 — 상투어 금지 목록 · 성격·문체(산문 쪽으로 누르기) · 문단 위주 문체 · 테스트 조절 · 현 effort 보존 · "간결하게" 재측 안내. 같은 주소의 10-28 웹 보관본에 실린 GPT-6.1 Sol · Terra 는 이 파일이 다루지 않는다고 적음.
+  - [NOTE] GPT-6 처방 중 6.2 에서 바뀐 것에 «GPT-6 판 한정» 표지 — 상투어 금지 목록 · 성격·문체(산문 쪽으로 누르기) · 문단 위주 문체 · 테스트 조절 · 현 effort 보존 · "간결하게" 재측 안내. 당시 별도 절이 없던 GPT-6.1 Sol(2026-09-29 API 출시) · Terra 의 범위 구분을 적음(v1.6.0에서 GPT-6.1 Terra 소절 추가 및 GPT-6.1 Sol 공식 출처 보강).
 - **Changes v1.4.0** (2026-09-27):
   - [NEW] GPT-6 Sol · Luna 절 신설 — 공식 출처와 한계(전용 프롬프트 가이드 확인 범위 내 미발견 → 패밀리 가이드 «Using GPT-6» + 모델 카드 2 + 출시 공지), 트리거(맨 "Sol" 단독 ❌), 모델 선택 표(Astra / GPT-6 Sol / GPT-6 Luna 원문), 매개변수(`none`~`max` 기본 `medium` · GPT-6 Sol·Luna `none` 지원 · Chat Completions 함수 호출은 `none` 일 때만 · 샘플링 매개변수 제거 · `configuration_update` · `text.verbosity`), 프롬프트 작성(7블록 출발점 + Astra 관찰 기반 예시 원문 6개), 출시 공지 기준 문체, GPT-5.6 Sol → GPT-6 Sol/Luna 마이그레이션 체크.
   - [MAJOR] GPT 디폴트 = GPT-6 Sol (2026-09-22~). GPT-5.6 Sol = 직전 디폴트 — 트리거·모델 미지정·LEGACY 안내 문장 갱신. GPT-5.6 트리거의 맨 "Sol" → "GPT-5.6 Sol".
